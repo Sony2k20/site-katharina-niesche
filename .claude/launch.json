@@ -3,15 +3,51 @@
   "configurations": [
     {
       "name": "site",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["-y", "http-server@14.1.1", "-p", "5173", "-c-1", "archive/home-replica"],
-      "port": 5173
+      "runtimeExecutable": "/Users/katharinaniesche/.local/node/bin/npx",
+      "runtimeArgs": [
+        "-y",
+        "http-server@14.1.1",
+        "-p",
+        "5173",
+        "-c-1",
+        "archive/home-replica"
+      ],
+      "port": 5173,
+      "env": {
+        "PATH": "/Users/katharinaniesche/.local/node/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "konzepte",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["-y", "http-server@14.1.1", "-p", "5174", "-c-1", "design/startseite-konzepte"],
-      "port": 5174
+      "runtimeExecutable": "/Users/katharinaniesche/.local/node/bin/npx",
+      "runtimeArgs": [
+        "-y",
+        "http-server@14.1.1",
+        "-p",
+        "5174",
+        "-c-1",
+        "design/konzepte"
+      ],
+      "port": 5174,
+      "env": {
+        "PATH": "/Users/katharinaniesche/.local/node/bin:/usr/bin:/bin"
+      }
+    },
+    {
+      "name": "website",
+      "runtimeExecutable": "/Users/katharinaniesche/.local/node/bin/npx",
+      "runtimeArgs": [
+        "-y",
+        "http-server@14.1.1",
+        "-p",
+        "5175",
+        "-c-1",
+        "design"
+      ],
+      "port": 5175,
+      "env": {
+        "PATH": "/Users/katharinaniesche/.local/node/bin:/usr/bin:/bin"
+      }
     }
   ]
 }

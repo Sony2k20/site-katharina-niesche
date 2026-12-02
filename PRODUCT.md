@@ -26,19 +26,23 @@ Kundinnen buchen nicht ein Coaching-Angebot, sondern die Person: Das Business wi
 
 - Hauptaktion: Strategie-Infocall über Wix Bookings (`/book-online`).
 - Einstiege: kostenloser Guide „Warum ich dir folge und buche“ (Wix Forms, `/guide`), Podcast „Love Yourself Speak Yourself“ (Spotify, YouTube), Veranstaltungen und Retreats (`/veranstaltungen`).
-- Kernangebot: „1:1 Business is Calling“, 6 Monate Mentoring (Story, Zielgruppe, Positionierung, Angebot, Verkauf, Sichtbarkeit).
+- Kernangebot: 1:1-Mentoring „Business is Calling“ in zwei Varianten: Neubau (6 Monate, Business steht noch nicht) und Umbau (4 Monate, sichtbar, aber nicht gebucht). Begriffe in `CONTEXT.md`.
 
 ## Brand Commitments
 
-- Markenfarben: Lila #320453, Gelb #fbee0f, Lavendel #d2aaf0, Off-white #faf9fa (Zwischentöne in `design/startseite-konzepte/shared/base.css`).
-- Schriften: Poppins (Überschriften), Helvetica Neue (Text).
+- Markenfarben (seit 27.11.2026, lösen Lila #320453 und Gelb #fbee0f ab): Aubergine #2D1330 (Hauptgrund), Pflaume #3B1940 (Flächen), Burgundy #5E1328 (zweite Fläche), Butter #F4E3A1 (Akzent), Sand #F7EBC4 (Text), Creme #FBF4E6 (Überschriften), Eierschale #F1E8D8 (helle Flächen), Nacht #1F0B21 (nur Footer). Werte in `design/website/assets/tokens.css`, Regeln in `DESIGN.md`. Hintergründe wechseln zwischen Aubergine, Burgundy und Eierschale (Creme ist auf ganzen Flächen zu grell), damit Lila, Gelb und Rot sichtbar sind. Schwarz nie als Hauptfarbe.
+- Schriften: elegante Serifenschrift mit echter Kursive für Überschriften, leichte serifenlose Schrift für Text. Engere Wahl: Noto Serif Display + Poppins, Playfair Display + Manrope, Gloock + Poppins (`design/konzepte/schriften.html`). Helvetica Neue entfällt.
+- Anmutung: elegant, ruhig, editorial. Keine Klebestreifen, keine grellen Farben, keine verspielten Elemente.
 - Ton: Du-Ansprache, direkt, warm, mit Umgangssprache („Bock haben“, „Hello Gorgeous“, „obsessed“).
+- Aussagen scharf und gezielt, keine Coaching-Floskeln oder leeren Worte. Ehrlich auch dann, wenn es heißt: Das hier ist nicht deins.
+- Klingt wie Katharina spricht: einfache Sprache, wie im Gespräch, leicht Denglisch („checkst du“, „der Vibe matcht“), professionell, aber nicht hochgestochen. Keine Wörter, die nur Coaches verstehen. Statt „erfülltes Leben“ oder „volles Potenzial“ konkret sagen, was gemeint ist (z. B. raus aus dem Fulltime-Job, weil das Business trägt). Kein „skalieren“. Wenn unklar ist, was konkret gemeint ist: Katharina fragen.
+- Keine hellen Boxen auf dunklem Grund. Hell nur als ganze Fläche (Eierschale), Inhalte stehen direkt auf der Fläche.
 
 ## Evidence on Hand
 
-- Ein Testimonial: Sophie M., Coach (Text in den Startseiten-Konzepten).
-- Fotos von Katharina und Podcast-Cover in `design/startseite-konzepte/img/` (überwiegend Hochformat, kein Foto breiter als 1600 px).
-- Keine Kundenzahlen, Umsätze, Logos oder weiteren Stimmen: nichts davon erfinden.
+- Noch keine echten Testimonials zu Umbau und Neubau (Angebote sind neu). Rückmeldungen zur Zusammenarbeit (strukturiert, ausführliches ehrliches Feedback, gute Fragen, hoher Anspruch) dürfen in Katharinas eigener Stimme stehen, nicht als Zitat. Echte Zitate erst mit Freigabe der Kundinnen.
+- Fotos von Katharina und Podcast-Cover in `design/konzepte/img/` (überwiegend Hochformat, kein Foto breiter als 1600 px).
+- Keine Kundenzahlen, Umsätze, Logos oder Stimmen erfinden. Preise nicht auf der Startseite, sondern auf den Verkaufsseiten.
 
 ## Product Principles
 

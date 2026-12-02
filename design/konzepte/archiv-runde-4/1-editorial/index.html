@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konzept 1 · Editorial · Katharina Niesche</title>
+<meta name="description" content="Business-Mentoring für Coaches, die noch nicht vom Coaching leben können. Neubau oder Umbau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../shared/system.css">
+<style>
+  :root { --serif: 'Noto Serif Display', Georgia, serif; --sans: 'Poppins', system-ui, sans-serif; --hw: 500; }
+  /* Konzept 1 · Editorial: der Favorit, weiterentwickelt. Brand-Villa als Treppe aus sechs Teasern. */
+  .cases { display: grid; }
+  .case { padding: clamp(40px, 4.4vw, 56px) clamp(24px, 3.8vw, 48px); display: flex; flex-direction: column; gap: 22px; }
+  .case .btn { align-self: flex-start; margin-top: auto; }
+  @media (min-width: 900px) { .cases { grid-template-columns: 1fr 1fr; } }
+  .steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
+  .steps li { padding: 26px 18px 22px; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid var(--line); }
+  .steps li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .steps strong { font: var(--hw) 22px/1.2 var(--serif); color: var(--fg); }
+  .steps em { font: italic 400 16px/1.35 var(--serif); color: var(--text); }
+  @media (min-width: 1100px) {
+    .steps { grid-template-columns: repeat(6, 1fr); align-items: end; border-top: 0; }
+    .steps li { border-left: 1px solid var(--line); border-top: 1px solid var(--line-strong); padding: 24px 18px 0; justify-content: flex-start; }
+    .steps li:first-child { border-left: 0; padding-left: 0; }
+    .steps li:nth-child(1) { min-height: 150px; } .steps li:nth-child(2) { min-height: 185px; } .steps li:nth-child(3) { min-height: 220px; }
+    .steps li:nth-child(4) { min-height: 255px; } .steps li:nth-child(5) { min-height: 290px; } .steps li:nth-child(6) { min-height: 325px; }
+    .steps li:nth-child(6) { background: var(--butter); padding-left: 18px; } .steps li:nth-child(6) * { color: var(--aubergine) !important; }
+  }
+  .overlap { display: grid; align-items: center; }
+  .overlap .pic { height: clamp(480px, 60vw, 760px); }
+  .overlap-card { position: relative; padding: clamp(40px, 5.6vw, 72px) clamp(24px, 5vw, 64px); margin: -96px var(--pad-x) 0; display: flex; flex-direction: column; gap: 24px; }
+  .quote { font: italic 500 clamp(21px, 2vw, 24px)/1.35 var(--serif); color: var(--accent); }
+  @media (min-width: 900px) { .overlap { grid-template-columns: 1fr 1fr; } .overlap-card { margin: 0 max(var(--pad-x), calc((100vw - var(--max)) / 2 + var(--pad-x))) 0 -120px; } }
+</style>
+<script src="../../shared/system.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#">Katharina Niesche</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menü</button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="#">Business is Calling</a><a href="#">Free Guide</a><a href="#">Über mich</a><a href="#">Veranstaltungen</a><a class="cta" href="#">Infocall</a></nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero s s-aub" id="start">
+  <div class="hero-photo"><img src="../../img/portrait-garten.jpg" alt="Katharina Niesche lächelnd mit einer Tasse Kaffee im Garten" width="962" height="1800" style="object-position:50% 22%" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Business-Mentorin für Coaches</span></p>
+      <h1 class="h-hero">Niemand bucht ein Coaching-Angebot. <i>Sie buchen dich.</i></h1>
+      <p class="lead">Für Coaches, die noch nicht vom Coaching leben können. Egal ob du gerade erst startest oder längst sichtbar bist und trotzdem nicht gebucht wirst.</p>
+      <div class="actions"><a class="btn" href="#">Strategie-Infocall buchen</a><a class="link link-quiet" href="#wo">Wo stehst du?</a></div>
+    </div>
+  </div>
+</section>
+<div class="band s s-bur" aria-label="Deine Story, deine Haltung, dein Vibe, deine Personal Brand"><span>Deine Story</span><span>Deine Haltung</span><span>Dein Vibe</span><span>Deine Personal Brand</span></div>
+
+<section class="section s s-cre" id="wo">
+  <div class="wrap">
+    <div class="stack reveal" style="margin-bottom:56px"><p class="kicker"><span>01</span><span class="line"></span><span>Wo stehst du gerade?</span></p><h2 class="h2" style="max-width:20ch">Zwei Ausgangslagen. <i>Ein Ziel, regelmäßig gebucht werden.</i></h2></div>
+    <div class="cases" data-stagger>
+      <article class="case s s-aub"><span class="tag">Business is Calling · Neubau</span><h3 class="h3">Du startest gerade. <i>Und noch steht nichts.</i></h3><div class="rows"><div class="row"><span aria-hidden="true">·</span><span>Zertifikat ist da, der Plan nicht.</span></div><div class="row"><span aria-hidden="true">·</span><span>Du coachst für lau und nennst es Erfahrung sammeln.</span></div><div class="row"><span aria-hidden="true">·</span><span>Dein Job zahlt die Miete, und dein Business bleibt im Kopf.</span></div></div><a class="btn" href="#">Zum Neubau</a></article>
+      <article class="case s s-bur"><span class="tag">Business is Calling · Umbau</span><h3 class="h3">Du bist sichtbar. <i>Aber niemand bucht.</i></h3><div class="rows"><div class="row"><span aria-hidden="true">·</span><span>Du postest, gehst auf Events, netzwerkst. Und die Anfragen bleiben aus.</span></div><div class="row"><span aria-hidden="true">·</span><span>Dein Angebot fühlt sich nicht stimmig an, und beim Preis wirst du leise.</span></div><div class="row"><span aria-hidden="true">·</span><span>Im Verkaufsgespräch verzettelst du dich, und die Kundin spürt es.</span></div></div><a class="btn" href="#">Zum Umbau</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section s s-bur">
+  <div class="wrap">
+    <div class="split split-6-5 reveal"><div class="stack"><p class="kicker"><span>02</span><span class="line"></span><span>Das mache ich anders</span></p><h2 class="h2">Noch eine Weiterbildung macht dich <i>nicht buchbarer.</i></h2></div><p class="lead">Die meisten Coaches lernen weiter, statt gebucht zu werden. Ich glaube nicht an noch mehr Wissen. Ich glaube daran, dass deine Story längst deine Positionierung ist. Deshalb bauen wir dein Business von innen nach außen. Wie ein Haus. Ob Neubau oder Umbau.</p></div>
+    <ol class="steps" aria-label="Die Brand-Villa" data-stagger><li><span class="tag">Basis</span><strong>Fundament</strong><em>Wer bin ich?</em></li><li><span class="tag">01</span><strong>Der Empfang</strong><em>Wie wirke ich?</em></li><li><span class="tag">02</span><strong>Das Wohnzimmer</strong><em>Für wen bin ich da?</em></li><li><span class="tag">03</span><strong>Der Salon</strong><em>Was verkaufe ich?</em></li><li><span class="tag">04</span><strong>Der Balkon</strong><em>Wie werde ich gesehen?</em></li><li><span class="tag">Krone</span><strong>Das Dach</strong><em>Wofür stehe ich?</em></li></ol>
+  </div>
+</section>
+
+<section class="section s s-aub">
+  <div class="wrap">
+    <div class="stack reveal" style="margin-bottom:56px"><p class="kicker"><span>03</span><span class="line"></span><span>Was du am Ende kannst</span></p><h2 class="h2" style="max-width:20ch">Kein gutes Gefühl. <i>Ein Business, das gebucht wird.</i></h2></div>
+    <ol class="results" data-stagger><li><b>01</b><p>Du weißt, für wen du da bist und bei welchem Problem du die Lösung bist.</p></li><li><b>02</b><p>Du positionierst dich und dein Angebot klar, online wie offline.</p></li><li><b>03</b><p>Du erzählst deine Story so, dass sie verkauft. Weil du den Weg deiner Kundin selbst gegangen bist.</p></li><li><b>04</b><p>Dein Angebot löst ein konkretes Problem und zeigt den direkten Weg dahin.</p></li><li><b>05</b><p>Dein Verkaufsgespräch hat Struktur. Du klärst das Anliegen, positionierst die Zusammenarbeit und gehst mit Einwänden um, ohne dich zu verzetteln.</p></li><li><b>06</b><p>Du hast eine Sichtbarkeitsstrategie, die die Richtigen zu dir bringt.</p></li></ol>
+  </div>
+</section>
+<section class="section s s-cre">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:48px"><p class="kicker"><span>04</span><span class="line"></span><span>Dein Weg</span></p></div>
+    <div class="ways" data-stagger>
+      <article class="way s s-aub"><span class="num" aria-hidden="true">I.</span><span class="tag">Kostenlos</span><h3>Free Guide<small>Warum ich dir folge und buche</small></h3><p><b>Für dich, wenn</b> du erst mal allein checken willst, wie dein Instagram auf deine Wunschkundin wirkt.</p><div class="foot"><a class="link" href="#">Guide holen</a></div></article>
+      <article class="way s s-but"><span class="num" aria-hidden="true">II.</span><span class="tag">Kostenlos · 45 Minuten · Zoom</span><h3>Strategie-Infocall<small>45 Minuten nur für dich</small></h3><p><b>Für dich, wenn</b> du wissen willst, was dir gerade im Weg steht und ob Neubau oder Umbau zu dir passt.</p><div class="foot"><a class="link" href="#">Infocall buchen</a></div></article>
+      <article class="way s s-bur"><span class="num" aria-hidden="true">III.</span><span class="tag">1:1 Mentoring</span><h3>Business is Calling<small>Neubau oder Umbau</small></h3><p><b>Für dich, wenn</b> du es jetzt richtig angehen willst und bereit bist, die Extra-Meile zu gehen.</p><div class="foot"><a class="link" href="#">Neubau</a><a class="link" href="#">Umbau</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="overlap s s-aub">
+  <div class="pic"><img src="../../img/portrait-kaffee.jpg" alt="Katharina Niesche lachend mit einer Tasse Kaffee in einem hellen Raum" width="742" height="1258" loading="lazy" style="object-position:50% 30%"></div>
+  <div class="overlap-card s s-cre reveal">
+    <p class="kicker"><span>05</span><span class="line"></span><span>Über mich</span></p>
+    <h2 class="h3">Ich war sichtbar. <i>Und trotzdem hat kaum jemand gebucht.</i></h2>
+    <p>Ich hab in Coaching-Bubble-Sprache gesprochen und wollte niemanden ausschließen. Also war ich für niemanden die Richtige. Heute weiß ich, für wen ich da bin, welches Problem ich löse und warum gerade ich.</p>
+    <p class="quote">Ich bin beide Wege gegangen, den Neubau und den Umbau. Deshalb weiß ich, was wirklich zählt, damit Kundinnen buchen.</p>
+    <a class="link" href="#">Meine ganze Story</a>
+  </div>
+</section>
+
+<section class="events s s-bur">
+  <img src="../../img/kerzen.jpg" alt="Kerzenlicht an einem gedeckten Tisch bei einem Retreat-Abend" width="1600" height="924" loading="lazy">
+  <div class="wrap"><div class="events-text reveal">
+    <p class="kicker"><span>06</span><span class="line"></span><span>Veranstaltungen</span></p>
+    <h2 class="h2">Workshops, Events und Retreats. <i>Nicht zuhören, sondern umsetzen.</i></h2>
+    <p class="lead">Live arbeiten wir an deinem Business, mit Frauen, die genauso viel Bock haben wie du.</p>
+    <a class="btn" href="#" style="align-self:flex-start">Zu den Terminen</a>
+  </div></div>
+</section>
+<section class="section s s-aub" id="podcast">
+  <div class="wrap split split-4-7">
+    <div class="stack reveal" style="gap:26px">
+      <p class="kicker"><span>07</span><span class="line"></span><span>Podcast</span></p>
+      <h2 class="h2">Love Yourself <i>Speak Yourself</i></h2>
+      <p class="lead">Dein Podcast für Selbstliebe, persönliches Wachstum und ein erfülltes Leben. Für unterwegs, mit Gästinnen und solo.</p>
+      <div class="actions" style="gap:4px 28px"><a class="link" href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd">Spotify</a><a class="link" href="https://podcasts.apple.com/de/podcast/love-yourself-speak-yourself/id1783864488">Apple Podcasts</a><a class="link" href="#">YouTube</a></div>
+    </div>
+    <ul class="episodes" aria-label="Ausgewählte Folgen" data-stagger><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-1.jpg" alt="" width="624" height="351" loading="lazy"><span><em>mit Marina Ulm</em>Wie sich Sales leicht anfühlen: Remote Sales, Selbstwert und Authentizität</span></a></li><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-3.jpg" alt="" width="624" height="351" loading="lazy"><span><em>mit Melinda Schröder</em>Wie funktioniert der Weg vom Hustle zum Overflow wirklich?</span></a></li><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-5.jpg" alt="" width="624" height="351" loading="lazy"><span><em>mit Marula Sednawi</em>Ausstrahlung entscheidet: Präsenz, Wirkung und Selbstbewusstsein</span></a></li><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-4.jpg" alt="" width="624" height="351" loading="lazy"><span><em>Solo</em>Meine 3 Prinzipien der Selbstführung</span></a></li></ul>
+  </div>
+</section>
+<section class="section s s-but">
+  <div class="wrap closing reveal">
+    <h2>Aus „irgendwann kann ich davon leben“ <i>wird ein Datum.</i></h2>
+    <a class="btn" href="#">Strategie-Infocall buchen</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer s s-nacht">
+  <div class="wrap">
+    <div class="footer-top"><span class="footer-name">Katharina <i>Niesche</i></span><span class="tag">Business-Mentorin für Coaches</span></div>
+    <div class="footer-cols">
+      <div><p class="tag">Seiten</p><a href="#">Über mich</a><a href="#">Business is Calling</a><a href="#">Kostenfreier Guide</a><a href="#">Veranstaltungen</a><a href="#">Mein Podcast</a></div>
+      <div><p class="tag">Social Media</p><a href="https://www.instagram.com/katharinaniesche">Instagram</a><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd">Spotify</a><a href="#">YouTube</a></div>
+      <div><p class="tag">Rechtliches</p><a href="#">Datenschutzerklärung</a><a href="#">Impressum</a><span class="muted" style="padding:6px 0">© 2026 Katharina Niesche</span></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

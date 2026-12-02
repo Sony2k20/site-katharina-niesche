@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konzept 3 · Selbstcheck · Katharina Niesche</title>
+<meta name="description" content="Business-Mentoring für Coaches, die noch nicht vom Coaching leben können. Neubau oder Umbau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../shared/system.css">
+<style>
+  :root { --serif: 'Gloock', Georgia, serif; --sans: 'Poppins', system-ui, sans-serif; --hw: 400; }
+  /* Konzept 3 · Selbstcheck: erst abholen, dann Methode und Ergebnis, dann ein kurzer Selbstcheck,
+     der die passende Stufe empfiehlt. Hell als Eierschale auf ganzen Abschnitten. */
+  .pain { list-style: none; margin: 0; padding: 0; }
+  .pain li { padding: 22px 0; border-top: 1px solid var(--line); font: var(--hw) clamp(21px, 2vw, 27px)/1.35 var(--serif); color: var(--fg); }
+  .pain li:last-child { border-bottom: 1px solid var(--line); }
+  .check { padding: clamp(32px, 4vw, 56px); display: grid; gap: 32px; margin-bottom: 20px; }
+  .check-q { display: flex; flex-direction: column; gap: 18px; }
+  .check-q[hidden] { display: none; }
+  .check-q h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; }
+  .answers { display: flex; flex-wrap: wrap; gap: 12px; }
+  .answers button { min-height: 56px; padding: 0 26px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 400 16px var(--sans); cursor: pointer; text-align: left; transition: background-color .4s, color .4s, border-color .4s; }
+  .answers button:hover, .answers button[aria-pressed="true"] { background: var(--butter); color: var(--aubergine); border-color: var(--butter); }
+  .check-result { font: var(--hw) clamp(22px, 2.2vw, 30px)/1.3 var(--serif); color: var(--butter); min-height: 1.3em; }
+  .restart { background: none; border: 0; padding: 12px 0; color: var(--muted); font: 600 12px var(--sans); letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+  .weg.is-match { outline: 3px solid var(--butter); outline-offset: -3px; transform: translateY(-6px); }
+  .wege.has-match .weg:not(.is-match) { opacity: .55; }
+  .weg { transition: transform .45s var(--ease), opacity .45s; }
+</style>
+<script src="../../shared/system.js" defer></script>
+</head>
+<body class="no-italic">
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#">Katharina Niesche</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menü</button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="#">Business is Calling</a><a href="#">Free Guide</a><a href="#">Über mich</a><a href="#">Veranstaltungen</a><a class="cta" href="#">Infocall</a></nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero s s-aub" id="start">
+  <div class="hero-photo"><img src="../../img/portrait-garten.jpg" alt="Katharina Niesche lächelnd mit einer Tasse Kaffee im Garten" width="962" height="1800" style="object-position:50% 22%" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Business-Mentorin für Coaches</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Niemand bucht ein</span></span><span class="ln"><span>Coaching-Angebot.</span></span><span class="ln"><span><i>Sie buchen dich.</i></span></span></h1>
+      <p class="lead">Für Coaches, die noch nicht vom Coaching leben können. Egal ob du gerade erst startest oder längst sichtbar bist und trotzdem nicht gebucht wirst.</p>
+      <div class="actions"><a class="btn" href="#">Strategie-Infocall buchen</a><a class="link link-quiet" href="#wo">Wo stehst du?</a></div>
+    </div>
+  </div>
+</section>
+<div class="marquee s s-bur" id="laufband" aria-label="Deine Story, deine Haltung, dein Vibe, deine Personal Brand">
+  <div class="marquee-track" aria-hidden="true"><span>Deine Story</span><span>Deine Haltung</span><span>Dein Vibe</span><span>Deine Personal Brand</span><span>Deine Story</span><span>Deine Haltung</span><span>Dein Vibe</span><span>Deine Personal Brand</span><span>Deine Story</span><span>Deine Haltung</span><span>Dein Vibe</span><span>Deine Personal Brand</span><span>Deine Story</span><span>Deine Haltung</span><span>Dein Vibe</span><span>Deine Personal Brand</span></div>
+  <button class="marquee-btn" type="button" data-marquee-toggle aria-controls="laufband" aria-pressed="false">Pause</button>
+</div>
+
+<section class="section full s s-egg" id="wo">
+  <div class="wrap split split-5-6">
+    <div class="stack reveal"><p class="kicker"><span>01</span><span class="line"></span><span>Kennst du das?</span></p><h2 class="h2">Du hast die Ausbildung, das Wissen und richtig Bock. <i>Und trotzdem bucht kaum jemand.</i></h2></div>
+    <ul class="pain" data-stagger><li>Du postest, gehst auf Events, netzwerkst. Und die Anfragen bleiben aus.</li><li>Du coachst für lau und nennst es Erfahrung sammeln.</li><li>Dein Angebot fühlt sich nicht stimmig an, und beim Preis wirst du leise.</li><li>Dein Job zahlt die Miete, und dein Business bleibt im Kopf.</li></ul>
+  </div>
+</section>
+
+<section class="section full s s-aub" id="anders">
+  <div class="wrap">
+    <div class="split split-6-5 reveal"><div class="stack"><p class="kicker"><span>02</span><span class="line"></span><span>Das mache ich anders</span></p><h2 class="h2">Noch eine Weiterbildung macht dich <i>nicht buchbarer.</i></h2></div><p class="lead" data-highlight>Die meisten Coaches lernen weiter, statt gebucht zu werden. Ich glaube nicht an noch mehr Wissen. Ich glaube daran, dass deine Story längst deine Positionierung ist. Deshalb bauen wir dein Business von innen nach außen. Wie ein Haus. Ob Neubau oder Umbau.</p></div>
+    <div class="plan" data-watch><div class="plan-line" aria-hidden="true"></div>
+      <ol aria-label="Dein Weg durch die Brand-Villa, Schritt für Schritt"><li style="--i:0"><span class="tag">Basis</span><strong>Fundament</strong><em>Wer bin ich?</em></li><li style="--i:1"><span class="tag">01</span><strong>Der Empfang</strong><em>Wie wirke ich?</em></li><li style="--i:2"><span class="tag">02</span><strong>Das Wohnzimmer</strong><em>Für wen bin ich da?</em></li><li style="--i:3"><span class="tag">03</span><strong>Der Salon</strong><em>Was verkaufe ich?</em></li><li style="--i:4"><span class="tag">04</span><strong>Der Balkon</strong><em>Wie werde ich gesehen?</em></li><li style="--i:5"><span class="tag">Krone</span><strong>Das Dach</strong><em>Wofür stehe ich?</em></li></ol>
+    </div>
+  </div>
+</section>
+<section class="section full s s-egg" id="ende">
+  <div class="wrap">
+    <div class="stack reveal" style="margin-bottom:56px"><p class="kicker"><span>03</span><span class="line"></span><span>Was du am Ende kannst</span></p><h2 class="h2" style="max-width:20ch">Kein gutes Gefühl. <i>Ein Business, das gebucht wird.</i></h2></div>
+    <ol class="results" data-stagger><li><b>01</b><p>Du weißt, für wen du da bist und bei welchem Problem du die Lösung bist.</p></li><li><b>02</b><p>Du positionierst dich und dein Angebot klar, online wie offline.</p></li><li><b>03</b><p>Du erzählst deine Story so, dass sie verkauft. Weil du den Weg deiner Kundin selbst gegangen bist.</p></li><li><b>04</b><p>Dein Angebot löst ein konkretes Problem und zeigt den direkten Weg dahin.</p></li><li><b>05</b><p>Dein Verkaufsgespräch hat Struktur. Du klärst das Anliegen, positionierst die Zusammenarbeit und gehst mit Einwänden um, ohne dich zu verzetteln.</p></li><li><b>06</b><p>Du hast eine Sichtbarkeitsstrategie, die die Richtigen zu dir bringt.</p></li></ol>
+  </div>
+</section>
+<section class="section full s s-bur" id="wege">
+  <div class="wrap">
+    <div class="stack reveal" style="margin-bottom:48px"><p class="kicker"><span>04</span><span class="line"></span><span>Dein Weg</span></p><h2 class="h2" style="max-width:20ch">Drei Wege. <i>Finde deinen in zwei Fragen.</i></h2></div>
+    
+    <div class="check s s-aub reveal" aria-labelledby="check-title">
+      <p class="tag" id="check-title">Selbstcheck · 2 Fragen</p>
+      <div class="check-q" data-q="1"><h3>Gibt es dein Coaching-Business schon, mit Angebot und Sichtbarkeit?</h3>
+        <div class="answers"><button type="button" data-a="neu">Noch nicht wirklich</button><button type="button" data-a="da">Ja, ich bin schon sichtbar</button></div></div>
+      <div class="check-q" data-q="2" hidden><h3 id="q2-title">Was brauchst du gerade am meisten?</h3>
+        <div class="answers"><button type="button" data-pick="0">Erst mal einen ehrlichen Blick von außen</button><button type="button" data-pick="x">Jetzt richtig loslegen, mit Begleitung</button></div></div>
+      <p class="check-result" aria-live="polite"></p>
+      <button class="restart" type="button" hidden>Noch mal von vorne</button>
+    </div>
+    <div class="wege" data-stagger><article class="weg s s-egg" id="weg-0"><span class="num" aria-hidden="true">I.</span><span class="tag">Free Guide · kostenlos</span><h3>Wenn du erst mal checken willst, <i>wo du stehst.</i></h3><p>Mit meinem Guide „Warum ich dir folge und buche“ schaust du dein Instagram mit den Augen deiner Wunschkundin an. Du siehst, wo es bei Positionierung, Bio und Content hakt.</p><div class="foot"><a class="link" href="#">Guide holen</a></div></article><article class="weg s s-but" id="weg-1"><span class="num" aria-hidden="true">II.</span><span class="tag">Business is Calling · Umbau · 4 Monate</span><h3>Wenn dein Business steht <i>und klarer werden soll.</i></h3><p>Du bist schon sichtbar, aber zu wenige buchen. Wir schärfen Positionierung, Angebot, Branding und Verkaufsgespräch, damit aus Sichtbarkeit Buchungen werden.</p><div class="foot"><a class="link" href="#">Zum Umbau</a></div></article><article class="weg s s-aub" id="weg-2"><span class="num" aria-hidden="true">III.</span><span class="tag">Business is Calling · Neubau · 6 Monate</span><h3>Wenn du <i>ganz von vorne</i> anfängst.</h3><p>Das Zertifikat ist da, der Plan noch nicht. Wir bauen dein Business Schritt für Schritt auf, von deiner Story bis zum ersten Verkaufsgespräch.</p><div class="foot"><a class="link" href="#">Zum Neubau</a></div></article></div>
+    <div class="bridge reveal"><p>Umbau oder Neubau? Das finden wir gemeinsam heraus: im kostenlosen Strategie-Infocall, 45 Minuten per Zoom.</p><a class="btn" href="#">Strategie-Infocall buchen</a></div>
+  </div>
+</section>
+<section class="section full s s-aub" id="ich">
+  <div class="wrap about">
+    <div class="stack reveal" style="gap:28px">
+      <p class="kicker"><span>05</span><span class="line"></span><span>Über mich</span></p>
+      <p class="big">Ich war sichtbar. <i class="accent">Und trotzdem hat kaum jemand gebucht.</i></p>
+      <p class="lead">Ich hab in Coaching-Bubble-Sprache gesprochen und wollte niemanden ausschließen. Also war ich für niemanden die Richtige. Heute weiß ich, für wen ich da bin, welches Problem ich löse und warum gerade ich.</p>
+      <p class="accent" style="font:var(--hw) clamp(20px,1.9vw,24px)/1.4 var(--serif)">Ich bin beide Wege gegangen, den Neubau und den Umbau. Deshalb weiß ich, was wirklich zählt, damit Kundinnen buchen.</p>
+      <a class="link" href="#">Meine ganze Story</a>
+    </div>
+    <div class="pic reveal"><img src="../../img/portrait-kaffee.jpg" alt="Katharina Niesche lachend mit einer Tasse Kaffee in einem hellen Raum" width="742" height="1258" loading="lazy" style="object-position:50% 30%"></div>
+  </div>
+</section>
+<section class="section full s s-egg" id="spiegel">
+  <div class="wrap split split-4-7">
+    <div class="stack reveal" style="gap:26px"><p class="kicker"><span>06</span><span class="line"></span><span>Zusammenarbeit</span></p><h2 class="h2">Klar in der Struktur. <i>Ehrlich im Feedback.</i></h2><p class="lead">Was Kundinnen mir über die Zusammenarbeit immer wieder zurückmelden:</p></div>
+    <ol class="mirror" data-stagger><li><span aria-hidden="true">1</span><strong>Ein klarer Leitfaden</strong><p>Ich arbeite strukturiert und gut organisiert. Du weißt jederzeit, wo wir stehen und was als Nächstes kommt.</p></li><li><span aria-hidden="true">2</span><strong>Feedback, das weiterbringt</strong><p>Ausführlich, wertschätzend und ehrlich. Ich rede nichts schön, sondern zeige dir genau, wo noch Potenzial steckt.</p></li><li><span aria-hidden="true">3</span><strong>Die richtigen Fragen</strong><p>Ich hinterfrage viel. Mit meinen Fragen wirst du klarer in Zielgruppe, Positionierung und in dem, was du postest.</p></li><li><span aria-hidden="true">4</span><strong>Ein hoher Anspruch</strong><p>Manche nennen es einen Hauch Perfektionismus. Für dein Business heißt das: Wir geben uns nicht mit „ganz okay“ zufrieden.</p></li></ol>
+  </div>
+</section>
+<section id="events" class="events s s-bur">
+  <img src="../../img/kerzen.jpg" alt="Kerzenlicht an einem gedeckten Tisch bei einem Retreat-Abend" width="1600" height="924" loading="lazy">
+  <div class="wrap"><div class="events-text reveal">
+    <p class="kicker"><span>07</span><span class="line"></span><span>Veranstaltungen</span></p>
+    <h2 class="h2">Workshops, Events und Retreats. <i>Nicht zuhören, sondern umsetzen.</i></h2>
+    <p class="lead">Live arbeiten wir an deinem Business, mit Frauen, die genauso viel Bock haben wie du.</p>
+    <a class="btn" href="#" style="align-self:flex-start">Zu den Terminen</a>
+  </div></div>
+</section>
+<section class="section s s-aub" id="podcast">
+  <div class="wrap split split-4-7">
+    <div class="stack reveal" style="gap:26px">
+      <p class="kicker"><span>08</span><span class="line"></span><span>Podcast</span></p>
+      <h2 class="h2">Love Yourself <i>Speak Yourself</i></h2>
+      <p class="lead">Dein Podcast für Selbstliebe, persönliches Wachstum und ein erfülltes Leben. Für unterwegs, mit Gästinnen und solo.</p>
+      <div class="actions" style="gap:4px 28px"><a class="link" href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd">Spotify</a><a class="link" href="https://podcasts.apple.com/de/podcast/love-yourself-speak-yourself/id1783864488">Apple Podcasts</a><a class="link" href="#">YouTube</a></div>
+    </div>
+    <ul class="episodes" aria-label="Ausgewählte Folgen" data-stagger><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-1.jpg" alt="" width="624" height="351" loading="lazy"><span><em>mit Marina Ulm</em>Wie sich Sales leicht anfühlen: Remote Sales, Selbstwert und Authentizität</span></a></li><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-3.jpg" alt="" width="624" height="351" loading="lazy"><span><em>mit Melinda Schröder</em>Wie funktioniert der Weg vom Hustle zum Overflow wirklich?</span></a></li><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-5.jpg" alt="" width="624" height="351" loading="lazy"><span><em>mit Marula Sednawi</em>Ausstrahlung entscheidet: Präsenz, Wirkung und Selbstbewusstsein</span></a></li><li><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd"><img src="../../img/podcast-4.jpg" alt="" width="624" height="351" loading="lazy"><span><em>Solo</em>Meine 3 Prinzipien der Selbstführung</span></a></li></ul>
+  </div>
+</section>
+<section class="section s s-but">
+  <div class="wrap closing reveal">
+    <h2>Aus „irgendwann kann ich davon leben“ <i>wird ein Datum.</i></h2>
+    <a class="btn" href="#">Strategie-Infocall buchen</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer s s-nacht">
+  <div class="wrap">
+    <div class="footer-top"><span class="footer-name">Katharina <i>Niesche</i></span><span class="tag">Business-Mentorin für Coaches</span></div>
+    <div class="footer-cols">
+      <div><p class="tag">Seiten</p><a href="#">Über mich</a><a href="#">Business is Calling</a><a href="#">Kostenfreier Guide</a><a href="#">Veranstaltungen</a><a href="#">Mein Podcast</a></div>
+      <div><p class="tag">Social Media</p><a href="https://www.instagram.com/katharinaniesche">Instagram</a><a href="https://open.spotify.com/show/3E35kanFLtbwVKBiv0YYSd">Spotify</a><a href="#">YouTube</a></div>
+      <div><p class="tag">Rechtliches</p><a href="#">Datenschutzerklärung</a><a href="#">Impressum</a><span class="muted" style="padding:6px 0">© 2026 Katharina Niesche</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Selbstcheck: zwei Fragen, dann wird die passende Stufe hervorgehoben
+  {
+    const box = document.querySelector('.check');
+    const q1 = box.querySelector('[data-q="1"]'), q2 = box.querySelector('[data-q="2"]');
+    const out = box.querySelector('.check-result'), again = box.querySelector('.restart');
+    const wege = document.querySelector('.wege'), cards = [...wege.querySelectorAll('.weg')];
+    const names = ['den Free Guide', 'den Umbau', 'den Neubau'];
+    let first = null;
+    const show = (i) => {
+      cards.forEach((c, k) => c.classList.toggle('is-match', k === i));
+      wege.classList.add('has-match');
+      out.textContent = `Mein Vorschlag für dich: ${names[i]}. ` + (i === 0 ? 'Starte mit dem Blick auf dein Instagram.' : 'Im Strategie-Infocall prüfen wir das gemeinsam.');
+      again.hidden = false;
+    };
+    q1.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      first = b.dataset.a;
+      q1.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      q2.hidden = false;
+      q2.querySelector('h3').textContent = first === 'neu' ? 'Wie weit bist du mit deinem Plan?' : 'Was brauchst du gerade am meisten?';
+      const [a, z] = q2.querySelectorAll('button');
+      a.textContent = first === 'neu' ? 'Ich will erst mal einschätzen, wo ich stehe' : 'Erst mal einen ehrlichen Blick von außen';
+      z.textContent = first === 'neu' ? 'Ich will jetzt richtig loslegen' : 'Mehr Klarheit, Struktur und Buchungen';
+      q2.querySelector('button').focus();
+    }));
+    q2.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      q2.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      show(b.dataset.pick === '0' ? 0 : (first === 'neu' ? 2 : 1));
+    }));
+    again.addEventListener('click', () => {
+      q2.hidden = true; again.hidden = true; out.textContent = '';
+      box.querySelectorAll('[aria-pressed]').forEach((x) => x.removeAttribute('aria-pressed'));
+      cards.forEach((c) => c.classList.remove('is-match')); wege.classList.remove('has-match');
+      q1.querySelector('button').focus();
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schriftmuster · 8 Kombinationen · Katharina Niesche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&family=DM+Serif+Display:ital@0;1&family=Gloock&family=Libre+Caslon+Display&family=Prata&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Poppins:wght@300;600&family=Manrope:wght@300;600&family=Jost:wght@300;600&family=Mulish:wght@300;600&family=Montserrat:wght@300;600&display=swap">
+<link rel="stylesheet" href="shared/farben.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--aubergine); color: var(--sand); font: 300 15px/1.6 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1440px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 56px); }
+  .top { padding-block: 56px 40px; display: grid; gap: 16px; border-bottom: 1px solid var(--line); }
+  .top h1 { margin: 0; font: 500 clamp(32px, 4vw, 52px)/1.05 'Noto Serif Display', serif; color: var(--creme); }
+  .top h1 i { color: var(--butter); }
+  .top p { max-width: 760px; color: var(--muted); }
+  .back { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--butter); padding: 10px 0; display: inline-block; }
+  .grid { display: grid; gap: 20px; padding-block: 40px 96px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .spec { padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 18px; background: var(--pflaume); border: 1px solid var(--line); }
+  .spec:nth-child(4n+2), .spec:nth-child(4n+3) { background: var(--burgundy); }
+  .meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 600 11px 'Poppins', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--butter); }
+  .meta span:last-child { color: var(--muted); font-weight: 300; letter-spacing: 1px; text-transform: none; font-size: 13px; }
+  .spec h2 { margin: 0; font-family: var(--h); font-weight: var(--hw, 400); font-size: clamp(34px, 3.4vw, 50px); line-height: 1.05; color: var(--creme); }
+  .spec h2 i { color: var(--butter); font-weight: 400; }
+  .spec p { margin: 0; font-family: var(--b); font-weight: 300; font-size: 17px; line-height: 1.7; }
+  .floors { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
+  .floors div { padding: 14px 12px 0 0; display: flex; flex-direction: column; gap: 2px; }
+  .floors div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+  .floors small { font: 600 10px var(--b); letter-spacing: 2px; text-transform: uppercase; color: var(--butter); }
+  .floors strong { font: var(--hw, 400) 20px/1.2 var(--h); color: var(--creme); }
+  .floors em { font: italic 400 15px/1.3 var(--h); color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; background: var(--butter); color: var(--aubergine); text-decoration: none; font: 600 12px/1 var(--b); letter-spacing: 2px; text-transform: uppercase; }
+  .link { font: 600 12px/1 var(--b); letter-spacing: 2px; text-transform: uppercase; color: var(--butter); text-decoration: none; border-bottom: 1px solid currentColor; padding: 12px 0 4px; }
+  .note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="back" href="index.html">← Zur Vergleichsseite</a>
+  <h1>Schriftmuster: <i>8 Kombinationen</i> in deinen Farben</h1>
+  <p>Jede Karte zeigt dieselbe Überschrift, denselben Absatz und einen Ausschnitt der Brand-Villa. Die ersten beiden kennst du aus Konzept 1 und 2. Deine Auswahl: A, B und E. Sie sind in den Konzepten der Runde 4 im Einsatz. Gloock, Libre Caslon Display und Prata haben keine echte Kursive, der Browser neigt die Buchstaben dort nur schräg.</p>
+</header>
+
+<main class="wrap grid">
+<script>
+const PAIRS = [
+  ['A', 'Noto Serif Display', 'Poppins', 500, 'elegant und klar', 'Konzepte 1 und 4'],
+  ['B', 'Playfair Display', 'Manrope', 400, 'klassisch und glamourös', 'Konzepte 2 und 5'],
+  ['C', 'Bodoni Moda', 'Jost', 500, 'Vogue, Mode, feinste Kontraste', ''],
+  ['D', 'DM Serif Display', 'Manrope', 400, 'kräftiger und wärmer, gut lesbar', ''],
+  ['E', 'Gloock', 'Poppins', 400, 'modern-luxuriös, markante Formen', 'Konzept 3'],
+  ['F', 'Libre Caslon Display', 'Mulish', 400, 'zeitlos, wie ein Buchtitel', ''],
+  ['G', 'Prata', 'Montserrat', 400, 'Boutique, zart und edel', ''],
+  ['H', 'Cormorant Garamond', 'Poppins', 500, 'sehr fein und feminin', ''],
+];
+document.write(PAIRS.map(([id, h, b, w, mood, used]) => `
+  <article class="spec" style="--h:'${h}', serif; --b:'${b}', sans-serif; --hw:${w}">
+    <div class="meta"><span>${id} · ${h} + ${b}</span><span>${mood}${used ? ' · ' + used : ''}</span></div>
+    <h2>Niemand bucht ein Coaching-Angebot. <i>Sie buchen dich.</i></h2>
+    <p>Für Coaches, die noch nicht vom Coaching leben können. Egal ob du gerade erst startest oder längst sichtbar bist und trotzdem nicht gebucht wirst.</p>
+    <div class="floors"><div><small>Basis</small><strong>Fundament</strong><em>Wer bin ich?</em></div><div><small>03</small><strong>Der Salon</strong><em>Was verkaufe ich?</em></div><div><small>Krone</small><strong>Das Dach</strong><em>Wofür stehe ich?</em></div></div>
+    <div class="row"><a class="btn" href="#">Strategie-Infocall buchen</a><a class="link" href="#">Meine Story</a></div>
+  </article>`).join(''));
+</script>
+</main>
+</body>
+</html>

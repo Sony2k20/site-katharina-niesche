@@ -1,0 +1,48 @@
+/* Katharina Niesche · Design-Tokens (UI final)
+   Quelle: Claude-Canvas „Farbwelten für die Website“, Reihe „Die drei Seiten“.
+   Diese Werte gelten für alle Designvorlagen und später für das Astro-Projekt. */
+
+:root {
+  /* Farben */
+  --aubergine: #2D1330;   /* Hauptfläche dunkel, Text auf hell */
+  --burgundy:  #5E1328;   /* Akzentfläche, Akzenttext auf hell */
+  --butter:    #F4E3A1;   /* Akzent auf dunkel, helle Akzentfläche */
+  --creme:     #FBF4E6;   /* Seitenhintergrund */
+  --sand:      #F7EBC4;   /* Fließtext auf dunkel, ruhige Kartenfläche */
+  --pflaume:   #3B1940;   /* Karten und Flächen auf Aubergine */
+  --nacht:     #1F0B21;   /* nur Footer */
+
+  /* Linien (Haarlinien in Textfarbe mit Transparenz) */
+  --line-dark:   rgba(45, 19, 48, .19);   /* auf hell */
+  --line-light:  rgba(244, 227, 161, .25); /* auf dunkel */
+  --line-strong-light: rgba(244, 227, 161, .38);
+
+  /* Schriften */
+  --serif: 'Noto Serif Display', 'Times New Roman', serif;
+  --sans:  'Poppins', system-ui, sans-serif;
+
+  /* Schriftgrößen: Desktop-Wert aus dem Design, fließend bis zur Handy-Größe */
+  --fs-hero:    clamp(46px, 7.2vw, 92px);
+  --fs-closing: clamp(40px, 6vw, 76px);
+  --fs-h2:      clamp(36px, 5vw, 64px);
+  --fs-h2-s:    clamp(32px, 4vw, 52px);
+  --fs-h3:      clamp(28px, 3.2vw, 40px);
+  --fs-h4:      clamp(26px, 2.6vw, 32px);
+  --fs-band:    clamp(22px, 2.4vw, 30px);
+  --fs-lead:    18px;
+  --fs-body:    17px;
+  --fs-small:   16px;
+  --fs-label:   13px;
+  --fs-eyebrow: 12px;
+  --fs-tag:     11px;
+
+  /* Abstände */
+  --pad-x:  clamp(20px, 5.6vw, 72px);
+  --pad-y:  clamp(80px, 10vw, 130px);
+  --pad-y-s: clamp(64px, 8.6vw, 110px);
+  --max:    1440px;
+
+  /* Bewegung */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur:  .5s;
+}

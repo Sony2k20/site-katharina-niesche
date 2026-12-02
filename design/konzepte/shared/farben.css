@@ -1,0 +1,17 @@
+/* Gemeinsame Farbwelt aller Konzepte (Stand 27.11.2026)
+   Lila als Grund, Burgundy als zweite Fläche, Butter und Sand nur für Schrift und Akzente.
+   Nacht nur für den Footer, nie als Hauptfarbe. */
+
+:root {
+  --aubergine: #2D1330;  /* Hauptgrund */
+  --pflaume:   #3B1940;  /* Karten und Flächen auf Aubergine */
+  --burgundy:  #5E1328;  /* zweite Fläche */
+  --butter:    #F4E3A1;  /* Akzent, Kursive, Hauptbutton */
+  --sand:      #F7EBC4;  /* Fließtext */
+  --creme:     #FBF4E6;  /* Überschriften */
+  --eierschale: #F1E8D8; /* heller Hintergrund, blendet weniger als Creme */
+  --nacht:     #1F0B21;  /* nur Footer */
+  --muted:     #CDB8C3;  /* leisere Texte */
+  --line:      rgba(244, 227, 161, .2);
+  --line-strong: rgba(244, 227, 161, .4);
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bausteine · Katharina Niesche UI final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Nur für diese Übersichtsseite */
+  .bs-section { padding-block: 72px; border-top: 1px solid var(--line-dark); }
+  .bs-title { display: grid; gap: 8px; margin-bottom: 40px; }
+  .bs-title p { max-width: 640px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .swatch { border: 1px solid var(--line-dark); }
+  .swatch div { height: 120px; }
+  .swatch p { padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .swatch b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+  .type-row { display: grid; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line-dark); align-items: baseline; }
+  @media (min-width: 900px) { .type-row { grid-template-columns: 220px minmax(0, 1fr); } }
+  .type-row > span:first-child { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--burgundy); }
+  .demo { padding: 40px; }
+  .demo-grid { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<header class="header surface-aubergine">
+  <div class="wrap">
+    <a class="logo" href="index.html">Katharina Niesche</a>
+    <nav class="nav" style="display:flex;position:static;flex-direction:row;padding:0;border:0;background:none" aria-label="Vorlagen">
+      <a href="index.html">Startseite</a>
+      <a class="nav-cta" href="bausteine.html">Bausteine</a>
+    </nav>
+  </div>
+</header>
+
+<main class="surface-creme">
+  <div class="wrap" style="padding-block:96px 24px">
+    <p class="eyebrow"><span class="line"></span><span>Designsystem · UI final</span></p>
+    <h1 class="h2" style="margin-top:24px">Bausteine <i>für alle Seiten.</i></h1>
+    <p class="lead" style="max-width:720px;margin-top:24px">Jeder Baustein hier sieht auf jeder Seite gleich aus. Was hier geändert wird, ändert sich überall. Werte in <code>tokens.css</code>, Bausteine in <code>styles.css</code>.</p>
+  </div>
+
+  <!-- Farben -->
+  <section class="wrap bs-section">
+    <div class="bs-title"><p class="eyebrow"><span>01</span><span class="line"></span><span>Farben</span></p>
+      <p>Sechs Farben, keine weiteren. Helle Flächen tragen Aubergine-Text mit Burgundy-Akzent, dunkle Flächen Sand-Text mit Butter-Akzent.</p></div>
+    <div class="swatches">
+      <div class="swatch"><div style="background:var(--aubergine)"></div><p><b>Aubergine</b>#2D1330 · Hauptfläche dunkel, Text auf hell</p></div>
+      <div class="swatch"><div style="background:var(--burgundy)"></div><p><b>Burgundy</b>#5E1328 · Akzentfläche, Akzenttext auf hell</p></div>
+      <div class="swatch"><div style="background:var(--butter)"></div><p><b>Butter</b>#F4E3A1 · Akzent auf dunkel, Abschluss-Fläche</p></div>
+      <div class="swatch"><div style="background:var(--sand)"></div><p><b>Sand</b>#F7EBC4 · Text auf dunkel, ruhige Karten</p></div>
+      <div class="swatch"><div style="background:var(--creme)"></div><p><b>Creme</b>#FBF4E6 · Seitenhintergrund</p></div>
+      <div class="swatch"><div style="background:var(--nacht)"></div><p><b>Nacht</b>#1F0B21 · Footer</p></div>
+    </div>
+  </section>
+
+  <!-- Schrift -->
+  <section class="wrap bs-section">
+    <div class="bs-title"><p class="eyebrow"><span>02</span><span class="line"></span><span>Schrift</span></p>
+      <p>Noto Serif Display für Überschriften, der zweite Teil kursiv in der Akzentfarbe. Poppins Light für Text, Labels in Versalien mit weitem Abstand.</p></div>
+    <div class="type-row"><span>Hero · 92 px</span><p class="h-hero" style="font-family:var(--serif);font-weight:500">Sie buchen <i class="accent">dich.</i></p></div>
+    <div class="type-row"><span>Überschrift 2 · 64 px</span><p class="h2" style="font-family:var(--serif);font-weight:500">Noch eine Weiterbildung <i class="accent">macht dich nicht buchbarer.</i></p></div>
+    <div class="type-row"><span>Überschrift 3 · 40 px</span><p class="h3" style="font-family:var(--serif);font-weight:500">Du bist sichtbar. <i class="accent">Aber niemand bucht.</i></p></div>
+    <div class="type-row"><span>Zitat · 24 px kursiv</span><p class="quote" style="--accent:var(--burgundy)">Ich bin beide Wege gegangen, den Neubau und den Umbau.</p></div>
+    <div class="type-row"><span>Einleitung · 18 px</span><p class="lead">Die meisten Coaches lernen weiter, statt gebucht zu werden.</p></div>
+    <div class="type-row"><span>Text · 17 px</span><p>Ich hab in Coaching-Bubble-Sprache gesprochen und wollte niemanden ausschließen.</p></div>
+    <div class="type-row"><span>Eyebrow · 12 px</span><p class="eyebrow"><span>03</span><span class="line"></span><span>Was du am Ende kannst</span></p></div>
+    <div class="type-row"><span>Tag · 11 px</span><p class="tag" style="--accent:var(--burgundy)">Kostenlos · 45 Minuten · Zoom</p></div>
+  </section>
+
+  <!-- Aktionen -->
+  <section class="wrap bs-section">
+    <div class="bs-title"><p class="eyebrow"><span>03</span><span class="line"></span><span>Buttons und Links</span></p>
+      <p>Eckige Buttons ohne Rundung, immer mit Pfeil. Pro Abschnitt höchstens ein gefüllter Button, daneben ein unterstrichener Textlink.</p></div>
+    <div class="demo-grid">
+      <div class="demo surface-creme" style="border:1px solid var(--line-dark)"><div class="actions"><a class="btn btn-aubergine" href="#">Strategie-Infocall buchen</a><a class="link" href="#">Meine Story</a></div></div>
+      <div class="demo surface-sand"><div class="actions"><a class="btn btn-burgundy" href="#">Zum Neubau</a><a class="link" href="#">Guide holen</a></div></div>
+      <div class="demo surface-aubergine"><div class="actions"><a class="btn btn-butter" href="#">Strategie-Infocall buchen</a><a class="link link-quiet" href="#">Wo stehst du?</a></div></div>
+      <div class="demo surface-burgundy"><div class="actions"><a class="btn btn-butter" href="#">Alle Infos und Buchung</a><a class="link" href="#">Umbau</a></div></div>
+    </div>
+  </section>
+
+  <!-- Band -->
+  <section class="bs-section">
+    <div class="wrap bs-title"><p class="eyebrow"><span>04</span><span class="line"></span><span>Band</span></p>
+      <p>Ruhige Wortreihe zwischen zwei Abschnitten, immer auf Burgundy.</p></div>
+    <div class="band surface-burgundy"><span>Deine Story</span><span>Deine Haltung</span><span>Dein Vibe</span><span>Deine Personal Brand</span></div>
+  </section>
+
+  <!-- Listen -->
+  <section class="wrap bs-section">
+    <div class="bs-title"><p class="eyebrow"><span>05</span><span class="line"></span><span>Zeilenliste</span></p>
+      <p>Nummer oder Punkt in kursiver Serifenschrift, Text daneben, getrennt durch Haarlinien. Für Probleme, Ergebnisse, Ablauf und FAQ.</p></div>
+    <div class="rows" style="max-width:760px">
+      <div class="row"><span>01</span><span>Du hast Follower, Likes und nette Kommentare. Aber die DMs bleiben aus.</span></div>
+      <div class="row"><span>02</span><span>Deine Bio sagt, was du machst. Aber nicht, warum man gerade dich buchen sollte.</span></div>
+      <div class="row"><span aria-hidden="true">·</span><span>Zertifikat ist da, der Plan nicht.</span></div>
+    </div>
+  </section>
+
+  <!-- Karten -->
+  <section class="wrap bs-section">
+    <div class="bs-title"><p class="eyebrow"><span>06</span><span class="line"></span><span>Karten</span></p>
+      <p>Flächige Karten ohne Rundung und Schatten, direkt aneinander. Die Fläche zeigt die Rangfolge: Sand, Butter, Aubergine.</p></div>
+    <div class="cards cards-3">
+      <article class="card surface-sand"><span class="card-num" aria-hidden="true">I.</span><span class="tag">Kostenlos</span><h3 class="h4">Free Guide<span class="sub">Warum ich dir folge und buche</span></h3><p><b>Für dich, wenn</b> du erst mal allein checken willst, wie dein Instagram wirkt.</p><div class="card-foot"><a class="link" href="#">Guide holen</a></div></article>
+      <article class="card surface-butter"><span class="card-num" aria-hidden="true">II.</span><span class="tag">Kostenlos · 45 Minuten</span><h3 class="h4">Strategie-Infocall<span class="sub">45 Minuten nur für dich</span></h3><p><b>Für dich, wenn</b> du wissen willst, ob Neubau oder Umbau zu dir passt.</p><div class="card-foot"><a class="link" href="#">Infocall buchen</a></div></article>
+      <article class="card surface-aubergine"><span class="card-num" aria-hidden="true">III.</span><span class="tag">1:1 Mentoring</span><h3 class="h4">Business is Calling<span class="sub accent">Neubau oder Umbau</span></h3><p><b>Für dich, wenn</b> du es jetzt richtig angehen willst.</p><div class="card-foot"><a class="link" href="#">Neubau</a><a class="link" href="#">Umbau</a></div></article>
+    </div>
+  </section>
+
+  <!-- Formular -->
+  <section class="bs-section">
+    <div class="wrap bs-title"><p class="eyebrow"><span>07</span><span class="line"></span><span>Formularbox</span></p>
+      <p>Guide-Anmeldung, immer als helle Box auf dunkler Fläche. Kommt auf den Seiten Guide und Veranstaltungen vor.</p></div>
+    <div class="surface-aubergine" style="padding:72px var(--pad-x)">
+      <form class="form-box" style="max-width:480px;margin-inline:auto" onsubmit="return false">
+        <span class="h4-form">Hol dir deinen Guide</span>
+        <label class="field">Vorname*<input type="text" name="vorname" autocomplete="given-name" required></label>
+        <label class="field">E-Mail-Adresse*<input type="email" name="email" autocomplete="email" required></label>
+        <label class="check"><input type="checkbox" name="newsletter"><span>Ich möchte den Guide und gelegentlich Impulse, Podcastfolgen und Termine per Mail erhalten. Abmeldung jederzeit möglich. Hier geht's zur <a href="#">Datenschutzerklärung</a>.</span></label>
+        <button class="btn btn-aubergine btn-block" type="submit">Guide per Mail erhalten</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Foto-Platzhalter -->
+  <section class="wrap bs-section">
+    <div class="bs-title"><p class="eyebrow"><span>08</span><span class="line"></span><span>Foto-Platzhalter</span></p>
+      <p>Solange ein Foto fehlt, steht hier eine Farbfläche mit der Beschreibung des gewünschten Motivs.</p></div>
+    <div class="demo-grid">
+      <div class="placeholder"><span>Foto · Hochformat-Porträt, Burgundy-Outfit</span></div>
+      <div class="placeholder" style="--ph:var(--aubergine)"><span>Foto · du am Schreibtisch, Laptop und Notizbuch</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer surface-nacht">
+  <div class="wrap">
+    <div class="footer-top"><span class="footer-name">Katharina <i>Niesche</i></span><span class="footer-claim">Business-Mentorin für Coaches</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

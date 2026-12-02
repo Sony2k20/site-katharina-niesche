@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startseite · Runde 6 im Vergleich · Katharina Niesche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;600&display=swap">
+<style>
+  :root { --bg: #2D1330; --panel: #3B1940; --sand: #F7EBC4; --butter: #F4E3A1; --muted: #BFA9B4; --line: rgba(244, 227, 161, .18); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--sand); font: 300 15px/1.6 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0; font-family: 'Noto Serif Display', serif; font-weight: 500; color: #FBF4E6; }
+  h1 i { color: var(--butter); }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1520px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+  .top { padding-block: 56px 32px; display: grid; gap: 20px; }
+  .top h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; }
+  .intro { max-width: 760px; color: var(--muted); font-size: 16px; }
+  .criteria { display: flex; flex-wrap: wrap; gap: 8px; }
+  .criteria span { border: 1px solid var(--line); padding: 6px 14px; font-size: 12px; letter-spacing: 1px; color: var(--butter); }
+
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-block: 1px solid var(--line); }
+  .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); }
+  .seg button { border: 0; background: none; color: var(--muted); font: 400 13px 'Poppins', sans-serif; letter-spacing: 1px; padding: 12px 18px; cursor: pointer; min-height: 44px; }
+  .seg button[aria-pressed="true"] { background: var(--butter); color: var(--bg); }
+  .bar-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .spacer { flex: 1; }
+  .compare-btn { min-height: 44px; border: 1px solid var(--butter); background: var(--butter); color: var(--bg); font: 600 12px 'Poppins', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; padding: 0 20px; cursor: pointer; }
+  .compare-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  .grid { display: grid; gap: 40px 24px; padding-block: 40px 96px; }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card { display: flex; flex-direction: column; gap: 16px; }
+  .shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--panel); outline: 1px solid var(--line); transition: outline-color .3s, transform .4s; }
+  .shot:hover { outline-color: var(--butter); transform: translateY(-2px); }
+  .shot iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .mobile .shot { aspect-ratio: 390 / 640; max-width: 280px; }
+  .head { display: flex; gap: 14px; align-items: flex-start; }
+  .pick { flex: none; width: 32px; height: 32px; margin-top: 4px; border: 1px solid var(--muted); background: none; color: var(--bg); font: 600 13px 'Poppins', sans-serif; cursor: pointer; }
+  .pick[aria-pressed="true"] { background: var(--butter); border-color: var(--butter); }
+  .card h2 { font-size: 26px; line-height: 1.1; }
+  .card h2 small { display: block; font: 400 11px 'Poppins', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--butter); margin-bottom: 6px; }
+  .card .desc { color: var(--muted); }
+  .facts { display: grid; grid-template-columns: 92px 1fr; gap: 4px 12px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .swatches { display: flex; gap: 4px; }
+  .swatches i { width: 22px; height: 22px; border: 1px solid rgba(255, 255, 255, .15); }
+  .open { align-self: flex-start; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--butter); text-underline-offset: 4px; padding: 10px 0; }
+
+  .compare { padding-block: 24px 56px; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+  .pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pane-head { display: flex; gap: 12px; align-items: center; }
+  .pane-head select { flex: 1; min-width: 0; min-height: 44px; background: var(--panel); color: var(--sand); border: 1px solid var(--line); font: 400 14px 'Poppins', sans-serif; padding: 0 12px; }
+  .pane-head a { font-size: 12px; color: var(--butter); white-space: nowrap; }
+  .frame { position: relative; height: calc(100vh - 190px); min-height: 480px; overflow: hidden; background: #fff; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+  .mobile .frame { max-width: 390px; width: 100%; margin-inline: auto; }
+  .hidden { display: none !important; }
+  @media (max-width: 900px) { .cmp-grid { grid-template-columns: 1fr; } .frame { height: 75vh; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <h1>Startseite: <i>Selbstcheck</i> in drei Varianten</h1>
+  <p class="intro">Runde 6: Der Selbstcheck wird zum Herzstück. Inhalt und Reihenfolge sind in allen drei Varianten gleich: Hero, Laufband, „Kennst du das?“, Selbstcheck mit sieben Fragen, die drei Wege als große Spalten, Infocall, danach wie bisher. Die Varianten unterscheiden sich darin, wie Selbstcheck und Spalten aussehen. Bewegung aus Runde 5 bleibt als Vergleich. Schriften im <a href="../schriften.html" style="color:var(--butter)">Schriftmuster</a>. Frühere Runden: <a href="../archiv-runde-5/" style="color:var(--butter)">Runde 5</a>, <a href="../archiv-runde-4/" style="color:var(--butter)">Runde 4</a>, <a href="../archiv-runde-3/" style="color:var(--butter)">Runde 3</a>.</p>
+  <div class="criteria" aria-label="Deine Kriterien"><span>Selbstcheck als Reise</span><span>Ergebnis mit Zusammenfassung</span><span>Wege als große Spalten ohne Fotos</span><span>Keine hellen Boxen auf Lila</span><span>Infocall für alle sichtbar</span><span>Keine Preise auf der Startseite</span></div>
+  <div class="swatches" aria-label="Farbwelt" style="gap:8px"><i style="background:#2D1330" title="Aubergine"></i><i style="background:#3B1940" title="Pflaume"></i><i style="background:#5E1328" title="Burgundy"></i><i style="background:#F4E3A1" title="Butter"></i><i style="background:#F7EBC4" title="Sand"></i><i style="background:#F1E8D8" title="Eierschale"></i><i style="background:#1F0B21" title="Nacht, nur Footer"></i></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="bar-label">Ansicht</span>
+    <div class="seg" role="group" aria-label="Ansicht"><button type="button" data-view="grid" aria-pressed="true">Übersicht</button><button type="button" data-view="compare" aria-pressed="false">Nebeneinander</button></div>
+    <span class="bar-label">Gerät</span>
+    <div class="seg" role="group" aria-label="Gerät"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="mobile" aria-pressed="false">Handy</button></div>
+    <span class="spacer"></span>
+    <button type="button" class="compare-btn" id="compare-btn" disabled>Auswahl vergleichen (0)</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="grid" id="grid" aria-label="Alle Konzepte"></section>
+  <section class="compare hidden" id="compare" aria-label="Konzepte nebeneinander"><div class="cmp-grid" id="cmp-grid"></div></section>
+</main>
+
+<script>
+const CONCEPTS = [
+  { id: '1', path: '../1-bewegung/', name: 'Bewegung', tag: 'Vergleich aus Runde 5',
+    desc: 'Dein Favorit aus Runde 5, unverändert, damit du die neuen Varianten daran messen kannst.',
+    mood: 'Lebendig, modern, markant', fonts: 'E · Gloock + Poppins' },
+  { id: 'A', path: '2-gespraech/', name: 'Gespräch', tag: 'Variante A',
+    desc: 'Jede Frage steht groß links, die Antworten als ruhige Zeilen rechts, wie ein Gespräch mit dir. Die drei Wege sind drei randlose Farbspalten (Eierschale, Butter, Aubergine), die beim Darüberfahren breiter werden.',
+    mood: 'Ruhig, persönlich, groß', fonts: 'E · Gloock + Poppins' },
+  { id: 'B', path: '3-reise/', name: 'Reise', tag: 'Variante B',
+    desc: 'Über den Fragen läuft eine Weglinie mit den vier Etappen Einchecken, Schmerzpunkt, Ziel und Weg; die Punkte füllen sich. Die Wege stehen auf einer roten Fläche, nur durch feine Linien getrennt. Die aktive Spalte füllt sich mit ihrer Farbe.',
+    mood: 'Geführt, strukturiert, leicht', fonts: 'E · Gloock + Poppins' },
+  { id: 'C', path: '4-spiegel/', name: 'Spiegel', tag: 'Variante C',
+    desc: 'Links die Frage, rechts wächst mit jeder Antwort deine Zusammenfassung mit. Am Ende steht dort die Empfehlung. Die Wege tragen große Ziffern I, II, III, die Spalten dehnen sich weich aus.',
+    mood: 'Gespiegelt, klar, überraschend', fonts: 'E · Gloock + Poppins' },
+];
+
+const state = { view: 'grid', device: 'desktop', picked: [] };
+try { Object.assign(state, JSON.parse(localStorage.getItem('kn-konzepte-6')) || {}); state.picked = state.picked.filter(id => CONCEPTS.some(c => c.id === id)); } catch {}
+const save = () => { try { localStorage.setItem('kn-konzepte-6', JSON.stringify(state)); } catch {} };
+const byId = id => CONCEPTS.find(c => c.id === id);
+const W = () => state.device === 'mobile' ? 390 : 1440;
+
+const scaleAll = () => document.querySelectorAll('.shot, .frame').forEach(box => {
+  const f = box.querySelector('iframe'); if (!f) return;
+  const s = box.clientWidth / W();
+  f.style.width = W() + 'px';
+  f.style.height = (box.clientHeight / s) + 'px';
+  f.style.transform = `scale(${s})`;
+});
+new ResizeObserver(scaleAll).observe(document.body);
+
+function renderGrid() {
+  document.getElementById('grid').innerHTML = CONCEPTS.map(c => {
+    const i = state.picked.indexOf(c.id);
+    return `<article class="card">
+      <a class="shot" href="${c.path}" aria-label="Konzept ${c.id} öffnen"><iframe src="${c.path}" loading="lazy" tabindex="-1" title="Vorschau Konzept ${c.id}"></iframe></a>
+      <div class="head"><button class="pick" type="button" data-id="${c.id}" aria-pressed="${i > -1}" aria-label="Konzept ${c.id} zum Vergleich wählen">${i > -1 ? i + 1 : ''}</button>
+        <div><h2><small>${c.tag}</small>${c.name}</h2></div></div>
+      <p class="desc">${c.desc}</p>
+      <dl class="facts"><dt>Wirkung</dt><dd>${c.mood}</dd><dt>Schriften</dt><dd>${c.fonts}</dd></dl>
+      <a class="open" href="${c.path}">Seite öffnen</a>
+    </article>`;
+  }).join('');
+  scaleAll();
+}
+
+function renderCompare() {
+  const ids = state.picked.length ? state.picked : ['A', 'B', 'C'];
+  const grid = document.getElementById('cmp-grid');
+  grid.style.setProperty('--n', ids.length);
+  grid.innerHTML = ids.map((id, k) => `<div class="pane">
+    <div class="pane-head"><select data-slot="${k}" aria-label="Konzept in Spalte ${k + 1}">${CONCEPTS.map(c => `<option value="${c.id}"${c.id === id ? ' selected' : ''}>${c.id} · ${c.name}</option>`).join('')}</select><a href="${byId(id).path}">Öffnen</a></div>
+    <div class="frame"><iframe src="${byId(id).path}" title="Konzept ${id}"></iframe></div></div>`).join('');
+  scaleAll();
+}
+
+function render() {
+  document.body.classList.toggle('mobile', state.device === 'mobile');
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
+  document.querySelectorAll('[data-device]').forEach(b => b.setAttribute('aria-pressed', b.dataset.device === state.device));
+  document.getElementById('grid').classList.toggle('hidden', state.view !== 'grid');
+  document.getElementById('compare').classList.toggle('hidden', state.view !== 'compare');
+  const btn = document.getElementById('compare-btn');
+  btn.disabled = state.picked.length < 2;
+  btn.textContent = `Auswahl vergleichen (${state.picked.length})`;
+  state.view === 'grid' ? renderGrid() : renderCompare();
+  save();
+}
+
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-view]'); if (v) { state.view = v.dataset.view; render(); }
+  const d = e.target.closest('[data-device]'); if (d) { state.device = d.dataset.device; render(); }
+  const p = e.target.closest('.pick');
+  if (p) {
+    const i = state.picked.indexOf(p.dataset.id);
+    if (i > -1) state.picked.splice(i, 1); else if (state.picked.length < 3) state.picked.push(p.dataset.id);
+    render();
+  }
+  if (e.target.id === 'compare-btn') { state.view = 'compare'; render(); }
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('select[data-slot]'); if (!s) return;
+  const ids = state.picked.length ? [...state.picked] : ['A', 'B', 'C'];
+  ids[+s.dataset.slot] = s.value; state.picked = ids; render();
+});
+render();
+</script>
+</body>
+</html>
