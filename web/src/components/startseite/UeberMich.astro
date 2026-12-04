@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import portraitKaffee from '../../images/portrait-kaffee.jpg';
+---
+
+<section class="section full s s-aub" id="ich">
+  <div class="wrap about">
+    <div class="stack stack-28 reveal">
+      <p class="kicker"><span>06</span><span class="line"></span><span>Über mich</span></p>
+      <p class="big">Ich habe fast jeden Fehler gemacht. <i class="accent">Deshalb weiß ich, was bucht.</i></p>
+      <div class="copy"><p class="lead">Ich habe mein Business genau da aufgebaut, wo du gerade stehst: neben einem Vollzeitjob. Tagsüber in der Bank, wo ich heute ein Team führe. Abends und am Wochenende mein Coaching-Business.</p><p class="lead">Ich habe Personal- und Business-Coaching studiert. Und trotzdem habe ich seit meinem Start 2023 beim Aufbau meines ersten Business fast jeden Fehler gemacht, den man machen kann. Ich habe getestet, verworfen, neu gebaut und dabei gelernt, was wirklich bucht: eine Positionierung, die sofort verstanden wird, eine Zielgruppe so spezifisch wie möglich und Verkaufsgespräche, die sich nicht nach Verkauf anfühlen.</p></div>
+      <p class="quote">Mein eigenes Business habe ich inzwischen komplett umgebaut. Heute weiß ich glasklar, für wen ich da bin. Und ich lerne weiter, weil Businessaufbau für mich eine Obsession ist.</p>
+      <a class="link" href={links.ueberMich}>Meine ganze Story</a>
+    </div>
+    <div class="pic reveal"><Image src={portraitKaffee} alt="Katharina Niesche lachend mit einer Tasse Kaffee in einem hellen Raum" loading="lazy" style="object-position:50% 30%" /></div>
+  </div>
+</section>

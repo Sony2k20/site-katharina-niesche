@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import podcast1 from '../../images/podcast-1.jpg';
+import podcast3 from '../../images/podcast-3.jpg';
+import podcast5 from '../../images/podcast-5.jpg';
+import podcast4 from '../../images/podcast-4.jpg';
+---
+
+<section class="section s s-aub" id="podcast">
+  <div class="wrap split split-4-7">
+    <div class="stack stack-26 reveal">
+      <p class="kicker"><span>09</span><span class="line"></span><span>Podcast</span></p>
+      <h2 class="h2">Love Yourself <i>Speak Yourself</i></h2>
+      <p class="lead">Gespräche über Selbstwert, Sales und Sichtbarkeit. Für unterwegs, mit Gästinnen und solo.</p>
+      <div class="actions actions-links"><a class="link" href={links.spotify}>Spotify</a><a class="link" href={links.applePodcasts}>Apple Podcasts</a><a class="link" href={links.youtube}>YouTube</a></div>
+    </div>
+    <ul class="episodes" aria-label="Ausgewählte Folgen" data-stagger><li><a href={links.spotify}><Image src={podcast1} alt="" loading="lazy" /><span><em>mit Marina Ulm</em>Wie sich Sales leicht anfühlen: Remote Sales, Selbstwert und Authentizität</span></a></li><li><a href={links.spotify}><Image src={podcast3} alt="" loading="lazy" /><span><em>mit Melinda Schröder</em>Wie funktioniert der Weg vom Hustle zum Overflow wirklich?</span></a></li><li><a href={links.spotify}><Image src={podcast5} alt="" loading="lazy" /><span><em>mit Marula Sednawi</em>Ausstrahlung entscheidet: Präsenz, Wirkung und Selbstbewusstsein</span></a></li><li><a href={links.spotify}><Image src={podcast4} alt="" loading="lazy" /><span><em>Solo</em>Meine 3 Prinzipien der Selbstführung</span></a></li></ul>
+  </div>
+</section>

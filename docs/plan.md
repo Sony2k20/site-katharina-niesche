@@ -1,4 +1,4 @@
-# Plan: katharinaniesche.de – vom Wix-Editor zu eigenem Astro-Frontend
+# Plan: katharinaniesche.de – von Wix zur eigenen Website mit Astro
 
 ## Stand
 
@@ -6,16 +6,25 @@
 |---|---|
 | 0 – Grundlagen (Git, Archivordner, Kurzcheck Wix-Dashboard) | ✅ erledigt 29.10.2026 |
 | 1 – Content-Archiv aller Seiten (`archive/`, Inventur in `archive/inventory.md`) | ✅ erledigt 29.10.2026 |
-| 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`. Umbau-Seite fertig (04.12.2026): `design/website/umbau.html`. Danach Startseite nach Umbau-Konzept (Weiche „Wo stehst du gerade?“). Noch kein Astro |
-| 3 – Inhaltsseiten | offen |
-| 4 – Wix-Anbindung, Guide, Infocall-Buchung | offen |
+| 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`. Umbau-Seite fertig (04.12.2026): `design/website/umbau.html`. Danach Startseite nach Umbau-Konzept (Weiche „Wo stehst du gerade?“). Aktueller Stand der Startseite in Astro umgesetzt (04.12.2026): `web/` |
+| 3 – Inhaltsseiten | offen, startet wenn die Konzeption fertig ist |
+| 4 – Eigenes Backend, Guide, Infocall-Buchung | offen |
 | 5 – Launch | offen |
 
 ## Context
 
-Die Website wurde im Wix-Editor gebaut. Ziel: Das komplette Frontend entsteht künftig als Code in diesem Projekt (Astro), Wix bleibt Hosting und Backend (Buchungen, Formulare, Kontakte, E-Mails, Events). Dabei wird das Design überarbeitet und als Designsystem festgehalten. Später soll im Wix-Editor nichts mehr manuell gestaltet werden.
+Die Website wurde im Wix-Editor gebaut. Ziel: Die komplette Website entsteht künftig als Code in diesem Projekt (Astro), wird selbst gehostet und bekommt später ein eigenes Backend. Dabei wird das Design überarbeitet und als Designsystem festgehalten.
 
-Wix unterstützt genau diesen Fall offiziell („Wix-managed headless“, Astro + Wix CLI): neues Frontend als Vorschau bauen, Live-Seite bleibt unverändert, dann Umschalten – die Domain zieht auf das neue Frontend um.
+**Entscheidung 04.12.2026:** Die Wix-Anbindung entfällt, Begründung in `docs/adr/0001-eigenes-backend-statt-wix.md`. Ältere Abschnitte weiter unten, die Wix als Backend nennen („Kritisches Feedback“ und „Entscheidungen“), sind in diesem Punkt überholt.
+
+### Design und Astro laufen parallel
+
+- Katharina arbeitet in `design/`, die Astro-Umsetzung passiert in `web/`. Design und Texte entstehen immer zuerst in `design/`.
+- `web/` hat eigene Kopien von Styles, Skripten und Fotos. Fertige Stände werden bewusst übernommen. Die Startseite entspricht `design/website/` aus Commit 6205105.
+- Das Markup der Komponenten ist dasselbe wie im Design, damit sich Änderungen leicht vergleichen und nachziehen lassen. In `web/src/scripts/selbstcheck.js` sind nur die Linkziele angepasst.
+- Alle Linkziele stehen in `web/src/data/links.ts`. Seiten, die es noch nicht gibt, sind dort `OFFEN` und führen absichtlich nirgendwohin.
+- Vorschau: `npm install` und `npm run dev` in `web/`, dann `http://localhost:4321`.
+- Testseite: `https://katharinaniesche.csnguyen.de` (Homeserver). Ein Push auf `main` mit Änderungen in `web/` rollt sie automatisch aus.
 
 ### Bestandsaufnahme der Live-Seite (aus Sitemap + Seitenprüfung)
 
@@ -83,33 +92,32 @@ Werkzeug: Built-in-Browser (Text, Links, Screenshots) + `curl` für Sitemaps und
 - **Runde 7 (02.12.2026):** Spiegel ist die Grundlage (Feedback von Katharina und ihrem Freund). „Kennst du das?“ ohne Garantie-Text, Aussagen rechts in Poppins; der Garantie-Satz steht jetzt im Abschluss. Selbstcheck: Antworten immer untereinander, nach jedem Klick rechts die Rückmeldung genau zu dieser Antwort, weiter erst mit „Weiter“; am Ende eine Auswertung als Text (was schon gut ist, wo das meiste Potenzial liegt, Ziel) und die Empfehlung mit Begründung. Die drei Wege wie bei Bewegung als Karten im roten Rahmen, die aktive bzw. empfohlene Karte geht auf („Deine Empfehlung“), die anderen zeigen dann nur Ziffer und Überschrift. Infocall im selben Rot mit feiner Butter-Linie: „Du willst eine persönliche Analyse, wo du gerade stehst?“ Neue Überschrift: „Ein Business, das gebucht wird. Und der Skill, mit dem du weiter wächst.“ Sprache: einfach, menschlich, leicht Denglisch, konkret statt Floskeln (siehe PRODUCT.md). Logik in `shared/selbstcheck2.js`, Runde 6 in `archiv-runde-6/`.
 - **Runde 7b (02.12.2026), Durchsicht Aufbau und Aussagen:** Hero-Satz zurück zum 9-to-5 („gebucht statt verglichen“, „aus ‚irgendwann kündige ich‘ ein Datum“), Überschrift „Gebucht wirst du.“, Selbstcheck als Hauptbutton. Thema Zeit: neuer Punkt bei „Kennst du das?“ und neue Frage im Selbstcheck (unter 5 Stunden zu wenig, 5–6 Voraussetzung, bis 10 optimal). „Business is Calling“ in einem Satz bei den Wegen erklärt. Über mich: Business neben dem Vollzeitjob in der Bank, Studium Personal- und Business-Coaching, Start 2023 (zu bestätigen). Veranstaltungen mit dem We Are Worthy Retreat (7.–10. März 2027, Reichenbach). Abschluss: „Aus ‚irgendwann kündige ich‘ wird ein Datum.“ Bewusst später: Angebotsseiten mit Details und FAQ, Kundenstimmen, neuer Business-Podcast (Mitte 2027); bis dahin bleibt der alte Podcast mit sachlicher Beschreibung.
 - Erst wenn das UI-Design steht, folgt der Astro-Aufbau.
-- Astro-Projekt unter `web/` als normales Astro-Projekt anlegen (noch ohne Wix; lässt sich laut Wix-Doku später verknüpfen). Lokale Vorschau per Astro-Dev-Server.
-- Startseite gemeinsam überarbeiten (Ansatzpunkte: Kontrast der Podcast-Pills ~1,9:1, gemischte Fließtext-Schriften, kleines Hero-Foto, fehlende/falsche Links).
-- Daraus: `web/src/styles/tokens.css` (Farben, Typo-Skala, Abstände, Radien, Schatten, Animationen), Komponenten in `web/src/components/` (Button, Eyebrow, Section, Card, NoteCard, Testimonial, TornEdge, Marquee, FormField …), Layout `web/src/layouts/Base.astro` (Header, Footer, SEO, Consent).
-- Lebendes Designsystem: `web/src/pages/styleguide.astro` zeigt alle Bausteine – Prüfstelle für jede spätere Seite.
-- Wiederverwenden aus dem Nachbau: Farbwerte und Maße aus `styles.css`, Animationswerte (Float-in 1200 ms / 60 px, Grow-in, Reveal, Laufband 53 px/s) aus `index.html`.
+- Astro-Projekt unter `web/`, umgesetzt am 04.12.2026. Eine eigene Styleguide-Seite entfällt, `DESIGN.md` und `design/website/vorlage.html` erfüllen den Zweck.
 - Nicht übernehmen: Medien aus der Wix-Bibliothek (Stockfoto im Mentoring-Teaser, Papierkanten-Form) – Lizenz nur für Wix-Seiten. Papierkante neu zeichnen, Teaserbild durch eigenes Foto ersetzen.
 - Poppins lokal einbinden (DSGVO), nicht von Google laden.
 
 ### Phase 3 – Inhaltsseiten (ohne Wix-Funktionen)
 Reihenfolge: 1:1 Business is Calling → Über mich → Veranstaltungen (Buchung per PDF-Link) → Linktree → Impressum/Datenschutz.
-Seitentexte als Astro-Inhalte im Repo. Bisherige URLs bleiben gleich. CTAs „Strategie-Infocall buchen“ zeigen vorerst auf `/book-online` (Platzhalter bis Phase 4).
+Seitentexte als Astro-Inhalte im Repo. Bisherige URLs bleiben gleich. CTAs „Strategie-Infocall buchen“ bleiben bis Phase 4 offen.
 
-### Phase 4 – Wix-Anbindung, dann Guide und Infocall-Buchung
-Sicherheit laut Wix: Die bestehende Seite bleibt live und unverändert, das neue Frontend läuft als separate Vorschau. Erst beim Umschalten wird die alte Seite unveröffentlicht (nicht gelöscht), „Switch back“ ist möglich. Achtung: Testanmeldungen/-buchungen aus der Vorschau landen in den echten Wix-Daten → mit eigener E-Mail testen, Testbuchungen danach stornieren.
-- Astro-Projekt `web/` mit der bestehenden Wix-Seite verknüpfen (Login im Browser macht der/die Nutzer:in selbst); Vorschau-URL per `npx wix preview`.
-- **Guide:** Formular anbinden → Prüfen: Kontakt erscheint in Wix, Guide-Mail kommt an, Newsletter-Einwilligung wird gespeichert. Erst danach Seite fertig gestalten.
-- **Strategie-Infocall:** Weg festlegen (eigene Kalenderoberfläche über Bookings-API oder Wix-gehostete Buchungsseite), dann Buchungsseite im Designsystem bauen und Platzhalter-Links ersetzen.
-- Cookie-Banner (Usercentrics) und Analytics im neuen Frontend einbinden.
+### Phase 4 – Eigenes Backend, dann Guide und Infocall-Buchung
+Technik und Details werden geklärt, wenn es so weit ist. Nötige Funktionen:
+- **Strategie-Infocall:** Termine anzeigen und buchen (45 Minuten, Zoom).
+- **Free Guide:** Anmeldung mit Newsletter-Einwilligung, Guide kommt per Mail.
+- **Kontaktverwaltung** für Anmeldungen und Buchungen.
 
 ### Phase 5 – Launch
 - Gestrichene Seiten: Weiterleitungen laut `archive/inventory.md` (Event-Seiten → `/veranstaltungen`, Profil → `/ueber-mich`, Blog, Programme, Spenden, Preispläne → `/`).
 - SEO: Titles/Descriptions aus dem Archiv übernehmen, Sitemap, OG-Bilder.
-- Vollständige Abnahme in der Vorschau, dann Umschalten über Wix.
+- Eigenen Server mit Standort in Deutschland mieten und einrichten.
+- Vor der Kündigung von Wix klären, ob Domain und Mailadressen dort liegen, und Kontakte exportieren.
+- In `web/src/data/links.ts` darf kein `OFFEN` mehr stehen.
+- Suchmaschinen-Sperre der Testseite in `web/nginx/default.conf` entfernen.
+- Vollständige Abnahme in der Vorschau, dann die Domain umschalten und Wix kündigen.
 
 ## Verifikation
 - Phase 1: Jede URL aus den Wix-Sitemaps hat einen Archiv-Eintrag mit Entscheidung.
 - Phase 0: Kurzcheck im Dashboard ohne Haken (oder Plan wird angepasst).
-- Phase 4: Testanmeldung über das neue Guide-Formular erscheint in den Wix-Kontakten, Guide-Mail kommt an; Testbuchung des Infocalls erscheint im Wix-Kalender und wird danach storniert.
+- Phase 4: Testanmeldung für den Guide und Testbuchung des Infocalls einmal komplett durchgespielt.
 - Phase 2–4: Jede Seite im Browser auf 1440 px und 375 px geprüft, gegen Archiv-Screenshots abgeglichen; Kontrast ≥ 4,5:1; Formulare/Buchung in der Vorschau einmal komplett durchgespielt; Lighthouse für Performance/Accessibility/SEO.
 - Phase 5: Alle alten URLs liefern 200 oder 301; Impressum/Datenschutz erreichbar; Cookie-Banner blockiert Tracking bis zur Zustimmung.

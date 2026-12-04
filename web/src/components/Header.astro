@@ -1,0 +1,11 @@
+---
+import { links } from '../data/links';
+---
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href={links.start}>Katharina Niesche</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menü</button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation"><div class="nav-drop"><button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-angebote">1:1 Mentoring</button><div class="nav-drop-panel" id="nav-angebote"><a href={links.neubau}>Business is Calling Neubau<small>Ready, dein Coaching-Business zu starten?</small></a><a href={links.umbau}>Business is Calling Umbau<small>Ready, dein bestehendes Business zu schärfen?</small></a></div></div><a href={links.guide}>Free Guide</a><a href={links.ueberMich}>Über mich</a><a href={links.veranstaltungen}>Veranstaltungen</a><a class="cta" href={links.infocall}>Strategie-Infocall</a></nav>
+  </div>
+</header>

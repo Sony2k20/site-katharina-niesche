@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import portraitGarten from '../../images/portrait-garten.jpg';
+---
+
+<section class="hero s s-aub" id="start">
+  <div class="hero-photo"><Image src={portraitGarten} alt="Katharina Niesche lächelnd mit einer Tasse Kaffee im Garten" style="object-position:50% 22%" loading="eager" fetchpriority="high" /></div>
+  <div class="wrap">
+    <div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Business-Mentorin für Coaches</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Niemand bucht ein</span></span><span class="ln"><span>Coaching-Angebot.</span></span><span class="ln"><span><i>Gebucht wirst du.</i></span></span></h1>
+      <p class="lead">Für Coaches, die ihr Business neben dem 9-to-5 aufbauen. Damit du gebucht statt verglichen wirst und aus „irgendwann kündige ich“ ein Datum wird.</p>
+      <div class="actions"><a class="btn" href="#check">Selbstcheck machen · 3 Minuten</a><a class="link link-quiet" href={links.infocall}>Strategie-Infocall buchen</a></div>
+    </div>
+  </div>
+</section>
