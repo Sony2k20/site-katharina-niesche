@@ -8,7 +8,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-# Ohne Renovate in diesem Repo: Minor-Tag, damit nginx-Patches beim nächsten Build mitkommen.
+# Minor-Tag: Patches kommen beim nächsten Build mit, neue Minors hebt Renovate.
 FROM nginx:1.31-alpine
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html

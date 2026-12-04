@@ -1,0 +1,24 @@
+name: CI
+
+# Ohne paths-Filter: Renovate mergt nur PRs, die einen grünen Check haben.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      # Nur bauen, nicht veröffentlichen. Enthält astro check und den Astro-Build.
+      - uses: docker/build-push-action@v7
+        with:
+          context: web
+          platforms: linux/amd64
+          push: false
+          cache-from: type=gha
