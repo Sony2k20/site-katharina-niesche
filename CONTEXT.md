@@ -18,6 +18,7 @@ _Avoid_: Relaunch, Upgrade
 
 **Brand-Villa**:
 Das Bild für Katharinas Methode: Das Business wird von innen nach außen gebaut, in festen Etagen (Fundament, Empfang, Wohnzimmer, Salon, Balkon, Dach).
+Fundament (Wer bin ich? Geschichte, Stärken, Vibe, Sprache), Empfang (Wen empfange ich? Wunschkunden und Positionierung), Wohnzimmer (Was biete ich an? Das Angebot als Weg vom Problem zur Lösung), Salon (Wie verkaufe ich? Das Verkaufsgespräch), Balkon (Wo zeige ich mich? Sichtbarkeit online und offline), Dach (Wofür stehe ich? Die Brand mit Expertise, Botschaft und Haltung). Belegung seit 02.12.2026.
 _Avoid_: Framework, Modell
 
 **Strategie-Infocall**:
@@ -25,7 +26,7 @@ Das kostenlose 45-minütige Zoom-Gespräch vor Umbau oder Neubau: Hier klären w
 _Avoid_: Erstgespräch, Discovery Call, Kennenlerngespräch
 
 **Free Guide**:
-Der kostenlose Guide „Warum ich dir folge und buche“, ein Selbstcheck des eigenen Instagram aus Sicht der Wunschkundin.
+Der kostenlose Guide „Warum ich dir folge und buche“, ein Selbstcheck des eigenen Instagram aus Sicht der Wunschkunden.
 _Avoid_: Freebie, Lead Magnet, E-Book
 
 **Veranstaltungen**:
@@ -41,7 +42,7 @@ Die interaktive Fragenreihe auf der Startseite (Einchecken, Schmerzpunkt, Ziel, 
 _Avoid_: Quiz, Test
 
 **Engpass**:
-Die Stelle, an der es bei einer Coach gerade am meisten hakt: Wunschkundin, Angebot, Content oder Pitch.
+Die Stelle, an der es bei einer Coach gerade am meisten hakt: Wunschkunden, Angebot, Content oder Pitch.
 _Avoid_: Problem, Schwäche
 
 ## Menschen
@@ -50,6 +51,6 @@ _Avoid_: Problem, Schwäche
 Eine Frau mit abgeschlossener Coaching-Ausbildung, die ihr Business als Personal Brand aufbauen will, oft noch neben dem Job.
 _Avoid_: Klientin, Teilnehmerin
 
-**Wunschkundin**:
-Die Kundin, die eine Coach erreichen will. Nicht Katharinas eigene Kundin.
-_Avoid_: Zielgruppe (wenn eine einzelne Person gemeint ist), Avatar
+**Wunschkunden**:
+Die Kunden, die eine Coach erreichen will. Nicht Katharinas eigene Kundinnen. Auf der Website immer „Kunden“ und „Wunschkunden“, weil offen ist, ob Frauen oder Männer bei einer Coach buchen (seit 03.12.2026). Katharinas eigene Kundinnen bleiben „Kundinnen“.
+_Avoid_: Wunschkundin, Kundinnen (für die Kunden einer Coach), Zielgruppe (wenn eine einzelne Person gemeint ist), Avatar

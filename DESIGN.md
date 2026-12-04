@@ -1,16 +1,17 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 02.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig und gilt als Vorlage für die Umbau-Seite. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
 | Datei | Inhalt |
 |---|---|
 | `design/website/index.html` | Die fertige Startseite. Referenz für alles hier. |
+| `design/website/neubau.html` | Verkaufsseite Business is Calling · Neubau. Vorlage für die Umbau-Seite. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
 | `design/website/assets/website.css` | Alle Bausteine (Flächen, Typografie, Buttons, Kopfzeile, Hero, Listen, Footer, Selbstcheck usw.). |
-| `design/website/assets/website.js` | Gemeinsames Verhalten: Handy-Menü, Einblenden beim Scrollen, Pause für das Laufband. |
+| `design/website/assets/website.js` | Gemeinsames Verhalten: Handy-Menü, Aufklappmenü, Einblenden beim Scrollen, Pause für das Laufband, Aufleuchten der Brand-Villa. Dazu die Bausteine der Angebotsseiten (Scroll-Bühnen, Fragen, Waage, Telefon), die nur laufen, wenn eine Seite sie hat. |
 | `design/website/assets/selbstcheck.js` | Der Selbstcheck mit allen Fragen und Rückmeldungen (nur Startseite). |
 | `design/website/img/` | Fotos von Katharina, Retreat-Foto und Podcast-Cover. |
 
@@ -120,7 +121,8 @@ Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorg
 - `.full` lässt einen Abschnitt am Desktop (ab 900px) genau einen Bildschirm unter der Kopfzeile füllen und zentriert den Inhalt senkrecht. Alle Hauptabschnitte der Startseite nutzen das, außer Veranstaltungen (eigene Höhe), Podcast und Abschluss.
 - `.stack` stapelt Label, Überschrift und Text mit 24px Abstand. `.stack-26` und `.stack-28` für 26 und 28px.
 - `.section-head` setzt 48px Abstand unter den Kopf eines Abschnitts, `.section-head-lg` 56px. `.measure` begrenzt ihn auf 860px, `.narrow` eine Überschrift auf 20 Zeichen.
-- Zweispaltiges Raster ab 900px mit `.split` und einer Aufteilung. `.split-5-6` (links 5, rechts 6, senkrecht mittig), `.split-6-5` (unten bündig), `.split-4-7` (schmale Spalte links). Spaltenabstand `clamp(40px, 6vw, 88px)`. Darunter stehen die Spalten untereinander.
+- Zweispaltiges Raster ab 900px mit `.split` und einer Aufteilung. `.split-5-6` (links 5, rechts 6, senkrecht mittig), `.split-6-5` (unten bündig), `.split-4-7` (schmale Spalte links), `.split-even` (zwei gleich breite Spalten, oben bündig, z. B. Für dich und Nicht für dich). Spaltenabstand `clamp(40px, 6vw, 88px)`. Darunter stehen die Spalten untereinander.
+- `.gap-top` setzt `clamp(72px, 9vw, 120px)` Abstand nach oben, wenn ein Abschnitt einen zweiten Block bekommt (z. B. Zusammenarbeit unter Warum ich, Infocall-Zeile unter der Brand-Villa).
 - Abstände zwischen Buttons und Links in `.actions` sind 16px senkrecht und 28px waagerecht.
 - Breakpoints sind 700px, 760px, 900px, 1000px, 1040px und 1100px (siehe Abschnitt 6).
 
@@ -130,12 +132,14 @@ Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorg
 
 Fest oben (sticky), Aubergine, 84px hoch, feine Butter-Linie darunter. Logo links in Gloock, rechts die Navigation in Großbuchstaben. Der letzte Punkt `Infocall` ist ein Butter-Button (`.cta`). Unter 1040px wird daraus der Knopf `Menü` mit drei Strichen, das Menü klappt als Liste mit feinen Linien darunter auf.
 
+**Aufklappmenü** (`.nav-drop`, freigegeben am 02.12.2026). „Business is Calling“ ist ein Knopf und führt selbst nirgendwohin. Er öffnet bei Maus darüber, Klick oder Tastatur ein Feld mit Neubau und Umbau, Escape oder ein Klick daneben schließt es. Das Feld ist Aubergine mit feiner Butter-Linie als Rand, also keine helle Box. Jeder Eintrag zeigt Name und Laufzeit im Stil der Navigation und darunter einen kurzen Satz in der leisen Farbe (Poppins 300, 14px), getrennt durch eine feine Linie. Unter 1040px steht „Business is Calling“ als Überschrift im Handy-Menü, Neubau und Umbau stehen eingerückt darunter und sind immer offen. Solange es die Umbau-Seite nicht gibt, führt „Umbau“ auf `index.html#wege`.
+
 ```html
 <header class="header">
   <div class="wrap">
     <a class="logo" href="index.html">Katharina Niesche</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menü</button>
-    <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="#">Business is Calling</a><a href="#">Free Guide</a><a href="#">Über mich</a><a href="#">Veranstaltungen</a><a class="cta" href="#">Infocall</a></nav>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation"><div class="nav-drop"><button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-angebote">Business is Calling</button><div class="nav-drop-panel" id="nav-angebote"><a href="neubau.html">Neubau · 6 Monate<small>Du startest ganz neu.</small></a><a href="index.html#wege">Umbau · 4 Monate<small>Dein Angebot steht. Jetzt schärfen wir es für zahlende Kunden.</small></a></div></div><a href="#">Free Guide</a><a href="#">Über mich</a><a href="#">Veranstaltungen</a><a class="cta" href="#">Infocall</a></nav>
   </div>
 </header>
 ```
@@ -193,6 +197,18 @@ Inhalte stehen direkt auf der Fläche und werden nur durch feine Linien (`var(--
 
 <ol class="mirror" data-stagger><li><span aria-hidden="true">1</span><strong>Titel</strong><p>Text.</p></li></ol>
 ```
+
+### Brand-Villa als Zeichnung
+
+Freigegeben am 02.12.2026 für die Angebotsseiten (Neubau, später Umbau). Links eine Strichzeichnung der Villa als SVG direkt im HTML, rechts die Liste der sechs Stockwerke (`.villa-list`) mit Label, Name in Gloock, Frage in Akzentfarbe und einem Satz. Unter 900px steht die Zeichnung über der Liste.
+
+- Feine Linien in Butter (60 % Deckkraft) auf dunkler Fläche, keine Füllungen, keine Farben außer Butter.
+- Stockwerke im Bild: Fundament ist der Sockel, Empfang die Eingangstür, Wohnzimmer und Salon die Fenster links und rechts im Erdgeschoss, Balkon der Balkon oben in der Mitte, Dach das Dach. Fundament und Dach tragen ihren Namen als kleines Label, die Räume die Ziffern 1 bis 4 in Gloock im Kreis.
+- Jede Stelle hat `data-zone`, der passende Listenpunkt dieselbe. Maus darüber oder Klick lässt beide aufleuchten (Linien in voller Butter, leichte Butter-Füllung, Name in Akzentfarbe). Alle Texte sind immer sichtbar.
+- Mit `data-watch` zeichnet sich die Villa beim Scrollen einmal auf, vom Fundament bis zum Dach (`--d` an jeder Gruppe gibt die Reihenfolge vor, jede Linie hat `pathLength="1"`). Bei reduzierter Bewegung steht sie sofort fertig da.
+- Markup in `design/website/neubau.html`, Abschnitt `#villa`.
+
+Die Belegung der Stockwerke steht in `CONTEXT.md`. Auf der Startseite zeigt `.plan` dieselben Stockwerke als Schritte auf einer Linie.
 
 ### Buttons mit Pfeil
 
@@ -253,6 +269,26 @@ Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter d
 </section>
 ```
 
+**Abschluss mit klingelndem Telefon** (Angebotsseiten, freigegeben am 04.12.2026): Links ein altes Telefon mit Wählscheibe als Strichzeichnung, gezeichnet wie die Brand-Villa (feine Linien in `--fg`, keine Flächen außer der Wählscheibe in `--bg`). Nur der Griff des Hörers, die Ziffern und die Klingelbögen sind in Akzentfarbe (auf Butter also Burgundy). Rechts der Text mittig in seiner Spalte, unter dem Button die Zeile „Kostenlos · Unverbindlich · 45 Minuten · Zoom“ (`.closing-cta`). Sobald das Telefon zu großen Teilen zu sehen ist, zeichnet es sich Teil für Teil auf. Danach klingelt es immer wieder zweimal kurz mit Pause, der Hörer klappert auf der Gabel. Bei reduzierter Bewegung steht es still da. Unter 900px steht das Telefon über dem Text. Markup in `design/website/neubau.html`.
+
+### Bausteine der Angebotsseiten (Neubau, später Umbau)
+
+Freigegeben am 04.12.2026 mit der Neubau-Seite. Markup in `design/website/neubau.html`, Styles im letzten Teil von `website.css`, Verhalten im zweiten Teil von `website.js`. Die Umbau-Seite übernimmt diese Bausteine.
+
+- **Bildschirm-Abschnitt** `.fit`: wie `.full`, aber Abstände und Schriften wachsen mit der Bildschirmhöhe (`svh`). Großer Bildschirm luftig, kleiner Laptop kompakt, alles passt ab 1280×720 auf einen Bildschirm. Jeder Abschnitt der Angebotsseite nutzt das.
+- **Hero „Bühne“** `.h1-stage`: Foto über die ganze Fläche, Burgundy läuft von links und unten als Verlauf hinein, Text unten links. Fläche `s-bur`. Unter 900px steht das Foto oben und der Text schiebt sich darüber.
+- **Schmerzpunkte mit Überleitung** `.pain-turn`: unter der `.pain`-Liste ein Satz in Gloock über die ganze Breite („Girl, …“), davor eine kurze Linie in Akzentfarbe, rechts ein Pfeil ↓ ohne Kreis. Der Pfeil ist ein Link mit `data-jump` und gleitet langsam (1,6 Sekunden) zum nächsten Abschnitt.
+- **Aussagen „… in 6 Monaten“** `.zs.zs-list`: Liste in Poppins 300 mit feinen Linien, jede Aussage beginnt mit „…“ in Akzentfarbe.
+- **Karteikasten** `.z3.z3-plus` mit `data-steps`: links Überschrift und Aussagen, rechts eine Kiste in Burgundy mit Butter-Kante, Schild „Positionierungen“ und Innenwand in Aubergine. Darin stecken Karteikarten `.kk` (abgerundet, je eine Fläche `s-but`, `s-aub` oder `s-bur`, Bereich in Gloock, Pitch in Poppins, Angebot unten mit feiner Linie). Jede Karte hat oben einen Reiter mit ihrem Bereich (`data-area`). Der Abschnitt bleibt beim Scrollen stehen, und alle halbe Bildschirmhöhe wird die nächste Karte herausgezogen. Am Handy und bei reduzierter Bewegung liegen die Karten untereinander.
+- **Villa-Übergang „Neu geschrieben“** `.vx` mit `data-vx`: Brand-Villa und Die Zusammenarbeit teilen sich eine stehende Bühne, das Haus gibt es nur einmal. Beim Scrollen löscht sich die Überschrift von 03 Buchstabe für Buchstabe (mit blinkendem Strich), die von 04 wird getippt, die Nummer springt von 03 auf 04 und die Fläche wechselt von Burgundy zu Aubergine. Danach läuft rechts die Zusammenarbeit als Linie mit Punkten (`.tl`) durch. Das passende Stockwerk leuchtet im Haus auf. Am Ende steht der letzte Link „Strategie-Infocall buchen“ unten auf einer Linie mit dem Fundament, und der letzte Punkt füllt sich. Am Handy stehen beide Abschnitte untereinander, der zweite auf Aubergine.
+- **Warum ich** `.ich-story.ich-short`: Geschichte mit fetten Schlagwörtern (`<b>`), damit man sich durch den Text hangeln kann, Zitat darunter, Foto rechts im Hochformat.
+- **Nummerierte Punkte mit Schlusssatz** `.proof-para`: unter `.mirror` ein Satz in Gloock in Akzentfarbe, darunter ein dünner Satz in Poppins 300.
+- **Passt das zu dir?** `.ck` mit `data-check`: links Haken für „Für dich, wenn …“, rechts für „Nicht für dich, wenn …“, in der Mitte eine Waage als Strichzeichnung, die mit jedem Haken kippt und eine Tendenz anzeigt. Die Haken bleiben nur auf der Seite und werden nirgends gespeichert oder verschickt.
+- **Investment** in `#investment`: fette Punkte in Akzentfarbe, Preis groß als `.big`, „inkl. MwSt.“ halb so groß (`.price-note`), Ratenzahlung leise darunter, dann der Button.
+- **Darüberschieben** `.ff` mit `data-ff`: Investment (`.ff-a`, Burgundy) und Fragen (`.ff-b`, Aubergine) liegen auf einer stehenden Bühne. Sie bleibt kurz stehen, dann schiebt sich die Fragen-Fläche mit runden Ecken oben und einem weichen Schatten von unten darüber, Investment tritt leicht zurück. Am Handy stehen beide untereinander.
+- **Fragen mit Foto** `.fq.fq-photo` mit `data-faq`: links Überschrift und darunter ein Foto bis zum unteren Rand, rechts nummerierte Fragen (Ziffer in Gloock, Akzentfarbe) mit Pfeil ↓, der sich beim Öffnen dreht. Immer nur eine Antwort ist offen. Die angeklickte Frage bleibt genau unter der Maus und die Antwort öffnet sich nach unten, so kann man mit einem zweiten Klick an derselben Stelle wieder schließen. Darunter eine leise Zeile statt Button („Deine Frage ist nicht dabei? Stell sie mir im Strategie-Infocall.“).
+- **Abschluss mit klingelndem Telefon** `.tel` mit `data-tel`: siehe Abschluss.
+
 ### Footer
 
 Nacht-Fläche. Oben groß der Name in Butter, rechts daneben das Label, darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
@@ -286,6 +322,24 @@ Die Startseite folgt dieser Reihenfolge:
 | Abschluss | `s-but` |
 | Footer | `s-nacht` |
 
+Die Neubau-Seite folgt dieser Reihenfolge:
+
+| Abschnitt | Fläche |
+|---|---|
+| Hero „Bühne“ | `s-bur` mit Foto |
+| 01 Wo du gerade stehst | `s-aub` |
+| 02 In 6 Monaten (Karteikasten) | `s-egg` (Karten `s-but`, `s-aub`, `s-bur`, `s-but`) |
+| 03 Die Brand-Villa | `s-bur`, geht im Villa-Übergang über in |
+| 04 Die Zusammenarbeit | `s-aub` |
+| 05 Warum ich | `s-egg` |
+| Laufband | `s-bur` |
+| 06 Warum das funktioniert | `s-egg` |
+| 07 Passt das zu dir? | `s-aub` |
+| 08 Was du bekommst | `s-bur`, darüber schiebt sich |
+| 09 Bevor du startest (Fragen) | `s-aub` |
+| Abschluss mit Telefon | `s-but` |
+| Footer | `s-nacht` |
+
 Regeln dafür:
 
 1. Zwei Abschnitte mit derselben Fläche stehen nie direkt untereinander.
@@ -304,6 +358,7 @@ Regeln dafür:
 - Unter 900px stehen alle `.split`-Spalten untereinander, Abschnitte füllen nicht mehr den ganzen Bildschirm (`.full` wirkt nicht), `.mirror` wird einspaltig, `.plan` zweispaltig ohne Linie, Über mich zeigt das Foto unter dem Text.
 - Unter 760px steht das Hero-Foto oben (60% der Bildschirmhöhe), der Text schiebt sich darüber, der Farbverlauf kommt von unten.
 - Unter 1000px stehen die Wege-Karten untereinander und zeigen alle Inhalte. Im Selbstcheck steht die Rückmeldung direkt unter den Antworten und vor dem Weiter-Button.
+- Auf den Angebotsseiten gibt es unter 900px keine stehenden Bühnen. Karteikasten, Villa-Übergang und Darüberschieben werden zu normalen Abschnitten untereinander, das Telefon steht über dem Abschluss-Text. Bei reduzierter Bewegung bleiben Karteikasten und Darüberschieben ebenfalls normale Abschnitte, der Villa-Übergang springt ohne Tippen direkt um.
 - `.results` hat eine Spalte unter 700px, zwei bis 1100px, darüber drei. Der Footer hat unter 700px eine Spalte.
 - Seitenrand und Abstände wachsen fließend mit (`clamp`), Schriftgrößen ebenso. Es gibt keine eigenen Handy-Schriftgrößen.
 - Tippflächen sind mindestens 44px hoch. Nichts darf seitlich überstehen.
