@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro frontend, Wix-managed headless (Wix bleibt Hosting und Backend). Konzepte in `design/` sind statisches HTML/CSS. Quelle: `docs/plan.md`.
+Astro in `web/`, selbst gehostet, eigenes Backend folgt später (kein Wix). Designvorlagen in `design/` sind statisches HTML/CSS. Quelle: `docs/plan.md`.
 
 ## Users
 
@@ -24,8 +24,8 @@ Kundinnen buchen nicht ein Coaching-Angebot, sondern die Person: Das Business wi
 
 ## Operating Context
 
-- Hauptaktion: Strategie-Infocall über Wix Bookings (`/book-online`).
-- Einstiege: kostenloser Guide „Warum ich dir folge und buche“ (Wix Forms, `/guide`), Podcast „Love Yourself Speak Yourself“ (Spotify, YouTube), Veranstaltungen und Retreats (`/veranstaltungen`).
+- Hauptaktion: Strategie-Infocall, Buchung später über das eigene Backend.
+- Einstiege: kostenloser Guide „Warum ich dir folge und buche“ (`/guide`, Anmeldung später über das eigene Backend), Podcast „Love Yourself Speak Yourself“ (Spotify, YouTube), Veranstaltungen und Retreats (`/veranstaltungen`).
 - Kernangebot: 1:1-Mentoring „Business is Calling“ in zwei Varianten: Neubau (6 Monate, Business steht noch nicht) und Umbau (4 Monate, sichtbar, aber nicht gebucht). Begriffe in `CONTEXT.md`.
 
 ## Brand Commitments

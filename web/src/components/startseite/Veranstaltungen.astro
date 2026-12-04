@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import kerzen from '../../images/kerzen.jpg';
+---
+
+<section class="events s s-bur">
+  <Image src={kerzen} alt="Kerzenlicht an einem gedeckten Tisch bei einem Retreat-Abend" loading="lazy" />
+  <div class="wrap"><div class="events-text reveal">
+    <p class="kicker"><span>08</span><span class="line"></span><span>Veranstaltungen</span></p>
+    <h2 class="h2">Workshops, Events und Retreats. <i>Nicht zuhören, sondern umsetzen.</i></h2>
+    <p class="lead">Live und vor Ort, mit Frauen, die genauso viel Bock haben wie du.</p>
+    <p class="next"><span class="tag">Als Nächstes</span><b>We Are Worthy Retreat</b> 7. bis 10. März 2027 · Reichenbach · 6 Plätze · gemeinsam mit Saskia</p>
+    <a class="btn" href={links.veranstaltungen}>Zum Retreat</a>
+  </div></div>
+</section>
