@@ -6,7 +6,7 @@
 |---|---|
 | 0 – Grundlagen (Git, Archivordner, Kurzcheck Wix-Dashboard) | ✅ erledigt 29.10.2026 |
 | 1 – Content-Archiv aller Seiten (`archive/`, Inventur in `archive/inventory.md`) | ✅ erledigt 29.10.2026 |
-| 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`, Vorlage für die Umbau-Seite. Noch kein Astro |
+| 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`. Umbau-Seite fertig (04.12.2026): `design/website/umbau.html`. Danach Startseite nach Umbau-Konzept (Weiche „Wo stehst du gerade?“). Noch kein Astro |
 | 3 – Inhaltsseiten | offen |
 | 4 – Wix-Anbindung, Guide, Infocall-Buchung | offen |
 | 5 – Launch | offen |

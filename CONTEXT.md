@@ -51,6 +51,14 @@ _Avoid_: Problem, Schwäche
 Eine Frau mit abgeschlossener Coaching-Ausbildung, die ihr Business als Personal Brand aufbauen will, oft noch neben dem Job.
 _Avoid_: Klientin, Teilnehmerin
 
+**Lisa**:
+Katharinas Name für ihre Zielkundin im Neubau. Eine Coach mit abgeschlossener Ausbildung, die noch kein Business und kein Angebot mit Preis hat und neben dem Job startet (seit 04.12.2026).
+_Avoid_: Avatar, Persona
+
+**Jenny**:
+Katharinas Name für ihre Zielkundin im Umbau. Eine Coach mit Business, Angebot, Website und Sichtbarkeit (Instagram, Events, Netzwerken), die noch nicht vom Coaching leben kann, oft noch im Job oder in Teilzeit. Sie wird gesehen, aber nicht gebucht (seit 04.12.2026).
+_Avoid_: Avatar, Persona
+
 **Wunschkunden**:
 Die Kunden, die eine Coach erreichen will. Nicht Katharinas eigene Kundinnen. Auf der Website immer „Kunden“ und „Wunschkunden“, weil offen ist, ob Frauen oder Männer bei einer Coach buchen (seit 03.12.2026). Katharinas eigene Kundinnen bleiben „Kundinnen“.
 _Avoid_: Wunschkundin, Kundinnen (für die Kunden einer Coach), Zielgruppe (wenn eine einzelne Person gemeint ist), Avatar

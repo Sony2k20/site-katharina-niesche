@@ -101,7 +101,7 @@ i, em { font-style: normal; }
 .nav-drop-btn::after { content: ""; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .4s var(--ease); }
 .nav-drop.is-open .nav-drop-btn { color: var(--butter); border-color: currentColor; }
 .nav-drop.is-open .nav-drop-btn::after { transform: translateY(2px) rotate(225deg); }
-.nav-drop-panel { position: absolute; top: calc(100% + 22px); left: -28px; width: 340px; padding: 8px 28px; background: var(--aubergine); border: 1px solid rgba(244, 227, 161, .22); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s, transform .4s var(--ease), visibility 0s .4s; }
+.nav-drop-panel { position: absolute; top: calc(100% + 22px); left: -28px; width: 400px; padding: 8px 28px; background: var(--aubergine); border: 1px solid rgba(244, 227, 161, .22); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s, transform .4s var(--ease), visibility 0s .4s; }
 .nav-drop-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; }
 .nav-drop.is-open .nav-drop-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 @media (hover: hover) and (min-width: 1041px) {
@@ -758,3 +758,10 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
   52% { transform: translateY(-1px) rotate(1.4deg); }
   53.5% { transform: translateY(-2px) rotate(-.8deg); }
 }
+/* Zeitleiste: Station mit kleiner Vorzeile über der großen Aussage (Umbau „Nach 4 Monaten“) */
+.tl-pre { display: block; margin-bottom: 10px; font: 600 clamp(13px, 1.2vw, 16px)/1.3 var(--sans); color: var(--accent); }
+/* Zeilenumbruch nur auf breiten Bildschirmen */
+@media (max-width: 899px) { .br-wide { display: none; } }
+/* Abschluss: jeder Satz eine eigene Zeile, ab 900px ohne Umbruch */
+.promise-lines span { display: block; }
+@media (min-width: 900px) { .promise-lines span { white-space: nowrap; } }

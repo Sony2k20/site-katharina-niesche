@@ -1,6 +1,6 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig und gilt als Vorlage für die Umbau-Seite. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
@@ -8,6 +8,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 |---|---|
 | `design/website/index.html` | Die fertige Startseite. Referenz für alles hier. |
 | `design/website/neubau.html` | Verkaufsseite Business is Calling · Neubau. Vorlage für die Umbau-Seite. |
+| `design/website/umbau.html` | Verkaufsseite Business is Calling · Umbau. Gleiche Bausteine und Reihenfolge wie Neubau, eigene Texte. Die Komplettanalyse ist eine Station im Ablauf zwischen Strategie-Infocall und Fundament. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
 | `design/website/assets/website.css` | Alle Bausteine (Flächen, Typografie, Buttons, Kopfzeile, Hero, Listen, Footer, Selbstcheck usw.). |
@@ -132,7 +133,7 @@ Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorg
 
 Fest oben (sticky), Aubergine, 84px hoch, feine Butter-Linie darunter. Logo links in Gloock, rechts die Navigation in Großbuchstaben. Der letzte Punkt `Infocall` ist ein Butter-Button (`.cta`). Unter 1040px wird daraus der Knopf `Menü` mit drei Strichen, das Menü klappt als Liste mit feinen Linien darunter auf.
 
-**Aufklappmenü** (`.nav-drop`, freigegeben am 02.12.2026). „Business is Calling“ ist ein Knopf und führt selbst nirgendwohin. Er öffnet bei Maus darüber, Klick oder Tastatur ein Feld mit Neubau und Umbau, Escape oder ein Klick daneben schließt es. Das Feld ist Aubergine mit feiner Butter-Linie als Rand, also keine helle Box. Jeder Eintrag zeigt Name und Laufzeit im Stil der Navigation und darunter einen kurzen Satz in der leisen Farbe (Poppins 300, 14px), getrennt durch eine feine Linie. Unter 1040px steht „Business is Calling“ als Überschrift im Handy-Menü, Neubau und Umbau stehen eingerückt darunter und sind immer offen. Solange es die Umbau-Seite nicht gibt, führt „Umbau“ auf `index.html#wege`.
+**Aufklappmenü** (`.nav-drop`, freigegeben am 02.12.2026). „1:1 Mentoring“ (seit 04.12.2026, vorher „Business is Calling“) ist ein Knopf und führt selbst nirgendwohin. Er öffnet bei Maus darüber, Klick oder Tastatur ein Feld mit Neubau und Umbau, Escape oder ein Klick daneben schließt es. Das Feld ist Aubergine mit feiner Butter-Linie als Rand, also keine helle Box. Jeder Eintrag zeigt den Namen („Business is Calling Neubau“, „Business is Calling Umbau“) im Stil der Navigation und darunter einen kurzen Satz in der leisen Farbe (Poppins 300, 14px), getrennt durch eine feine Linie. Die Sätze sortieren nach dem Startpunkt: „Ready, dein Coaching-Business zu starten?“ und „Ready, dein bestehendes Business zu schärfen?“. Das Feld ist 400px breit, damit jeder Satz in eine Zeile passt. Unter 1040px steht „1:1 Mentoring“ als Überschrift im Handy-Menü, Neubau und Umbau stehen eingerückt darunter und sind immer offen. Der Button rechts heißt „Strategie-Infocall“.
 
 ```html
 <header class="header">
@@ -280,10 +281,10 @@ Freigegeben am 04.12.2026 mit der Neubau-Seite. Markup in `design/website/neubau
 - **Schmerzpunkte mit Überleitung** `.pain-turn`: unter der `.pain`-Liste ein Satz in Gloock über die ganze Breite („Girl, …“), davor eine kurze Linie in Akzentfarbe, rechts ein Pfeil ↓ ohne Kreis. Der Pfeil ist ein Link mit `data-jump` und gleitet langsam (1,6 Sekunden) zum nächsten Abschnitt.
 - **Aussagen „… in 6 Monaten“** `.zs.zs-list`: Liste in Poppins 300 mit feinen Linien, jede Aussage beginnt mit „…“ in Akzentfarbe.
 - **Karteikasten** `.z3.z3-plus` mit `data-steps`: links Überschrift und Aussagen, rechts eine Kiste in Burgundy mit Butter-Kante, Schild „Positionierungen“ und Innenwand in Aubergine. Darin stecken Karteikarten `.kk` (abgerundet, je eine Fläche `s-but`, `s-aub` oder `s-bur`, Bereich in Gloock, Pitch in Poppins, Angebot unten mit feiner Linie). Jede Karte hat oben einen Reiter mit ihrem Bereich (`data-area`). Der Abschnitt bleibt beim Scrollen stehen, und alle halbe Bildschirmhöhe wird die nächste Karte herausgezogen. Am Handy und bei reduzierter Bewegung liegen die Karten untereinander.
-- **Villa-Übergang „Neu geschrieben“** `.vx` mit `data-vx`: Brand-Villa und Die Zusammenarbeit teilen sich eine stehende Bühne, das Haus gibt es nur einmal. Beim Scrollen löscht sich die Überschrift von 03 Buchstabe für Buchstabe (mit blinkendem Strich), die von 04 wird getippt, die Nummer springt von 03 auf 04 und die Fläche wechselt von Burgundy zu Aubergine. Danach läuft rechts die Zusammenarbeit als Linie mit Punkten (`.tl`) durch. Das passende Stockwerk leuchtet im Haus auf. Am Ende steht der letzte Link „Strategie-Infocall buchen“ unten auf einer Linie mit dem Fundament, und der letzte Punkt füllt sich. Am Handy stehen beide Abschnitte untereinander, der zweite auf Aubergine.
+- **Villa-Übergang „Neu geschrieben“** `.vx` mit `data-vx`: Brand-Villa und Die Zusammenarbeit teilen sich eine stehende Bühne, das Haus gibt es nur einmal. Beim Scrollen löscht sich die Überschrift von 03 Buchstabe für Buchstabe (mit blinkendem Strich), die von 04 wird getippt, die Nummer springt von 03 auf 04 und die Fläche wechselt von Burgundy zu Aubergine. Danach läuft rechts die Zusammenarbeit als Linie mit Punkten (`.tl`) durch. Das passende Stockwerk leuchtet im Haus auf. Am Ende steht der letzte Link „Strategie-Infocall buchen“ unten auf einer Linie mit dem Fundament, und der letzte Punkt füllt sich. Am Handy stehen beide Abschnitte untereinander, der zweite auf Aubergine. Eine Station kann über der großen Aussage eine kleine Vorzeile haben (`.tl-pre`, Poppins 600 in Akzentfarbe), z. B. beim Umbau „Jetzt steht nicht nur dein Business.“ über „Sondern auch du als Personal Brand.“
 - **Warum ich** `.ich-story.ich-short`: Geschichte mit fetten Schlagwörtern (`<b>`), damit man sich durch den Text hangeln kann, Zitat darunter, Foto rechts im Hochformat.
 - **Nummerierte Punkte mit Schlusssatz** `.proof-para`: unter `.mirror` ein Satz in Gloock in Akzentfarbe, darunter ein dünner Satz in Poppins 300.
-- **Passt das zu dir?** `.ck` mit `data-check`: links Haken für „Für dich, wenn …“, rechts für „Nicht für dich, wenn …“, in der Mitte eine Waage als Strichzeichnung, die mit jedem Haken kippt und eine Tendenz anzeigt. Die Haken bleiben nur auf der Seite und werden nirgends gespeichert oder verschickt.
+- **Passt das zu dir?** `.ck` mit `data-check`: links Haken für „Für dich, wenn …“, rechts für „Nicht für dich, wenn …“, in der Mitte eine Waage als Strichzeichnung, die mit jedem Haken kippt und eine Tendenz anzeigt. Die Haken bleiben nur auf der Seite und werden nirgends gespeichert oder verschickt. `data-ck-name` nennt das Angebot der Seite, `data-ck-other` das andere Angebot. Ein Haken mit `data-ck-switch` schickt zum anderen Angebot und zeigt den Link `data-ck-switch-link`.
 - **Investment** in `#investment`: fette Punkte in Akzentfarbe, Preis groß als `.big`, „inkl. MwSt.“ halb so groß (`.price-note`), Ratenzahlung leise darunter, dann der Button.
 - **Darüberschieben** `.ff` mit `data-ff`: Investment (`.ff-a`, Burgundy) und Fragen (`.ff-b`, Aubergine) liegen auf einer stehenden Bühne. Sie bleibt kurz stehen, dann schiebt sich die Fragen-Fläche mit runden Ecken oben und einem weichen Schatten von unten darüber, Investment tritt leicht zurück. Am Handy stehen beide untereinander.
 - **Fragen mit Foto** `.fq.fq-photo` mit `data-faq`: links Überschrift und darunter ein Foto bis zum unteren Rand, rechts nummerierte Fragen (Ziffer in Gloock, Akzentfarbe) mit Pfeil ↓, der sich beim Öffnen dreht. Immer nur eine Antwort ist offen. Die angeklickte Frage bleibt genau unter der Maus und die Antwort öffnet sich nach unten, so kann man mit einem zweiten Klick an derselben Stelle wieder schließen. Darunter eine leise Zeile statt Button („Deine Frage ist nicht dabei? Stell sie mir im Strategie-Infocall.“).
@@ -322,7 +323,7 @@ Die Startseite folgt dieser Reihenfolge:
 | Abschluss | `s-but` |
 | Footer | `s-nacht` |
 
-Die Neubau-Seite folgt dieser Reihenfolge:
+Die Neubau-Seite folgt dieser Reihenfolge (die Umbau-Seite genauso):
 
 | Abschnitt | Fläche |
 |---|---|

@@ -434,11 +434,14 @@ document.documentElement.classList.add('js');
   document.querySelectorAll('[data-check]').forEach((ck) => {
     const yes = [...ck.querySelectorAll('[data-ck="yes"]')];
     const no = [...ck.querySelectorAll('[data-ck="no"]')];
-    const umbau = ck.querySelector('[data-ck-umbau]');
+    // data-ck-name: das Angebot dieser Seite. data-ck-other: das andere Angebot, auf das ein [data-ck-switch]-Haken verweist.
+    const name = ck.dataset.ckName || 'Neubau';
+    const other = ck.dataset.ckOther || 'Umbau';
+    const switcher = ck.querySelector('[data-ck-switch]');
     const out = ck.querySelector('.ck-out');
     const verdict = ck.querySelector('[data-ck-verdict]');
     const text = ck.querySelector('[data-ck-text]');
-    const umbauLink = ck.querySelector('[data-ck-umbau-link]');
+    const switchLink = ck.querySelector('[data-ck-switch-link]');
     const beam = ck.querySelector('.sc-beam');
     const panL = ck.querySelector('.sc-pan[data-pan="l"]');
     const panR = ck.querySelector('.sc-pan[data-pan="r"]');
@@ -471,17 +474,17 @@ document.documentElement.classList.add('js');
       dots(panL, y);
       dots(panR, n);
 
-      let v = ''; let t = ''; let toUmbau = false;
+      let v = ''; let t = ''; let toOther = false;
       if (y === 0 && n === 0) t = 'Die Waage zeigt dir, wohin es kippt.';
-      else if (on(umbau)) { v = 'Dann ist der Umbau dein Weg.'; toUmbau = true; }
+      else if (switcher && on(switcher)) { v = `Dann ist der ${other} dein Weg.`; toOther = true; }
       else if (s <= -1.5) v = 'Die Tendenz geht gerade dagegen.';
       else if (s < 1) v = 'Noch ist es ausgeglichen.';
-      else if (s < 3) v = 'Die Tendenz geht Richtung Neubau.';
-      else if (s < 5) v = 'Die Tendenz geht klar Richtung Neubau.';
-      else v = 'Das klingt ganz nach Neubau.';
+      else if (s < 3) v = `Die Tendenz geht Richtung ${name}.`;
+      else if (s < 5) v = `Die Tendenz geht klar Richtung ${name}.`;
+      else v = `Das klingt ganz nach ${name}.`;
       verdict.textContent = v;
       text.textContent = t;
-      umbauLink.hidden = !toUmbau;
+      if (switchLink) switchLink.hidden = !toOther;
       if (animate) { out.classList.remove('is-new'); void out.offsetWidth; out.classList.add('is-new'); }
     };
     [...yes, ...no].forEach((b) => b.addEventListener('click', () => {
