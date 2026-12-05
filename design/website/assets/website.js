@@ -494,3 +494,77 @@ document.documentElement.classList.add('js');
     update(false);
   });
 })();
+
+// Bausteine der Über-mich-Seite. Jeder Teil läuft nur, wenn die Seite den Baustein hat. Beschreibung: DESIGN.md im Hauptordner.
+(() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+  // Roter Faden [data-faden]: die Linie füllt sich bis zur Lesehöhe, erreichte Kapitel bekommen einen leuchtenden Punkt
+  const tracks = [...document.querySelectorAll('[data-faden]')].map((track) => ({
+    line: track.querySelector('[data-line]'), track, chs: [...track.querySelectorAll('[data-ch]')],
+  }));
+  if (tracks.length) {
+    let queued = false;
+    const frame = () => {
+      queued = false;
+      const mark = window.innerHeight * 0.55;
+      tracks.forEach(({ line, track, chs }) => {
+        if (still.matches) { line.style.setProperty('--p', 1); chs.forEach((c) => c.classList.add('is-on')); return; }
+        const r = track.getBoundingClientRect();
+        line.style.setProperty('--p', clamp01((mark - r.top) / r.height).toFixed(4));
+        chs.forEach((c) => c.classList.toggle('is-on', c.querySelector('[data-dot]').getBoundingClientRect().top < mark));
+      });
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    still.addEventListener('change', request);
+    request();
+  }
+
+  // Getippte Frage [data-type]: der ganze Satz steht von Anfang an da (der Rest unsichtbar), damit nichts springt
+  document.querySelectorAll('[data-type]').forEach((el) => {
+    const text = el.textContent.trim();
+    if (still.matches) { el.classList.add('is-done'); return; }
+    const on = document.createElement('span');
+    const off = document.createElement('span');
+    on.className = 'um-on';
+    off.className = 'um-off';
+    off.textContent = text;
+    el.replaceChildren(on, off);
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      let i = 0;
+      setTimeout(function step() {
+        i += 1;
+        on.textContent = text.slice(0, i);
+        off.textContent = text.slice(i);
+        if (i < text.length) setTimeout(step, text[i - 1] === ' ' ? 120 : 70 + Math.random() * 50);
+        else el.classList.add('is-done');
+      }, 500);
+    }, { threshold: 1, rootMargin: '0px 0px -20% 0px' });
+    io.observe(el);
+  });
+
+  // Zahl zählt hoch [data-count], sobald sie ins Bild kommt
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const to = Number(el.dataset.count);
+    if (still.matches) return;
+    el.textContent = '0';
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const run = (t) => {
+        const k = clamp01((t - t0) / 1600);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }, { threshold: 0.6 });
+    io.observe(el);
+  });
+})();

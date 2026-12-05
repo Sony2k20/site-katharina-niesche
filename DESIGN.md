@@ -1,6 +1,6 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
@@ -9,6 +9,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/index.html` | Die fertige Startseite. Referenz für alles hier. |
 | `design/website/neubau.html` | Verkaufsseite Business is Calling · Neubau. Vorlage für die Umbau-Seite. |
 | `design/website/umbau.html` | Verkaufsseite Business is Calling · Umbau. Gleiche Bausteine und Reihenfolge wie Neubau, eigene Texte. Die Komplettanalyse ist eine Station im Ablauf zwischen Strategie-Infocall und Fundament. |
+| `design/website/ueber-mich.html` | Über mich (fertig seit 05.12.2026). Einstieg, dann die Story als roter Faden in sechs Kapiteln (Bank, Unfall, Pause, Neubau, Umbau, Heute), danach Wofür ich stehe, Überzeugungen, Ziele und Lern mich kennen. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
 | `design/website/assets/website.css` | Alle Bausteine (Flächen, Typografie, Buttons, Kopfzeile, Hero, Listen, Footer, Selbstcheck usw.). |
@@ -290,6 +291,20 @@ Freigegeben am 04.12.2026 mit der Neubau-Seite. Markup in `design/website/neubau
 - **Fragen mit Foto** `.fq.fq-photo` mit `data-faq`: links Überschrift und darunter ein Foto bis zum unteren Rand, rechts nummerierte Fragen (Ziffer in Gloock, Akzentfarbe) mit Pfeil ↓, der sich beim Öffnen dreht. Immer nur eine Antwort ist offen. Die angeklickte Frage bleibt genau unter der Maus und die Antwort öffnet sich nach unten, so kann man mit einem zweiten Klick an derselben Stelle wieder schließen. Darunter eine leise Zeile statt Button („Deine Frage ist nicht dabei? Stell sie mir im Strategie-Infocall.“).
 - **Abschluss mit klingelndem Telefon** `.tel` mit `data-tel`: siehe Abschluss.
 
+### Bausteine der Über-mich-Seite
+
+Freigegeben am 05.12.2026. Markup in `design/website/ueber-mich.html`, Styles im Teil „Über mich“ am Ende von `website.css`, Verhalten im letzten Teil von `website.js`. Alle Klassen beginnen mit `um-`.
+
+- **Einstieg** `.um-hero`: kein großes Foto mit Verlauf (das haben Startseite und Angebotsseiten). Text links, rechts ein Porträt im Hochformat mit einer feinen Butter-Linie als versetztem Rahmen (`.um-frame`), leicht vom rechten Rand abgerückt. In der Mitte unten beginnt der Faden (`.um-thread`): eine Linie mit leuchtendem Punkt, die sich beim Laden nach unten zeichnet und direkt in „Meine Story“ führt. Fläche `s-aub`.
+- **Story als roter Faden** `.um-story` mit `.um-track` und `data-faden`: oben mittig die Einleitung (`.um-intro`, Label, H2, Text, Überleitung „Aber fangen wir vorne an.“ mit Pfeil). Darunter eine Linie in der Mitte, die Kapitel stehen abwechselnd links und rechts davon (`.um-left`, `.um-right`), Text und Foto im Hochformat. Am Punkt steht nichts, die Nummer steht im Label des Kapitels.
+- **Leuchten der Linie**: Die Linie füllt sich beim Scrollen bis etwas über der Bildschirmmitte. Nur ihre Spitze leuchtet kurz und hell (`.um-spark`), es gibt keinen wandernden Lichtpunkt. Erreicht die Linie einen Punkt (`.um-dot`), füllt er sich in Butter, leuchtet und sendet einmal einen Ring aus. Die Punkte bleiben gefüllt.
+- **Der Unfall** `.um-wide`: Foto im Querformat links, Text rechts über die Linie hinweg, damit das Kapitel auf einen Bildschirm passt. Der Punkt sitzt über dem Text, damit Lichtschein und Ring ganz zu sehen sind. Die Frage wird getippt (`.um-type` mit `data-type`). Der ganze Satz steht von Anfang an da, nur die noch nicht getippten Buchstaben sind unsichtbar, so springt nichts. Am Laptop steht die Frage auf einer Zeile.
+- Am Laptop passt jedes Kapitel auf einen Bildschirm. Der Neubau hat dafür eine etwas kompaktere Liste.
+- **07 Wofür ich stehe**: `.mirror` neben der Überschrift (`.split-4-7`), ohne Einleitungssatz. Jeder Wert heißt „… statt …“, der zweite Teil in Akzentfarbe.
+- **08 Überzeugungen** `.um-beliefs`: nur das Label, keine Überschrift. Die Sätze stehen mittig untereinander in Gloock, dazwischen ein ✦, der zweite Teil in Akzentfarbe.
+- **09 Ziele** `.um-ziele`: drei Spalten mit Bild 3:2, darunter groß eine Zahl oder ein Wort in Akzentfarbe, dann der Satz. Die 100 zählt hoch, sobald sie ins Bild kommt (`data-count`). Die Bilder sind mit KI erstellt und als solche ausgewiesen.
+- **10 Lern mich kennen** `.um-kennen`: Podcast, Instagram und Retreat in drei Spalten mit feiner Linie darüber, jeweils Label, Name in Gloock, ein Satz und ein Textlink.
+
 ### Footer
 
 Nacht-Fläche. Oben groß der Name in Butter, rechts daneben das Label, darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
@@ -340,6 +355,21 @@ Die Neubau-Seite folgt dieser Reihenfolge (die Umbau-Seite genauso):
 | 09 Bevor du startest (Fragen) | `s-aub` |
 | Abschluss mit Telefon | `s-but` |
 | Footer | `s-nacht` |
+
+Die Über-mich-Seite folgt dieser Reihenfolge:
+
+| Abschnitt | Fläche |
+|---|---|
+| Einstieg „Hey, ich bin Katharina“ | `s-aub` mit Porträt im Rahmen |
+| Meine Story, 01 bis 06 | `s-aub`, eine Linie durch alle Kapitel |
+| 07 Wofür ich stehe | `s-egg` (`.mirror`) |
+| 08 Wovon ich überzeugt bin | `s-aub` (`.um-beliefs`) |
+| 09 Meine größenwahnsinnigen Ziele | `s-bur` (`.um-ziele`) |
+| 10 Lern mich kennen | `s-aub` (`.um-kennen`) |
+| Abschluss | `s-but` |
+| Footer | `s-nacht` |
+
+Ausnahme zu Regel 1, von Katharina so entschieden: Einstieg und Story stehen beide auf Aubergine und wirken wie ein Abschnitt, der Faden verbindet sie. Ein Farbwechsel oder Verlauf dazwischen ist nicht gewünscht. Die erste neue Fläche kommt bei 07.
 
 Regeln dafür:
 

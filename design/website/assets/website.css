@@ -765,3 +765,110 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 /* Abschluss: jeder Satz eine eigene Zeile, ab 900px ohne Umbruch */
 .promise-lines span { display: block; }
 @media (min-width: 900px) { .promise-lines span { white-space: nowrap; } }
+
+/* =====================================================================
+   Über mich · festgelegt am 05.12.2026 (Konzept „Roter Faden“, Runde 4 Fassung I)
+   Einstieg und Story stehen auf Aubergine als eine Fläche. Ein Faden beginnt im Einstieg und läuft als Linie
+   durch die sechs Kapitel. Die Spitze der Linie leuchtet, erreichte Punkte leuchten und senden einen Ring aus.
+   Verhalten (Linie, getippte Frage, hochzählende Zahl) steht in website.js. Beschreibung: DESIGN.md.
+   ===================================================================== */
+
+/* ---------- Einstieg: Text links, Porträt im versetzten Butter-Rahmen rechts, in der Mitte beginnt der Faden ---------- */
+.um-hero { position: relative; padding-block: clamp(48px, 6vw, 96px) clamp(120px, 14vw, 200px); }
+.um-hero .hero-text { max-width: 720px; padding-block: 0; }
+.um-hero .h-hero { font-size: clamp(40px, 4.4vw, 72px); }
+@media (prefers-reduced-motion: no-preference) { .um-hero .h-hero .ln:nth-child(4) > span { animation-delay: .36s; } }
+.um-hero-grid { display: grid; gap: 48px; align-items: center; }
+.um-frame { position: relative; width: 100%; max-width: 420px; margin: 0 18px 18px 0; }
+.um-frame::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--butter); }
+.um-frame .pic { aspect-ratio: 4 / 5; }
+.um-thread { display: none; }
+@media (min-width: 900px) {
+  .um-hero-grid { grid-template-columns: 1fr 1fr; column-gap: clamp(80px, 10vw, 170px); }
+  .um-frame { justify-self: end; margin-right: calc(18px + clamp(16px, 2.6vw, 44px)); }
+  .um-thread { display: block; position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(120px, 14vw, 200px); background: linear-gradient(180deg, rgba(244, 227, 161, 0), var(--butter)); transform-origin: top; }
+  .um-thread::before { content: ""; position: absolute; left: 50%; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--butter); box-shadow: 0 0 16px 4px rgba(244, 227, 161, .5); transform: translate(-50%, -50%); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .um-thread { animation: um-draw 1.6s 1s var(--ease) both; } }
+@keyframes um-draw { from { transform: scaleY(0); } }
+
+/* ---------- Story: Einleitung mittig, dann die Kapitel im Wechsel links und rechts der Linie ---------- */
+.um-story { padding-top: clamp(40px, 4.4vw, 72px); }
+.um-story .copy { display: flex; flex-direction: column; gap: 18px; }
+.um-intro { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 780px; margin-inline: auto; text-align: center; }
+.um-intro .kicker { justify-content: center; }
+.um-turn { display: flex; align-items: center; gap: 16px; margin-top: 8px; font: var(--hw) clamp(22px, 2vw, 30px)/1.3 var(--serif); color: var(--accent); }
+.um-turn::after { content: "↓"; font: 300 .9em/1 var(--sans); }
+@media (prefers-reduced-motion: no-preference) { .um-turn::after { animation: pain-nudge 2.4s 1.2s var(--ease) infinite; } }
+
+.um-track { position: relative; }
+.um-line { position: absolute; top: 0; bottom: 0; left: 11px; width: 1px; background: var(--line); }
+.um-line > span { position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 0)); }
+/* Leuchtende Spitze: kurz und hell, wächst erst mit der Linie mit. Kein wandernder Punkt. */
+.um-spark { position: absolute; z-index: 3; left: 50%; top: calc(var(--p, 0) * 100%); width: 3px; height: min(64px, calc(var(--p, 0) * 100%)); border-radius: 3px; background: linear-gradient(180deg, rgba(244, 227, 161, 0), var(--creme)); box-shadow: 0 8px 22px 3px rgba(244, 227, 161, .5); transform: translate(-50%, -100%); pointer-events: none; }
+.um-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(88px, 11vw, 170px); }
+.um-ch { position: relative; display: grid; gap: 36px; padding-left: 52px; }
+.um-dot { position: absolute; z-index: 2; left: 0; top: 2px; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); transition: background-color .6s var(--ease), box-shadow .8s var(--ease); }
+.um-ch.is-on .um-dot { background: var(--accent); box-shadow: 0 0 0 5px rgba(244, 227, 161, .14), 0 0 22px 4px rgba(244, 227, 161, .45); }
+.um-dot::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--butter); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .um-ch.is-on .um-dot::before { animation: um-ring 1.4s var(--ease) 1; } }
+@keyframes um-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+.um-pic { aspect-ratio: 4 / 5; width: 100%; max-width: 440px; }
+/* Meilensteine im Neubau: gleiche Größe wie der Fließtext */
+.um-items li { padding: 14px 0; font-size: 18px; line-height: 1.75; }
+@media (min-width: 900px) {
+  .um-line { left: 50%; }
+  .um-ch { grid-template-columns: 1fr 1fr; column-gap: clamp(80px, 10vw, 170px); align-items: center; padding-left: 0; }
+  .um-dot { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .um-left .um-pic { justify-self: start; }
+  .um-right .um-text { order: 2; }
+  .um-right .um-pic { justify-self: end; }
+  /* 04 Neubau passt am Laptop auf einen Bildschirm */
+  .um-story #neubau .stack-26 { gap: 20px; }
+  .um-story #neubau .copy { gap: 12px; }
+  .um-story #neubau .um-items li { padding: clamp(6px, 1.2svh, 12px) 0; font-size: clamp(16px, 2svh, 18px); line-height: 1.6; }
+  .um-story #neubau .big { font-size: clamp(30px, min(3.4vw, 5.4svh), 56px); }
+}
+
+/* Der Unfall: Foto links, Text rechts über die Linie hinweg, alles auf einem Bildschirm. Das Foto ist kleiner. */
+.um-wide .big { font-size: clamp(28px, 2.8vw, 44px); }
+.um-wide .stack-26 { gap: 20px; }
+.um-wide .copy { gap: 12px; }
+.um-wide .quote { font-size: clamp(19px, 1.6vw, 22px); }
+.um-wide .um-pic { aspect-ratio: 3 / 2; width: 100%; max-width: 560px; }
+@media (min-width: 900px) {
+  .um-wide { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(48px, 5vw, 80px); padding-top: 40px; }
+  /* Der Punkt sitzt über dem Text, damit Lichtschein und Ring ganz zu sehen sind */
+  .um-wide .um-dot { top: -40px; transform: translate(-50%, 0); }
+  .um-wide .um-text { order: 2; position: relative; z-index: 4; padding: 20px 0; background: var(--bg); }
+  .um-wide .um-pic { order: 1; position: relative; z-index: 1; max-width: none; justify-self: stretch; }
+}
+
+/* Die getippte Frage: der ganze Satz steht von Anfang an da, nur noch nicht getippte Buchstaben sind unsichtbar. So springt nichts. */
+.um-type { margin: 4px 0; font: var(--hw) clamp(30px, 3.6vw, 52px)/1.1 var(--serif); color: var(--accent); }
+.um-type .um-on { position: relative; }
+.um-type .um-off { color: transparent; }
+.um-type .um-on::after { content: ""; position: absolute; right: -.08em; top: .14em; width: .05em; height: .8em; background: currentColor; animation: vx-blink 1s steps(1) infinite; }
+.um-type.is-done .um-on::after { opacity: 0; animation: none; transition: opacity .4s 1.6s; }
+@media (min-width: 900px) { .um-type { white-space: nowrap; } }
+
+/* ---------- Nach der Story ---------- */
+.um-h2s { font-size: clamp(30px, 3.4vw, 46px); }
+/* 08 Überzeugungen: zentriert, Satz für Satz, dazwischen ein Sternchen */
+.um-beliefs-head { align-items: center; text-align: center; margin-bottom: 40px; }
+.um-beliefs-head .kicker { justify-content: center; }
+.um-beliefs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.um-beliefs li + li::before { content: "✦"; display: block; margin: 22px 0; font: 13px var(--sans); color: var(--accent); }
+.um-beliefs p { font: var(--hw) clamp(24px, 2.5vw, 36px)/1.25 var(--serif); color: var(--fg); }
+.um-beliefs i { color: var(--accent); }
+/* 09 Ziele: Raster mit Bild, große Zahl oder großes Wort */
+.um-ziele { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px clamp(28px, 3vw, 48px); }
+.um-ziele li { display: flex; flex-direction: column; gap: 14px; }
+.um-ziele .pic { aspect-ratio: 3 / 2; margin-bottom: 10px; }
+.um-ziele b { font: var(--hw) clamp(40px, 4vw, 56px)/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .um-ziele { grid-template-columns: repeat(3, 1fr); } }
+/* 10 Lern mich kennen: drei Wege nebeneinander, getrennt durch feine Linien */
+.um-kennen { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 clamp(28px, 4vw, 64px); }
+.um-kennen li { display: flex; flex-direction: column; gap: 12px; padding: 28px 0 32px; border-top: 1px solid var(--line); }
+.um-kennen strong { font: var(--hw) clamp(24px, 2.2vw, 30px)/1.2 var(--serif); color: var(--fg); }
+@media (min-width: 900px) { .um-kennen { grid-template-columns: repeat(3, 1fr); } }
