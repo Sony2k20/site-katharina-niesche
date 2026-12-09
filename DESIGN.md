@@ -10,6 +10,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/neubau.html` | Verkaufsseite Business is Calling · Neubau. Vorlage für die Umbau-Seite. |
 | `design/website/umbau.html` | Verkaufsseite Business is Calling · Umbau. Gleiche Bausteine und Reihenfolge wie Neubau, eigene Texte. Die Komplettanalyse ist eine Station im Ablauf zwischen Strategie-Infocall und Fundament. |
 | `design/website/ueber-mich.html` | Über mich (fertig seit 05.12.2026). Einstieg, dann die Story als roter Faden in sechs Kapiteln (Bank, Unfall, Pause, Neubau, Umbau, Heute), danach Wofür ich stehe, Überzeugungen, Ziele und Lern mich kennen. |
+| `design/website/guide.html` | Free Guide „Warum ich dir folge und buche“ (fertig seit 09.12.2026). Anmeldung oben, Schmerzpunkte, das gezeichnete Handy, Zahlen, fünf Fragen, Nutzen, Warum von mir, Abschluss mit Anmeldung. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
 | `design/website/assets/website.css` | Alle Bausteine (Flächen, Typografie, Buttons, Kopfzeile, Hero, Listen, Footer, Selbstcheck usw.). |
@@ -304,6 +305,18 @@ Freigegeben am 05.12.2026. Markup in `design/website/ueber-mich.html`, Styles im
 - **08 Überzeugungen** `.um-beliefs`: nur das Label, keine Überschrift. Die Sätze stehen mittig untereinander in Gloock, dazwischen ein ✦, der zweite Teil in Akzentfarbe.
 - **09 Ziele** `.um-ziele`: drei Spalten mit Bild 3:2, darunter groß eine Zahl oder ein Wort in Akzentfarbe, dann der Satz. Die 100 zählt hoch, sobald sie ins Bild kommt (`data-count`). Die Bilder sind mit KI erstellt und als solche ausgewiesen.
 - **10 Lern mich kennen** `.um-kennen`: Podcast, Instagram und Retreat in drei Spalten mit feiner Linie darüber, jeweils Label, Name in Gloock, ein Satz und ein Textlink.
+
+### Bausteine der Free-Guide-Seite
+
+Freigegeben am 09.12.2026. Markup in `design/website/guide.html`, Styles in den Teilen „Free Guide“ von `website.css` (Präfixe `gd-`, `hd-`, `gq-`), Verhalten im letzten Teil von `website.js`. Die Entwürfe liegen in `design/konzepte/archiv-free-guide/`.
+
+- **Hero mit Anmeldung** `.gd-hero`: links Label, H1 in drei Zeilen, ein einziger Einleitungssatz (fette Wörter in Akzentfarbe), darunter Platz für das Bild vom Guide (`.gd-mock` ist ein gestrichelter Platzhalter, bis es das Mockup vom neu gebrandeten Guide gibt). Rechts das Formular `.gd-signup` mit feiner Linie davor. Fläche `s-aub`.
+- **Schmerzpunkte** `.pain.gd-pain`: wie auf den Angebotsseiten, nur kleiner und dichter. Darunter ein Satz `.gd-honest` und die Überleitung `.pain-turn`.
+- **Das gezeichnete Handy** `.hd.hd-c.hd-j.is-fein` mit `data-hd`: ein iPhone als Zeichnung, Instagram im Dunkelmodus in unseren Farben (Nacht, Pflaume, Sand, Butter). Der Abschnitt bleibt beim Scrollen stehen, alle 0,62 Bildschirmhöhen kommt der nächste Moment (`data-step` 1 bis 5): Profilbild, Bio, Reel mit Stimme, Kommentare, dann zurück aufs Profil und drei Nachrichten fallen oben hinein, unten zählt die Zahl mit. Die gemeinte Stelle bleibt hell, der Rest des Bildschirms wird dunkel (Spotlight), ein Ring pulsiert. Links oder rechts steht auf gleicher Höhe ein Gedanke der Wunschkundin (`.hd-note`, Gloock in Akzentfarbe), eine feine Linie mit Punkt zeigt genau auf die Stelle. Am Handy steht der Gedanke über dem Handy, ohne Linie. Bei reduzierter Bewegung steht nichts, die Momente sind dann eine Liste zum Antippen.
+- **Zahlen** `.results.gd-results.gd-psy`: vier Spalten mit Zahl in Gloock und kurzem Satz, darunter eine leise Quellenzeile `.gd-src`, dann ein großer Satz `.gd-big` und der Button `.gd-cta3`. Nur Zahlen mit echter Quelle, Faustregeln werden als solche benannt.
+- **Fünf Fragen** `.gq` mit `data-gq`: links Überschrift und Hinweis, rechts Story-Balken, eine Frage nach der anderen mit „Ja, genau“ und „Eher nicht“. Nach jeder Antwort kommt eine Rückmeldung `.gq-fb` (Satz in Gloock, kurzer Impuls, Link „Nächste Frage“), am Ende das Ergebnis mit Button. Die Antworten bleiben auf der Seite.
+- **Warum von mir** `.gd-why`: wie `.ich-story`, unten ein Satz in Gloock (`.gd-later`, letzter Teil in Akzentfarbe) und ein Button zum Strategie-Infocall.
+- **Abschluss** `.gd-closing`: Fläche `s-but`, große Überschrift, Versprechen in zwei Zeilen (`.promise-lines`), „Das bekommst du“ als `.gd-points` (`.gd-get`), dann das Formular.
 
 ### Footer
 

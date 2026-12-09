@@ -1,0 +1,359 @@
+/* Das gezeichnete Handy der Free-Guide-Seite · Runde 3 mit drei Konzepten (C, H, I), Stand 08.12.2026
+   Nur für varianten/. Nach der Wahl wandert das gewählte Konzept nach website.css, der Rest fliegt raus.
+   Farben nur aus tokens.css. Gewonnen hat der Stil „Fein“ (Flächen und echter Text, Instagram im Dunkelmodus
+   in unseren Farben). Die Grundregeln für „Linie“ bleiben darunter, weil „Fein“ auf ihnen aufbaut. */
+
+/* ================================================================ Handy */
+.hd-phone { position: relative; width: min(72vw, 300px); aspect-ratio: 300 / 622; margin-inline: auto; container-type: inline-size; }
+.hd-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hd-frame [pathLength] { fill: none; stroke: var(--butter); stroke-opacity: .85; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hd-frame .hd-fine { stroke-opacity: .35; stroke-width: 1; }
+.hd-frame .hd-btns { stroke-width: 2.6; stroke-opacity: .6; }
+.hd-frame .hd-home { stroke-width: 3; stroke-opacity: .5; }
+.hd-frame .hd-body { fill: none; stroke: none; }
+.hd-screen { position: absolute; left: 4%; top: 1.9293%; width: 92%; height: 96.1415%; overflow: hidden; border-radius: 13.04% / 6.02%; }
+.hd-screen svg { display: block; overflow: hidden; }
+.hd-prof { position: absolute; inset: 0; overflow: hidden; }
+.hd-prof-in { transition: transform 1.1s var(--ease); will-change: transform; }
+.hd-strip { width: 100%; height: auto; }
+.hd-nav, .hd-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hd-status { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.hd-reel { position: absolute; inset: 0; }
+.hd-reel svg, .hd-sheet svg { width: 100%; height: 100%; }
+.hd-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 60.2%; }
+.hd-screen text { font-family: var(--sans); }
+.hd-screen text.hd-serif { font-family: var(--serif); }
+
+/* ---------- Stil „Linie“: nur Striche, Text als Balken ---------- */
+.hd-o { fill: none; stroke: rgba(244, 227, 161, .55); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.hd-thin { stroke: rgba(244, 227, 161, .42); stroke-width: .9; }
+.hd-f { fill: none; stroke: rgba(244, 227, 161, .18); stroke-width: .8; }
+.hd-o.hd-ring, .hd-o.hd-under { stroke: var(--butter); stroke-opacity: .9; stroke-width: 1.4; }
+.hd-o.hd-dots { stroke-width: 2.6; }
+.hd-o.hd-sig { stroke-width: 2.2; }
+.hd-o.hd-grip { stroke-width: 3; }
+.hd-acc-ln { stroke: var(--butter); }
+.hd-tx { display: none; }
+.hd-bar { fill: none; stroke: rgba(244, 227, 161, .28); stroke-linecap: round; }
+.hd-bar.hd-b { stroke: rgba(244, 227, 161, .45); }
+.hd-bar.hd-serif { stroke: rgba(244, 227, 161, .5); }
+.hd-bar.hd-acc { stroke: rgba(244, 227, 161, .9); }
+.hd-bar.hd-mut { stroke: rgba(244, 227, 161, .17); }
+.hd-scrbg { fill: var(--aubergine); }
+.hd-o.hd-sheetbg { fill: var(--aubergine); stroke: rgba(244, 227, 161, .5); }
+.hd-o.hd-pill { fill: var(--aubergine); stroke: rgba(244, 227, 161, .35); }
+.hd-fill-fg { fill: rgba(244, 227, 161, .7); }
+.hd-batt { fill: rgba(244, 227, 161, .55); }
+.hd-o.hd-liked { fill: rgba(244, 227, 161, .7); }
+/* Gesicht: Flächen in der Farbe des Grunds, damit Linien dahinter verschwinden */
+.hd-face path { stroke: rgba(244, 227, 161, .6); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hd-hair, .hd-cloth, .hd-skin { fill: var(--aubergine); }
+.hd-face .hd-ln { fill: none; }
+
+/* ---------- Stil „Fein“: Flächen, echter Text, Instagram im Dunkelmodus in unseren Farben ---------- */
+.is-fein .hd-screen { background: var(--nacht); }
+.is-fein .hd-scrbg { fill: var(--nacht); }
+.is-fein .hd-reelbg { fill: var(--pflaume); }
+.is-fein .hd-tx { display: inline; fill: var(--sand); }
+.is-fein .hd-tx.hd-b { fill: var(--creme); }
+.is-fein .hd-tx.hd-mut { fill: #D2BFCA; fill-opacity: .8; }
+.is-fein .hd-tx.hd-acc { fill: var(--butter); }
+.is-fein .hd-tx.hd-on-but { fill: var(--aubergine); }
+.is-fein .hd-tx.hd-on-photo { fill: var(--creme); }
+.is-fein .hd-bar { display: none; }
+.is-fein .hd-o { stroke: rgba(247, 235, 196, .72); stroke-width: 1; }
+.is-fein .hd-thin { stroke: rgba(247, 235, 196, .6); stroke-width: .9; }
+.is-fein .hd-f { stroke: rgba(247, 235, 196, .14); }
+.is-fein .hd-o.hd-ring, .is-fein .hd-o.hd-under { stroke: var(--butter); stroke-width: 1.6; }
+.is-fein .hd-o.hd-tile { stroke: none; }
+.is-fein .hd-fill-plum { fill: var(--pflaume); }
+.is-fein .hd-fill-bur { fill: var(--burgundy); }
+.is-fein .hd-fill-aub, .is-fein .hd-fill-nacht { fill: var(--aubergine); }
+.is-fein .hd-fill-but { fill: var(--butter); }
+.is-fein .hd-fill-but2 { fill: var(--butter); fill-opacity: .85; }
+.is-fein .hd-o.hd-btnf { stroke: none; }
+.is-fein .hd-fill-fg { fill: var(--creme); }
+.is-fein .hd-batt { fill: var(--creme); }
+.is-fein .hd-o.hd-liked { fill: var(--butter); stroke: var(--butter); }
+.is-fein .hd-o.hd-sheetbg { fill: var(--aubergine); stroke: rgba(247, 235, 196, .12); }
+.is-fein .hd-o.hd-pill { fill: rgba(59, 25, 64, .9); stroke: rgba(247, 235, 196, .18); }
+.is-fein .hd-face path { stroke: rgba(31, 11, 33, .55); stroke-width: 1; }
+.is-fein .hd-hair { fill: var(--nacht); stroke: rgba(247, 235, 196, .28); }
+.is-fein .hd-skin { fill: var(--sand); }
+.is-fein .hd-cloth { fill: var(--burgundy); stroke: rgba(247, 235, 196, .25); }
+.is-fein .hd-face .hd-ln { stroke: var(--nacht); stroke-width: 1.6; }
+.is-fein .hd-face .hd-feat { stroke: var(--aubergine); stroke-width: 1.2; }
+.is-fein .hd-frame .hd-body { fill: url(#hdk-body); fill-rule: evenodd; }
+.is-fein .hd-frame .hd-island { fill: var(--nacht); stroke-opacity: .35; }
+.is-fein .hd-frame .hd-home { stroke: var(--creme); stroke-opacity: .7; }
+.is-fein .hd-art .hd-phone { filter: drop-shadow(0 30px 50px rgba(31, 11, 33, .65)); }
+
+/* ================================================================ Was im Handy passiert
+   1 Profilbild leuchtet · 2 Bio leuchtet · 3 nach unten scrollen, auf ein Reel tippen, das Reel geht auf, man hört sie
+   4 Kommentare gehen auf, ihre Antworten leuchten · 5 zurück aufs Profil, die DMs fallen oben rein */
+.hd:is([data-step="3"], [data-step="4"]) .hd-prof-in { transform: translateY(-35.909%); }
+.hd[data-step="5"] .hd-prof-in { transition-delay: .9s; }
+.hd-reel { opacity: 0; transform: scale(.33); transform-origin: 50% 40.6%; transition: opacity .35s, transform .7s var(--ease); pointer-events: none; }
+.hd[data-step="3"] .hd-reel { opacity: 1; transform: none; transition-delay: 1.65s; }
+.hd[data-step="4"] .hd-reel { opacity: 1; transform: none; }
+.hd[data-step="5"] .hd-reel { transition-delay: .45s; }
+.hd-sheet { transform: translateY(101%); transition: transform .7s var(--ease); }
+.hd[data-step="4"] .hd-sheet { transform: none; transition-delay: .75s; }
+
+/* Spotlight: der Bildschirm wird dunkel, nur die gemeinte Stelle bleibt hell und leuchtet */
+.hd-dim { fill: var(--nacht); fill-opacity: .7; opacity: 0; transition: opacity .6s var(--ease); }
+.hd-hi { opacity: 0; transition: opacity .6s var(--ease); }
+.hd-hi-box { fill: rgba(244, 227, 161, .1); stroke: var(--butter); stroke-width: 2.2; filter: drop-shadow(0 0 6px rgba(244, 227, 161, .9)) drop-shadow(0 0 16px rgba(244, 227, 161, .55)); }
+.hd-hi-ring { fill: none; stroke: var(--butter); stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hd[data-step="1"] :is(.hd-hi-1, .hd-dim-1), .hd[data-step="2"] :is(.hd-hi-2, .hd-dim-2) { opacity: 1; transition-delay: .5s; }
+.hd[data-step="3"] :is(.hd-hi-3, .hd-dim-3) { opacity: 1; transition-delay: 2.4s; }
+.hd[data-step="4"] :is(.hd-hi-4, .hd-dim-4) { opacity: 1; transition-delay: 1.6s; }
+.hd-tap { opacity: 0; transform-box: fill-box; }
+.hd-dot { fill: var(--creme); fill-opacity: .92; }
+.hd-wave { fill: none; stroke: var(--creme); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hd-voice path, .hd-wave-bars path { opacity: .25; transform-box: fill-box; transform-origin: center bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .hd[data-step="1"] .hd-hi-1 .hd-hi-ring, .hd[data-step="2"] .hd-hi-2 .hd-hi-ring { animation: hd-pulse 2.2s 1.1s ease-out infinite; }
+  .hd[data-step="3"] .hd-hi-3 .hd-hi-ring { animation: hd-pulse 2.2s 3s ease-out infinite; }
+  .hd[data-step="4"] .hd-hi-4 .hd-hi-ring { animation: hd-pulse 2.2s 2.2s ease-out infinite; }
+  .hd[data-step="3"] .hd-tap-3 { animation: hd-tap 1.5s .95s var(--ease) both; }
+  .hd[data-step="3"] .hd-tap-3 .hd-wave { animation: hd-wave .9s 1.4s ease-out both; }
+  .hd[data-step="4"] .hd-tap-4 { animation: hd-tap 1.3s .1s var(--ease) both; }
+  .hd[data-step="4"] .hd-tap-4 .hd-wave { animation: hd-wave .9s .5s ease-out both; }
+  .hd[data-step="3"] .hd-voice path { animation: hd-voice 1.5s 2.3s ease-in-out infinite; }
+  .hd[data-step="3"] .hd-voice .hd-v2 { animation-delay: 2.5s; }
+  .hd[data-step="3"] .hd-voice .hd-v3 { animation-delay: 2.7s; }
+  .hd:is([data-step="3"], [data-step="4"]) .hd-wave-bars path { opacity: .9; animation: hd-bars .9s 1.8s ease-in-out infinite alternate; }
+  .hd-wave-bars .hd-w2 { animation-delay: 2s !important; } .hd-wave-bars .hd-w3 { animation-delay: 1.9s !important; } .hd-wave-bars .hd-w4 { animation-delay: 2.15s !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hd[data-step="3"] .hd-voice path { opacity: .9; } }
+@keyframes hd-pulse { 0% { opacity: .95; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.16); } }
+@keyframes hd-tap { 0% { opacity: 0; transform: translate(24px, 34px); } 30% { opacity: 1; transform: none; } 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes hd-wave { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.4); } }
+@keyframes hd-voice { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+@keyframes hd-bars { from { transform: scaleY(.45); } to { transform: scaleY(1.15); } }
+
+/* Das Postfach füllt sich: drei Mitteilungen fallen nacheinander oben ins Handy, die Zahl unten zählt mit */
+.hd-dms { position: absolute; left: 3.5%; right: 3.5%; top: 6.5%; display: flex; flex-direction: column; gap: 2.4cqw; pointer-events: none; }
+.hd-dm { display: flex; align-items: flex-start; gap: 3.4cqw; padding: 3.4cqw 3.8cqw; border: 1px solid rgba(244, 227, 161, .55); border-radius: 6cqw; background: var(--pflaume); color: var(--sand); font: 300 3.95cqw/1.38 var(--sans); box-shadow: 0 14px 30px -10px rgba(31, 11, 33, .9), 0 0 26px rgba(244, 227, 161, .26); opacity: 0; transform: translateY(-60cqw); transition: transform .9s var(--ease), opacity .5s; }
+.hd-dm-2, .hd-dm-3 { font-size: 3.5cqw; padding-block: 2.8cqw; border-color: rgba(244, 227, 161, .3); box-shadow: 0 14px 30px -10px rgba(31, 11, 33, .9); }
+.hd-dm-app { flex: none; width: 9cqw; height: 9cqw; margin-top: .5cqw; border-radius: 2.6cqw; border: 1px solid var(--butter); background: radial-gradient(circle at 50% 50%, transparent 0 22%, var(--butter) 23% 29%, transparent 30%), radial-gradient(circle at 74% 26%, var(--butter) 0 7%, transparent 8%); }
+.hd-dm-2 .hd-dm-app, .hd-dm-3 .hd-dm-app { width: 7.4cqw; height: 7.4cqw; }
+.hd-dm-txt { display: flex; flex-direction: column; min-width: 0; }
+.hd-dm-top { display: flex; justify-content: space-between; gap: 2cqw; margin-bottom: .6cqw; }
+.hd-dm-top b { font-weight: 600; color: var(--creme); }
+.hd-dm-top small { font-size: 3.3cqw; color: var(--muted); }
+.hd[data-step="5"] .hd-dm { opacity: 1; transform: none; }
+.hd[data-step="5"] .hd-dm-1 { transition-delay: 1.9s; }
+.hd[data-step="5"] .hd-dm-2 { transition-delay: 3s; }
+.hd[data-step="5"] .hd-dm-3 { transition-delay: 3.8s; }
+.hd-badge { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .45s var(--ease); }
+.hd-badge circle { fill: var(--butter); stroke: var(--nacht); stroke-width: 1.5; }
+.hd[data-step="5"] .hd-badge { opacity: 1; transform: none; }
+.hd[data-step="5"] .hd-badge-1 { transition-delay: 2.1s; }
+.hd[data-step="5"] .hd-badge-2 { transition-delay: 3.2s; }
+.hd[data-step="5"] .hd-badge-3 { transition-delay: 4s; }
+
+/* Rahmen zeichnet sich auf, dann geht der Bildschirm an */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hd-frame [pathLength] { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  .js .hd-screen, .js .hd-frame .hd-body { opacity: 0; transition: opacity 1s .9s; }
+  .js .hd.is-in .hd-screen, .js .hd.is-in .hd-frame .hd-body { opacity: 1; }
+}
+
+/* ================================================================ Abschnitt */
+.hd-grid { position: relative; display: grid; gap: 28px; }
+.hd-head .h2 { max-width: 18ch; }
+.hd-end { font: var(--hw) clamp(19px, min(1.6vw, 2.9svh), 26px)/1.3 var(--serif); color: var(--fg); max-width: 34ch; transition: opacity .8s var(--ease); }
+.hd-end i { color: var(--accent); }
+.hd-art { min-width: 0; }
+.hd-what { font: 300 clamp(14px, 2svh, 17px)/1.45 var(--sans); color: var(--text); }
+.hd-think { font: var(--hw) clamp(20px, min(1.9vw, 3.4svh), 30px)/1.2 var(--serif); color: var(--accent); }
+
+/* ohne Bühne (reduzierte Bewegung): Liste zum Antippen neben dem Handy */
+.hd-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.hd-list > li { border-top: 1px solid var(--line); }
+.hd-list button { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; width: 100%; padding: 14px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; opacity: .45; transition: opacity .4s; }
+.hd-list button[aria-current="true"], .hd-list button:hover { opacity: 1; }
+.hd-n { grid-row: span 2; font: var(--hw) 24px/1 var(--serif); color: var(--accent); }
+.hd-fb { display: none; }
+.hd:not(.is-pinned) .hd-fb { display: block; }
+.hd:not(.is-pinned) :is(.hd-note, .hd-side) { display: none; }
+.hd:not(.is-pinned) .hd-grid { grid-template-areas: "head" "art" "fb" "end"; }
+.hd:not(.is-pinned) .hd-head { grid-area: head; } .hd:not(.is-pinned) .hd-art { grid-area: art; } .hd:not(.is-pinned) .hd-fb { grid-area: fb; } .hd:not(.is-pinned) .hd-end { grid-area: end; }
+@media (min-width: 900px) {
+  .hd:not(.is-pinned) .hd-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head art" "fb art" "end art"; column-gap: clamp(48px, 7vw, 128px); }
+}
+
+/* stehende Bühne */
+.hd.is-pinned { padding-block: 0; --pad-pin: clamp(14px, 4svh, 48px); }
+.hd.is-pinned .hd-pin { position: sticky; top: var(--head); height: calc(100svh - var(--head)); display: flex; align-items: center; padding-block: var(--pad-pin); }
+.hd-pin > .wrap { width: 100%; }
+.hd.is-pinned .hd-phone { width: auto; height: var(--ph); }
+.hd.is-pinned .hd-end { opacity: 0; }
+.hd.is-pinned .hd-end.is-now { opacity: 1; transition-delay: 4.6s; }
+.hd-head { grid-area: head; } .hd-side { grid-area: side; min-width: 0; } .hd-art { grid-area: art; } .hd-end { grid-area: end; }
+@media (min-width: 900px) {
+  .hd .h2 { font-size: clamp(28px, min(3vw, 5.4svh), 56px); }
+  .hd.is-pinned { --ph: min(calc(100svh - var(--head) - 2 * var(--pad-pin)), 720px); }
+}
+
+/* ---------- C und H · Gedanken am Rand, genau auf Höhe der Stelle im Handy ---------- */
+.hd:is(.hd-c, .hd-h) .hd-head { align-items: center; text-align: center; }
+.hd:is(.hd-c, .hd-h) .hd-head .h2 { max-width: 30ch; }
+.hd:is(.hd-c, .hd-h) .kicker { justify-content: center; }
+.hd-cstage { position: relative; display: flex; justify-content: center; }
+.hd-note { display: none; }
+@media (min-width: 900px) {
+  .hd.is-pinned:is(.hd-c, .hd-h) { --ph: clamp(340px, 100svh - var(--head) - 2 * var(--pad-pin) - 190px, 680px); }
+  .hd.is-pinned:is(.hd-c, .hd-h) .hd-grid { grid-template-columns: 1fr; grid-template-areas: "head" "art" "end"; row-gap: clamp(12px, 2.4svh, 28px); justify-items: center; align-content: center; }
+  .hd:is(.hd-c, .hd-h) .hd-end { text-align: center; max-width: 64ch; }
+  .hd:is(.hd-c, .hd-h) .hd-art { width: 100%; }
+  .hd-cstage { --pw: calc(var(--ph) * 300 / 622); }
+  .hd-note { display: flex; flex-direction: column; gap: 6px; position: absolute; top: calc(var(--ph) * (.019293 + .961415 * var(--sy)) - 9px); width: min(25vw, 360px); opacity: 0; transition: opacity .6s var(--ease); }
+  .hd-note .hd-think { font-size: clamp(22px, min(2.2vw, 4svh), 38px); }
+  .hd-note-l { right: calc(50% + var(--pw) / 2 + 56px); align-items: flex-end; text-align: right; }
+  .hd-note-r { left: calc(50% + var(--pw) / 2 + 56px); align-items: flex-start; text-align: left; }
+  .hd-note.is-now { opacity: 1; transition-delay: .4s; }
+  .hd-note[data-for="5"].is-now { transition-delay: 1.4s; }
+  /* C: eine feine Linie bis genau zur Stelle */
+  .hd-cline { position: absolute; top: 8px; height: 1px; background: var(--accent); transform: scaleX(0); transition: transform .9s var(--ease); }
+  .hd-cline::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(244, 227, 161, .14), 0 0 14px 2px rgba(244, 227, 161, .5); }
+  .hd-note-l .hd-cline { left: calc(100% + 12px); width: calc(44px + var(--pw) * (.04 + .92 * var(--sx))); transform-origin: left; }
+  .hd-note-l .hd-cline::after { right: -3px; }
+  .hd-note-r .hd-cline { right: calc(100% + 12px); width: calc(44px + var(--pw) * (.96 - .92 * var(--sx))); transform-origin: right; }
+  .hd-note-r .hd-cline::after { left: -3px; }
+  .hd-note.is-now .hd-cline { transform: none; transition-delay: 1s; }
+  .hd-note[data-for="3"].is-now .hd-cline { transition-delay: 2.3s; }
+  .hd-note[data-for="4"].is-now .hd-cline { transition-delay: 1.5s; }
+  .hd-note[data-for="5"].is-now .hd-cline { transition-delay: 2.2s; }
+}
+
+/* H: der Gedanke steht in einer Gedankenblase, kleine Kreise führen zum Handy */
+.hd-cl { display: flex; flex-direction: column; gap: 6px; padding: clamp(14px, 2.4svh, 24px) clamp(20px, 2vw, 32px); border: 1px solid var(--line-strong); border-radius: 48px; transition: border-color .6s; }
+.hd-cloud.is-now .hd-cl { border-color: var(--accent); }
+.hd-trail { display: none; }
+@media (min-width: 900px) {
+  .hd-note.hd-cloud { top: calc(var(--ph) * (.019293 + .961415 * var(--sy)) - clamp(26px, 4svh, 40px)); }
+  .hd-cloud .hd-think { font-size: clamp(20px, min(1.9vw, 3.5svh), 32px); }
+  .hd-trail { display: flex; align-items: center; gap: 7px; position: absolute; top: clamp(22px, 3.6svh, 36px); }
+  .hd-note-l .hd-trail { left: calc(100% + 10px); }
+  .hd-note-r .hd-trail { right: calc(100% + 10px); flex-direction: row-reverse; }
+  .hd-trail i { display: block; border: 1px solid var(--accent); border-radius: 50%; opacity: 0; transform: scale(.3); transition: opacity .35s, transform .5s var(--ease); }
+  .hd-trail i:nth-child(1) { width: 14px; height: 14px; }
+  .hd-trail i:nth-child(2) { width: 9px; height: 9px; }
+  .hd-trail i:nth-child(3) { width: 5px; height: 5px; background: var(--accent); }
+  .hd-cloud.is-now .hd-trail i { opacity: 1; transform: none; transition-delay: .9s; }
+  .hd-cloud.is-now .hd-trail i:nth-child(2) { transition-delay: 1.05s; }
+  .hd-cloud.is-now .hd-trail i:nth-child(3) { transition-delay: 1.2s; }
+}
+
+/* ---------- I · Deine Wunschkundin denkt mit: ihr Porträt, darüber ihre Gedanken ---------- */
+.hd-persona { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.hd-clouds { position: relative; display: grid; width: 100%; max-width: 30ch; }
+.hd-pcloud { grid-area: 1 / 1; align-self: end; display: flex; flex-direction: column; gap: 6px; padding: clamp(16px, 2.6svh, 26px) clamp(22px, 2.2vw, 34px); border: 1px solid var(--accent); border-radius: 48px; opacity: 0; transform: translateY(14px) scale(.96); transform-origin: 20% 100%; transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.hd-pcloud.is-now { opacity: 1; transform: none; transition-delay: .4s; }
+.hd-pcloud[data-for="5"].is-now { transition-delay: 1.4s; }
+.hd-pcloud .hd-think { font-size: clamp(22px, min(2.3vw, 4svh), 40px); }
+.hd-ptrail { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-left: clamp(40px, 4vw, 64px); margin-top: 10px; grid-row: 2; }
+.hd-ptrail i { display: block; border: 1px solid var(--accent); border-radius: 50%; }
+.hd-ptrail i:nth-child(1) { width: 14px; height: 14px; }
+.hd-ptrail i:nth-child(2) { width: 9px; height: 9px; margin-left: -10px; }
+.hd-ptrail i:nth-child(3) { width: 5px; height: 5px; margin-left: -18px; background: var(--accent); }
+.hd-pwho { display: flex; align-items: center; gap: 14px; }
+.hd-pav { width: clamp(64px, 10svh, 96px); height: auto; flex: none; }
+.hd-pwho .tag { color: var(--muted); }
+@media (min-width: 900px) {
+  .hd.is-pinned.hd-i .hd-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head art" "side art" "end art"; column-gap: clamp(48px, 7vw, 128px); row-gap: clamp(14px, 3svh, 36px); align-content: center; }
+  .hd.is-pinned.hd-i .hd-head { align-self: end; }
+  .hd.is-pinned.hd-i .hd-head .h2 { max-width: 20ch; }
+  .hd.is-pinned.hd-i .hd-head .h2 i { display: block; }
+  .hd.is-pinned.hd-i .hd-end { max-width: 42ch; font-size: clamp(18px, min(1.4vw, 2.6svh), 24px); }
+}
+
+/* ---------- Smartphone: Überschrift, darunter der Gedanke, darunter das Handy ---------- */
+@media (max-width: 899px) {
+  .hd.is-pinned { --pad-pin: 14px; --ph: max(280px, calc(100svh - var(--head) - 2 * var(--pad-pin) - 250px)); }
+  .hd.is-pinned .hd-pin { align-items: flex-start; }
+  .hd.is-pinned .hd-grid { grid-template-columns: 1fr; grid-template-areas: "head" "side" "art"; row-gap: 12px; }
+  .hd.is-pinned .hd-head { gap: 10px; }
+  .hd.is-pinned .h2 { font-size: clamp(24px, 6.6vw, 32px); max-width: 22ch; }
+  .hd.is-pinned .hd-end { display: none; }
+  /* C und H: der Gedanke steht über dem Handy */
+  .hd.is-pinned:is(.hd-c, .hd-h) .hd-grid { grid-template-areas: "head" "art"; }
+  .hd:is(.hd-c, .hd-h) .hd-head { align-items: flex-start; text-align: left; }
+  .hd:is(.hd-c, .hd-h) .kicker { justify-content: flex-start; }
+  .hd.is-pinned .hd-cstage { display: grid; justify-items: start; }
+  .hd.is-pinned .hd-cstage > .hd-phone { grid-row: 2; grid-column: 1; justify-self: center; margin-top: 10px; }
+  .hd.is-pinned .hd-note { display: flex; flex-direction: column; gap: 4px; grid-row: 1; grid-column: 1; opacity: 0; transition: opacity .5s; }
+  .hd.is-pinned .hd-note.is-now { opacity: 1; transition-delay: .3s; }
+  .hd.is-pinned .hd-note .hd-think { font-size: clamp(20px, 6vw, 28px); }
+  .hd.is-pinned .hd-cl { padding: 10px 18px; border-radius: 30px; }
+  .hd-cline { display: none; }
+  /* I: kleines Porträt links, die Gedankenblase daneben */
+  .hd.is-pinned .hd-persona { flex-direction: row-reverse; align-items: flex-end; justify-content: flex-end; gap: 10px; }
+  .hd.is-pinned .hd-clouds { flex: 1; }
+  .hd.is-pinned .hd-ptrail { display: none; }
+  .hd.is-pinned .hd-pwho .tag { display: none; }
+  .hd.is-pinned .hd-pav { width: 48px; }
+  .hd.is-pinned .hd-pcloud { padding: 10px 18px; border-radius: 30px 30px 30px 8px; }
+  .hd.is-pinned .hd-pcloud .hd-think { font-size: clamp(19px, 5.6vw, 26px); }
+}
+
+/* ================================================================ Abschnitt 04: fünf Fragen, nach jeder ein Impuls */
+.gq-hint { max-width: 44ch; color: var(--text); font-size: clamp(15px, 2.1svh, 17px); }
+.gq-card { display: flex; flex-direction: column; gap: clamp(18px, 3.2svh, 34px); min-height: clamp(320px, 50svh, 470px); }
+.hd-bars { display: flex; gap: 6px; width: 100%; }
+.hd-bars span { position: relative; flex: 1; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.hd-bars span::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .4s var(--ease); }
+.hd-bars span.is-past::after { transform: scaleX(1); }
+.gq-bars span.is-now::after { transform: scaleX(.5); }
+.gq-stage { display: flex; flex-direction: column; gap: clamp(18px, 3.2svh, 34px); }
+.gq-stage[hidden], .gq-result[hidden], .gq-ans[hidden], .gq-fb[hidden] { display: none; }
+.gq-count { color: var(--muted); }
+.gq-q { display: none; font: var(--hw) clamp(28px, min(2.8vw, 5svh), 48px)/1.14 var(--serif); color: var(--fg); text-wrap: balance; }
+.gq-q.is-on { display: block; animation: enter .55s var(--ease) both; }
+.gq-ans { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+.gq-ans button { min-height: 54px; padding: 0 30px; border: 1px solid var(--accent); background: none; color: var(--accent); font: 600 12px/1 var(--sans); letter-spacing: 2.2px; text-transform: uppercase; cursor: pointer; transition: background-color .35s var(--ease), color .35s; }
+.gq-ans button:hover, .gq-ans button:focus-visible { background: var(--accent); color: var(--bg); }
+.gq-fb { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-left: 22px; border-left: 2px solid var(--accent); animation: enter .55s var(--ease) both; }
+.gq-fb-h { font: var(--hw) clamp(22px, min(2vw, 3.6svh), 32px)/1.2 var(--serif); color: var(--accent); }
+.gq-fb-t { max-width: 52ch; color: var(--text); font-size: clamp(15px, 2.1svh, 18px); line-height: 1.6; }
+.gq-next { margin-top: 6px; padding: 0; border: 0; background: none; cursor: pointer; }
+.gq-result { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.gq-again { padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* ================================================================ nur zum Vergleichen */
+.hd-review { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 4px; padding: 5px 6px 5px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--nacht); font: 600 11px/1 var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); box-shadow: 0 12px 30px -10px rgba(31, 11, 33, .8); }
+.hd-review span { margin-right: 6px; }
+.hd-review a { min-height: 34px; padding: 0 14px; border-radius: 999px; color: var(--muted); font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; }
+.hd-review a:hover { color: var(--butter); }
+
+.hd-compare { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.hd-compare li { border-top: 1px solid var(--line); }
+.hd-compare a { display: grid; grid-template-columns: 64px 1fr auto; gap: 6px 28px; align-items: center; padding: 28px 0; text-decoration: none; }
+.hd-compare .num { grid-row: span 2; font: var(--hw) 48px/1 var(--serif); color: var(--accent); }
+.hd-compare strong { font: var(--hw) clamp(24px, 2.2vw, 32px)/1.2 var(--serif); color: var(--fg); }
+.hd-compare p { grid-column: 2; max-width: 74ch; }
+.hd-compare .link { grid-row: 1 / span 2; grid-column: 3; }
+.hd-compare a:hover strong { color: var(--accent); }
+.hd-side-by-side { margin: 0; height: 100vh; display: flex; flex-direction: column; }
+.hd-sbs-bar { display: flex; align-items: center; gap: 28px; padding: 8px 20px; font: 600 11px/1 var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.hd-sbs-bar .link { padding: 6px 0; }
+.hd-sbs-bar select { margin-left: 10px; min-height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); background: var(--aubergine); color: var(--sand); font: 400 14px/1 var(--sans); letter-spacing: 0; text-transform: none; }
+.hd-sbs { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+.hd-sbs iframe { width: 100%; height: 100%; border: 0; background: var(--aubergine); }
+@media (max-width: 899px) { .hd-review { left: 8px; bottom: 8px; padding: 3px 4px 3px 12px; font-size: 10px; } .hd-review a { min-height: 30px; padding: 0 10px; } }
+
+/* ---------- J · wie C, mehr Luft unter dem Handy und bis zum nächsten Abschnitt ---------- */
+@media (min-width: 900px) {
+  .hd.is-pinned.hd-j { --ph: clamp(320px, 100svh - var(--head) - 2 * var(--pad-pin) - 250px, 640px); padding-bottom: clamp(48px, 10svh, 120px); }
+  .hd.is-pinned.hd-j .hd-grid { row-gap: clamp(20px, 4.2svh, 48px); }
+  .hd-j .hd-note { width: min(30vw, 440px); }
+  .hd-j .hd-note .hd-think { font-size: clamp(20px, min(1.9vw, 3.6svh), 32px); text-wrap: balance; }
+}
+
+/* ================================================================ Konzept J, Stand 09.12.2026 */
+/* Platzhalter im Hero, bis es das Bild vom neu gebrandeten Guide gibt (Laptop, Tablet, Handy) */
+.gd-mock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 600px; aspect-ratio: 16 / 5; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 14px; text-align: center; }
+.gd-mock .tag { color: var(--accent); }

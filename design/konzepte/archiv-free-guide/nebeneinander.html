@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Guide · Zwei Konzepte nebeneinander · Katharina Niesche</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../website/assets/tokens.css">
+<link rel="stylesheet" href="../../website/assets/website.css">
+<link rel="stylesheet" href="handy.css">
+</head>
+<body class="hd-side-by-side s s-nacht">
+<div class="hd-sbs-bar"><a class="link link-quiet" href="index.html">Alle Konzepte</a><label>Links <select data-frame="0"><option value="guide-c.html">C · Notizen am Rand</option><option value="guide-h.html">H · Gedankenblasen am Rand</option><option value="guide-j.html">J · C mit neuem Inhaltsaufbau</option><option value="guide-i.html">I · Deine Wunschkundin denkt mit</option></select></label><label>Rechts <select data-frame="1"><option value="guide-c.html">C · Notizen am Rand</option><option value="guide-h.html">H · Gedankenblasen am Rand</option><option value="guide-j.html">J · C mit neuem Inhaltsaufbau</option><option value="guide-i.html">I · Deine Wunschkundin denkt mit</option></select></label></div>
+<div class="hd-sbs"><iframe title="Konzept links" src="guide-c.html"></iframe><iframe title="Konzept rechts" src="guide-j.html"></iframe></div>
+<script>
+const frames = document.querySelectorAll('.hd-sbs iframe');
+document.querySelectorAll('select[data-frame]').forEach((s, i) => {
+  s.value = frames[i].getAttribute('src');
+  s.addEventListener('change', () => { frames[i].src = s.value; });
+});
+</script>
+</body>
+</html>
