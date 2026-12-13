@@ -884,11 +884,11 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 .nav a[aria-current="page"]:not(.cta) { color: var(--butter); border-color: currentColor; }
 
 /* ---------- Hero: Text links, Anmeldung rechts direkt auf der Fläche, getrennt durch eine feine Linie ---------- */
-.gd-hero { padding-block: clamp(48px, 7vw, 104px); }
+.gd-hero { padding-block: clamp(24px, 3.5svh, 72px); }
 .gd-hero-grid { display: grid; gap: 56px; align-items: center; }
-.gd-hero .hero-text { padding-block: 0; max-width: 720px; gap: clamp(18px, 3svh, 30px); }
-.gd-hero .h-hero { font-size: clamp(44px, min(5.6vw, 9svh), 96px); }
-.gd-hero .lead { max-width: 560px; }
+.gd-hero .hero-text { padding-block: 0; max-width: 720px; gap: clamp(16px, 2.8svh, 30px); }
+.gd-hero .h-hero { font-size: clamp(40px, min(4.8vw, 7.4svh), 84px); }
+.gd-hero .lead { max-width: 620px; }
 @media (min-width: 900px) {
   .gd-hero { min-height: calc(100svh - var(--head)); display: flex; align-items: center; }
   .gd-hero > .wrap { width: 100%; }
@@ -1268,6 +1268,83 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
   .hd-j .hd-note .hd-think { font-size: clamp(20px, min(1.9vw, 3.6svh), 32px); text-wrap: balance; }
 }
 
-/* Platzhalter im Hero, bis es das Bild vom neu gebrandeten Guide gibt (Laptop, Tablet, Handy) */
-.gd-mock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 600px; aspect-ratio: 16 / 5; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 14px; text-align: center; }
-.gd-mock .tag { color: var(--accent); }
+/* ================================================================ Free Guide: Hero mit Notebook, Tablet und Papier
+   Freigegeben am 13.12.2026 (Konzept 08, Entwürfe in design/konzepte/guide-mockup). Gezeichnet wie Brand-Villa und Telefon.
+   Erst zeichnen sich Notebook, Tablet und ein kleiner Stapel Papier als feine Butter-Linie, dann gehen die Bildschirme an
+   und das oberste Blatt füllt sich. Im Notebook klickt der Zeiger ins Feld und Lenas erste Zeile tippt sich ein,
+   auf dem Papier setzen sich Haken im Selbstcheck. Alle Maße in Einheiten einer 800 × 345 großen Bühne (--u). */
+.gd-show { --u: calc(100cqw / 800); position: relative; width: min(100%, 640px, calc(min(33svh, 100svh - 512px) * 800 / 345)); aspect-ratio: 800 / 345; container-type: inline-size; }
+.gd-sh-dev, .gd-sh-paper { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--dw) * var(--u)); }
+.gd-sh-draw { display: block; width: 100%; height: auto; overflow: visible; }
+.gd-sh-draw [pathLength] { fill: none; stroke: var(--butter); stroke-opacity: .85; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gd-sh-draw .gd-sh-body { fill: var(--bg); }
+.gd-sh-draw .gd-sh-fine { stroke-opacity: .4; stroke-width: 1.4; }
+.gd-sh-draw .gd-sh-keys { stroke-opacity: .32; stroke-width: 1.1; }
+.gd-sh-draw .gd-sh-btn { stroke-width: 3.5; stroke-opacity: .55; }
+.gd-sh-tablet .gd-sh-draw [pathLength] { stroke-width: 2.4; }
+.gd-sh-tablet .gd-sh-draw .gd-sh-fine { stroke-width: 1.6; }
+
+/* Bildschirme in Nacht wie beim gezeichneten Handy, darin echte Seiten aus dem Guide (img/guide) */
+.gd-sh-scr { position: absolute; overflow: hidden; background: var(--nacht); }
+.gd-sh-laptop .gd-sh-scr { border-radius: calc(3 * var(--u)); }
+.gd-sh-tablet .gd-sh-scr { border-radius: calc(5 * var(--u)); }
+.gd-sh-scr::after { content: ""; position: absolute; inset: 0; background: var(--butter); opacity: 0; pointer-events: none; }
+.gd-sh-page { position: relative; container-type: inline-size; aspect-ratio: 909 / 1287; background: var(--eierschale); }
+.gd-sh-page > img { display: block; width: 100%; height: 100%; }
+.gd-sh-tablet .gd-sh-scr > .gd-sh-page { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.gd-sh-tablet .gd-sh-page > img { object-fit: cover; object-position: top; }
+/* PDF-Fenster im Notebook: Leiste, Seitenvorschau links, die Seite „Probier es aus“ so gezoomt, dass Überschrift und Feld zu sehen sind */
+.gd-sh-app { position: absolute; inset: 0; }
+.gd-sh-bar { display: flex; align-items: center; gap: 3cqw; height: 6%; padding-inline: 2.4cqw; border-bottom: 1px solid var(--line); container-type: size; }
+.gd-sh-bar i { flex: none; width: 34cqh; height: 34cqh; margin-right: -12cqh; border: 1px solid var(--line-strong); border-radius: 50%; }
+.gd-sh-bar em, .gd-sh-bar b { font: 400 40cqh/1 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
+.gd-sh-bar em { flex: 1; margin-left: 30cqh; text-align: center; letter-spacing: .02em; }
+.gd-sh-bar b { font-weight: 600; letter-spacing: .06em; }
+.gd-sh-view { display: flex; height: 94%; }
+.gd-sh-thumbs { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2.2%; width: 15%; padding-top: 2.2%; border-right: 1px solid var(--line); overflow: hidden; }
+.gd-sh-thumbs img { display: block; width: 56%; height: auto; opacity: .55; outline: 1px solid transparent; outline-offset: 2px; }
+.gd-sh-thumbs img.is-cur { opacity: 1; outline-color: var(--butter); }
+.gd-sh-doc { position: relative; flex: 1; overflow: hidden; }
+.gd-sh-doc-in { padding-inline: 12%; transform: translateY(-3%); }
+.gd-sh-doc-in .gd-sh-page { box-shadow: 0 2px 10px rgba(31, 11, 33, .5); }
+/* Feld für die erste Zeile: Lenas Antwort tippt sich ein (Text kommt aus data-type) */
+.gd-sh-field { position: absolute; display: flex; align-items: center; padding-left: .9cqw; overflow: hidden; font: 400 1.55cqw/1.35 var(--sans); color: var(--aubergine); white-space: nowrap; }
+.gd-sh-field.is-focus { box-shadow: inset 0 0 0 .28cqw var(--burgundy); }
+.gd-sh-field.is-typing::after { content: ""; display: inline-block; width: .1em; height: 1.15em; margin-left: .05em; vertical-align: -.2em; background: var(--burgundy); animation: gd-sh-blink .8s steps(1) infinite; }
+@keyframes gd-sh-blink { 50% { opacity: 0; } }
+/* Mauszeiger: fährt zum Feld und klickt hinein */
+.gd-sh-pointer { --px: 0px; --py: 0px; --ps: 1; position: absolute; left: 0; top: 0; z-index: 2; width: 4.4%; height: auto; overflow: visible; opacity: 0; transform: translate(var(--px), var(--py)) scale(var(--ps)); transform-origin: 0 0; transition: transform .65s var(--ease), opacity .3s; }
+.gd-sh-pointer path { fill: var(--creme); stroke: var(--aubergine); stroke-width: 1.1; stroke-linejoin: round; }
+.gd-sh-pointer.is-show { opacity: 1; }
+.gd-sh-pointer.is-click { --ps: .8; transition-duration: .12s; }
+
+/* Papier rechts: kleiner Stapel, oben der Selbstcheck mit Haken wie von Hand */
+.gd-sh-paper { z-index: 4; transform: rotate(var(--rot)); }
+.gd-sh-sheet { position: absolute; inset: 0; transform: translate(calc(var(--sx, 0) * var(--u)), calc(var(--sy, 0) * var(--u))) rotate(var(--r, 0deg)); }
+.gd-sh-sheet.gd-sh-top { position: relative; transform: none; }
+.gd-sh-line { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gd-sh-fill { position: absolute; inset: 0; background: var(--eierschale); box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(31, 11, 33, .5); }
+.gd-sh-marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gd-sh-mark { fill: none; stroke: var(--burgundy); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.gd-sh-mark.gd-sh-loop { stroke-width: 5; }
+
+/* Ablauf: zeichnen, Bildschirm geht an, Fenster öffnet sich aus der Mitte. Ohne Bewegung steht alles sofort fertig da. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .gd-sh-draw [pathLength] { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  .js .gd-show.is-play .gd-sh-draw [pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease); transition-delay: calc((var(--o, 0) + var(--d, 0)) * 1ms); }
+  .js .gd-show.is-play .gd-sh-draw .gd-sh-keys { transition-duration: 1.3s; transition-timing-function: linear; }
+  .js .gd-sh-scr { opacity: 0; box-shadow: 0 0 calc(40 * var(--u)) calc(4 * var(--u)) rgba(244, 227, 161, 0); }
+  .js .gd-show.is-play .gd-sh-scr { opacity: 1; box-shadow: 0 0 calc(40 * var(--u)) calc(4 * var(--u)) rgba(244, 227, 161, .07); transition: opacity .3s, box-shadow 1.4s; transition-delay: calc((var(--o, 0) + var(--pop, 1500)) * 1ms); }
+  .js .gd-show.is-play .gd-sh-scr::after { animation: gd-sh-on 1s var(--ease) both; animation-delay: calc((var(--o, 0) + var(--pop, 1500)) * 1ms); }
+  .js .gd-sh-app, .js .gd-sh-tablet .gd-sh-scr > .gd-sh-page { opacity: 0; transform: scale(.86); }
+  .js .gd-show.is-play :is(.gd-sh-app, .gd-sh-tablet .gd-sh-scr > .gd-sh-page) { opacity: 1; transform: none; transition: opacity .3s, transform .6s cubic-bezier(.34, 1.4, .64, 1); transition-delay: calc((var(--o, 0) + var(--pop, 1500) + 150) * 1ms); }
+  .js .gd-show.is-play .gd-sh-dev { filter: drop-shadow(0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(31, 11, 33, .6)); transition: filter 1s; transition-delay: calc((var(--o, 0) + var(--pop, 1500)) * 1ms); }
+  .js .gd-sh-fill { opacity: 0; transition: opacity .6s; }
+  .js .gd-sh-top .gd-sh-page { opacity: 0; transition: opacity .7s .25s; }
+  .js .gd-sh-paper.is-on :is(.gd-sh-fill, .gd-sh-top .gd-sh-page) { opacity: 1; }
+  .js .gd-sh-mark { stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease-out; }
+  .js .gd-sh-mark.is-on { stroke-dashoffset: 0; }
+  .js .gd-sh-mark:nth-last-child(2) { transition-duration: .55s; }
+  .js .gd-sh-mark.gd-sh-loop { transition-duration: .8s; transition-timing-function: ease-in-out; }
+}
+@keyframes gd-sh-on { 0% { opacity: 0; } 25% { opacity: .35; } 100% { opacity: 0; } }

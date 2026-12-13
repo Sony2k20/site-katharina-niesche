@@ -782,3 +782,50 @@ document.documentElement.classList.add('js');
     draw();
   });
 })();
+
+// Free Guide · Hero [data-show]: Notebook, Tablet und Papier zeichnen sich (CSS über .is-play), dann gehen die Bildschirme an.
+// Hier nur die Zeitpunkte: data-on-at schaltet .is-on (Papier, Haken), data-point lässt den Zeiger ins Feld klicken,
+// data-type tippt Lenas erste Zeile ein (data-at Start, data-cps Millisekunden pro Buchstabe). Alles in ms ab Start.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-show]').forEach((show) => {
+    const fields = [...show.querySelectorAll('[data-type]')];
+    const timed = [...show.querySelectorAll('[data-on-at]')];
+    if (still) {
+      fields.forEach((f) => { f.textContent = f.dataset.type; });
+      timed.forEach((el) => el.classList.add('is-on'));
+      return;
+    }
+    const later = (ms, fn) => setTimeout(fn, ms);
+    const ptr = show.querySelector('.gd-sh-pointer');
+    const place = (x, y) => { ptr.style.setProperty('--px', `${x}px`); ptr.style.setProperty('--py', `${y}px`); };
+    const home = () => { const s = ptr.parentElement; place(s.clientWidth * .78, s.clientHeight * .82); };
+    if (ptr) home();
+    const play = () => {
+      show.classList.add('is-play');
+      timed.forEach((el) => later(+el.dataset.onAt, () => el.classList.add('is-on')));
+      fields.forEach((f) => {
+        if (ptr && f.dataset.point) {
+          const t = +f.dataset.point;
+          later(t - 900, () => ptr.classList.add('is-show'));
+          later(t - 750, () => {
+            const s = ptr.parentElement.getBoundingClientRect(), r = f.getBoundingClientRect();
+            const k = ptr.parentElement.clientWidth / s.width || 1;
+            place((r.left - s.left + r.width * .05) * k, (r.top - s.top + r.height * .45) * k);
+          });
+          later(t - 60, () => { ptr.classList.add('is-click'); f.classList.add('is-focus'); });
+          later(t + 90, () => ptr.classList.remove('is-click'));
+          later(t + 700, () => ptr.classList.remove('is-show'));
+        }
+        const text = f.dataset.type, at = +f.dataset.at, cps = +(f.dataset.cps || 30);
+        later(at, () => f.classList.add('is-typing'));
+        for (let n = 1; n <= text.length; n++) later(at + n * cps, () => { f.textContent = text.slice(0, n); });
+        later(at + text.length * cps + 200, () => f.classList.remove('is-typing', 'is-focus'));
+      });
+    };
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); later(350, play); }
+    }, { threshold: .35 });
+    io.observe(show);
+  });
+})();

@@ -1,0 +1,115 @@
+/* Free Guide · Bild im Hero · fünf Konzepte (nur für den Vergleich, gebaut mit build.py)
+   Farben und Schriften nur aus tokens.css. Geräte zeichnen sich wie Brand-Villa und Telefon (pathLength="1"). */
+
+/* ---------- Vergleichsseite ---------- */
+.mk-intro .mirror a { color: inherit; text-decoration: none; }
+.mk-intro .mirror a:hover { color: var(--accent); }
+.mk { border-top: 1px solid var(--line); }
+/* Kopfzeile jedes Konzepts, genauso hoch wie die echte Kopfzeile, damit der Hero darunter wie auf der Seite wirkt */
+.mk-label { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; min-height: var(--head); border-bottom: 1px solid var(--line); }
+.mk-label .kicker { margin: 0; }
+.mk-tags { flex: 1; font-size: 13px; color: var(--muted); }
+.mk-replay { background: none; border: 0; padding: 0; cursor: pointer; }
+.mk-desc { padding-block: 0 clamp(40px, 6vw, 72px); }
+.mk-desc p { max-width: 760px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.mk-hero { min-height: calc(100svh - var(--head)); }
+
+/* ---------- Bühne: alle Maße in Einheiten (--u), damit alles gemeinsam skaliert ---------- */
+.mk-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px clamp(24px, 3vw, 44px); }
+.mk-stage { --u: calc(100cqw / var(--w)); position: relative; flex: none; width: min(100%, 620px, calc(30svh * var(--w) / var(--h))); aspect-ratio: var(--w) / var(--h); container-type: inline-size; }
+.mk-facts { list-style: none; margin: 0; padding: 0; min-width: 150px; }
+.mk-facts li { padding: 9px 0; border-top: 1px solid var(--line); font: 600 11px/1.4 var(--sans); letter-spacing: 2.2px; text-transform: uppercase; color: var(--muted); }
+.mk-facts li:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 899px) { .mk-facts { display: flex; flex-wrap: wrap; gap: 0 20px; } .mk-facts li, .mk-facts li:last-child { border: 0; padding: 0; } }
+
+.mk-dev { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--dw) * var(--u)); }
+.mk-draw { display: block; width: 100%; height: auto; overflow: visible; }
+.mk-floor { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Linien wie die Villa: feine Butter-Linie, keine Füllung außer dem Grund unter dem Gerät */
+.mk-draw [pathLength] { fill: none; stroke: var(--butter); stroke-opacity: .85; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mk-draw .mk-body { fill: var(--bg); }
+.mk-draw .mk-fine { stroke-opacity: .4; stroke-width: 1.4; }
+.mk-draw .mk-btn { stroke-width: 3.5; stroke-opacity: .55; }
+.mk-draw .mk-tip { stroke: var(--butter); stroke-width: 2.4; }
+.mk-tablet .mk-draw [pathLength] { stroke-width: 2.4; }
+.mk-tablet .mk-draw .mk-fine { stroke-width: 1.6; }
+.mk-phone .mk-draw [pathLength] { stroke-width: 3.4; }
+.mk-phone .mk-draw .mk-fine { stroke-width: 2.2; }
+.mk-phone .mk-draw .mk-btn { stroke-width: 5; }
+
+/* Bildschirm: Nacht wie beim gezeichneten Handy, darin die Seiten aus dem Guide */
+.mk-scr { position: absolute; overflow: hidden; background: var(--nacht); }
+.mk-laptop .mk-scr { border-radius: calc(3 * var(--u)); }
+.mk-tablet .mk-scr { border-radius: calc(5 * var(--u)); }
+.mk-phone .mk-scr { border-radius: calc(11 * var(--u)); }
+.mk-page { position: relative; container-type: inline-size; aspect-ratio: 909 / 1287; background: var(--eierschale); }
+.mk-page > img { display: block; width: 100%; height: 100%; }
+.mk-tablet .mk-scr > .mk-page, .mk-flip, .mk-flip > .mk-page { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.mk-tablet .mk-page > img { object-fit: cover; object-position: top; }
+
+/* PDF-Fenster im Notebook: Leiste, Seitenvorschau links, eine Seite in der Mitte */
+.mk-bar { display: flex; align-items: center; gap: 3cqw; height: 6%; padding-inline: 2.4cqw; border-bottom: 1px solid var(--line); container-type: size; }
+.mk-bar i { flex: none; width: 34cqh; height: 34cqh; border: 1px solid var(--line-strong); border-radius: 50%; margin-right: -12cqh; }
+.mk-bar em, .mk-bar b { font: 400 40cqh/1 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
+.mk-bar em { flex: 1; margin-left: 30cqh; text-align: center; letter-spacing: .02em; }
+.mk-bar b { font-weight: 600; letter-spacing: .06em; }
+.mk-view { display: flex; height: 94%; }
+.mk-thumbs { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2.2%; width: 15%; padding-top: 2.2%; border-right: 1px solid var(--line); overflow: hidden; }
+.mk-thumbs img { display: block; width: 56%; height: auto; opacity: .55; outline: 1px solid transparent; outline-offset: 2px; }
+.mk-thumbs img.is-cur { opacity: 1; outline-color: var(--butter); }
+.mk-doc { position: relative; flex: 1; overflow: hidden; }
+.mk-doc:not(.mk-zoom) .mk-doc-in { display: flex; justify-content: center; height: 100%; padding-block: 2.5%; }
+.mk-doc:not(.mk-zoom) .mk-page { height: 100%; width: auto; box-shadow: 0 2px 10px rgba(31, 11, 33, .5); }
+.mk-zoom .mk-doc-in { padding-inline: 5%; transition: transform 2.2s var(--ease); }
+.mk-zoom .mk-doc-in.is-on { transform: translateY(-34%); }
+.mk-zoom .mk-doc-in.is-on2 { transform: translateY(-47%); }
+
+/* Handy: die Seiten laufen untereinander wie in einer PDF-App */
+.mk-phone-pages { display: flex; flex-direction: column; gap: 2%; padding-top: 22%; }
+.mk-phone-pages .mk-page { width: 100%; }
+
+/* Felder auf der Seite „Probier es aus“: Lenas Antworten tippen sich ein */
+.mk-f { position: absolute; display: flex; align-items: center; padding-left: .9cqw; font: 400 1.55cqw/1.35 var(--sans); color: var(--aubergine); white-space: nowrap; overflow: hidden; }
+.mk-f.mk-multi { align-items: flex-start; padding-top: .9cqw; white-space: normal; }
+.mk-f.is-typing::after { content: ""; display: inline-block; width: .1em; height: 1.15em; margin-left: .05em; vertical-align: -.2em; background: var(--burgundy); animation: mk-blink .8s steps(1) infinite; }
+@keyframes mk-blink { 50% { opacity: 0; } }
+.mk-check { position: absolute; overflow: visible; }
+.mk-check path { fill: none; stroke: var(--burgundy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset .5s var(--ease); }
+.mk-check.is-on path { stroke-dashoffset: 0; }
+
+/* 02 Stift */
+.mk-pencil { position: absolute; left: 0; top: 0; width: calc(70 * var(--u)); z-index: 3; transition: transform .14s linear; }
+.mk-pencil.is-moving { transition: transform .9s var(--ease); }
+.mk-pencil .mk-draw [pathLength] { stroke-width: 3; }
+.mk-pencil .mk-draw .mk-fine { stroke-width: 2; }
+.mk-flip { opacity: 0; transform: translateX(8%); transition: opacity .5s, transform .8s var(--ease); }
+.mk-flip.is-on { opacity: 1; transform: none; }
+
+/* 05 Seite ploppt aus dem Notebook */
+.mk-out { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--dw) * var(--u)); z-index: 4; opacity: 0; transform: translate(calc(-205 * var(--u)), calc(-97 * var(--u))) scale(.4); box-shadow: 0 calc(24 * var(--u)) calc(44 * var(--u)) rgba(31, 11, 33, .7); transition: opacity .35s, transform .9s cubic-bezier(.34, 1.45, .64, 1); }
+.mk-out.is-on { opacity: 1; transform: rotate(2.5deg); }
+
+/* ---------- Ablauf: zeichnen, dann ploppt der Bildschirm auf ---------- */
+.mk-dev, .mk-pencil { filter: drop-shadow(0 0 0 rgba(31, 11, 33, 0)); }
+.mk-scr::after { content: ""; position: absolute; inset: 0; background: var(--butter); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .mk-draw [pathLength] { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  .js .mk.is-play .mk-draw [pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s var(--ease); transition-delay: calc((var(--o, 0) + var(--d, 0)) * 1ms); }
+  .js .mk-scr { opacity: 0; transform: scale(.9); }
+  .js .mk.is-play .mk-scr { opacity: 1; transform: none; transition: opacity .35s, transform .7s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc((var(--o, 0) + var(--pop, 1500)) * 1ms); }
+  .js .mk.is-play .mk-scr::after { animation: mk-on 1s var(--ease) both; animation-delay: calc((var(--o, 0) + var(--pop, 1500)) * 1ms); }
+  .js .mk.is-play :is(.mk-dev, .mk-pencil) { filter: drop-shadow(0 calc(18 * var(--u)) calc(28 * var(--u)) rgba(31, 11, 33, .6)); transition: filter 1s; transition-delay: calc((var(--o, 0) + var(--pop, 1500)) * 1ms); }
+  .mk.is-reset *, .mk.is-reset *::after { transition: none !important; animation: none !important; }
+}
+@keyframes mk-on { 0% { opacity: 0; } 25% { opacity: .35; } 100% { opacity: 0; } }
+
+/* Vergleichsseite: Sprungmarken landen genau oben, ohne Abstand für die (hier fehlende) Kopfzeile */
+html { scroll-padding-top: 0; }
+.mk-label .mk-replay { margin-left: auto; }
+.mk-label .mk-replay { align-self: center; }
+/* 04 ist breit: die drei Zeilen stehen dort in einer Reihe unter den Geräten */
+#k04 .mk-facts { display: flex; flex-wrap: wrap; gap: 0 20px; }
+#k04 .mk-facts li { border: 0; padding: 0; }
+#k04 .mk-stage { width: min(100%, 560px); }
+@media (max-height: 800px) and (min-width: 900px) { #k04 .mk-facts { display: none; } }
