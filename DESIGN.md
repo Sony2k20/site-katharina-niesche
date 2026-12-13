@@ -423,3 +423,15 @@ Regeln dafür:
 - Nichts erfinden. Keine Kundenzahlen, Testimonials oder Umsätze ohne echte Quelle. Wenn unklar ist, was ein Satz konkret meinen soll, Katharina fragen.
 
 Offen auf der Startseite: Einige ältere Sätze haben noch einen Doppelpunkt (z. B. im Über-mich-Text, in der Infocall-Zeile, im Abschluss und in mehreren Selbstcheck-Rückmeldungen). Sie werden beim nächsten Textdurchgang umformuliert, sobald Katharina das freigibt.
+
+## 8. Guide-PDF (Free Guide als Workbook)
+
+Der Free Guide „Warum ich dir folge und buche“ ist ein ausfüllbares A4-PDF. Er liegt in `design/guide-pdf/`, die gültige Fassung ist `runde3/rot.html` (Konzept Rot). Er hat eigenes CSS (`guide.css`, `runde3/runde3.css`), nutzt aber nur Farben und Schriften aus `tokens.css`.
+
+- **Flächen**: Cover und Inhalt Burgundy. Eröffnungen der Stationen dunkel im Wechsel, 01 Aubergine, 02 Burgundy, 03 Aubergine und so weiter. Textseiten Eierschale, die letzte Seite Butter.
+- **Reise-Linie**: feine Linie links über jede Seite ab dem Inhalt. Oben leuchtet nur der Punkt der aktuellen Seite, daneben Nummer und Name der Station. Einstiegs- und Abschlussseiten tragen ✦ statt einer Nummer.
+- **Station**: immer drei Seiten. Eröffnung mit Titel mittig, einer starken Aussage, großem Handy mit Spotlight und dem Gedanken der Wunschkunden links, der mit einem „Dann …“ endet. Wissen mit je 4 kurzen Punkten „Das will ich sehen“ und „Das will ich nicht sehen“, „So kann es aussehen“ mit Lena vorher und nachher, Notizen mit feiner Linie in das starke Beispiel, höchstens einer großen Zahl und der Erkenntnis mit Strich darüber. Probier es aus mit gelben Feldern, Vorlage und Bewertung „Steht, Halb, Fehlt“.
+- **Beispiel**: Lena Berger (@lena.fuehrt), Coach für Frauen in ihrer ersten Führungsrolle. Schwach und stark sind immer von ihr, das starke Beispiel zeigt ihr Gesicht.
+- **Zahlen**: nur mit Quelle. Die Quelle steht als kleine Ziffer an der Zahl und wird in einer Zeile über der Fußzeile aufgelöst. Eigene Erfahrungswerte von Katharina tragen keine Ziffer.
+- **Felder**: Elemente mit `data-field` werden beim Export zu PDF-Formularfeldern, `data-type="multi"` mehrzeilig, `data-type="check"` als Haken. Felder sind Butter mit feiner Linie unten.
+- **Bauen**: `runde3/build.py` (Seiten), `runde3/stations.py` (Inhalte der 9 Stationen), `phone.py` und `screens.py` (gezeichnete Bildschirme), `render.py` (PDF und Vorschaubilder).

@@ -1,0 +1,50 @@
+<svg class="villa-art" viewBox="20 76 560 430" aria-hidden="true">
+<g data-zone="fundament" style="--d:0">
+  <rect class="zone-fill" x="60" y="444" width="480" height="50"/>
+  <rect x="60" y="444" width="480" height="50" pathLength="1"/>
+  <path d="M60 464H540M110 444v20M170 444v20M230 444v20M290 444v20M350 444v20M410 444v20M470 444v20" pathLength="1"/>
+  <text class="label" x="300" y="483">FUNDAMENT</text>
+</g>
+<g style="--d:1"><path d="M90 444V300M510 444V300" pathLength="1"/></g>
+<g data-zone="empfang" style="--d:1">
+  <rect class="zone-fill" x="240" y="310" width="120" height="134"/>
+  <path d="M240 310H360M244 316H356" pathLength="1"/>
+  <rect x="246" y="316" width="12" height="128" pathLength="1"/>
+  <rect x="342" y="316" width="12" height="128" pathLength="1"/>
+  <path d="M272 444V372a28 28 0 0 1 56 0V444M300 344V444" pathLength="1"/>
+  <rect x="278" y="382" width="16" height="34" pathLength="1"/>
+  <rect x="306" y="382" width="16" height="34" pathLength="1"/>
+  <g class="mark"><circle cx="300" cy="328" r="11"/><text x="300" y="329">1</text></g>
+</g>
+<g data-zone="wohnzimmer" style="--d:2">
+  <rect class="zone-fill" x="112" y="306" width="116" height="132"/>
+  <path d="M124 428V356a46 46 0 0 1 92 0V428ZM170 310V428M124 380H216M116 434H224" pathLength="1"/>
+  <g class="mark"><circle cx="147" cy="404" r="12"/><text x="147" y="405">2</text></g>
+</g>
+<g data-zone="salon" style="--d:2">
+  <rect class="zone-fill" x="372" y="306" width="116" height="132"/>
+  <path d="M384 428V356a46 46 0 0 1 92 0V428ZM430 310V428M384 380H476M376 434H484" pathLength="1"/>
+  <g class="mark"><circle cx="453" cy="404" r="12"/><text x="453" y="405">3</text></g>
+</g>
+<g style="--d:2"><path d="M76 300H524M84 292H516" pathLength="1"/></g>
+<g style="--d:3">
+  <path d="M110 292V172M490 292V172" pathLength="1"/>
+  <rect x="140" y="196" width="56" height="72" pathLength="1"/>
+  <rect x="404" y="196" width="56" height="72" pathLength="1"/>
+  <path d="M168 196V268M140 232H196M432 196V268M404 232H460M134 274H202M398 274H466" pathLength="1"/>
+</g>
+<g data-zone="balkon" style="--d:3">
+  <rect class="zone-fill" x="212" y="174" width="176" height="118"/>
+  <rect x="212" y="176" width="10" height="116" pathLength="1"/>
+  <rect x="378" y="176" width="10" height="116" pathLength="1"/>
+  <path d="M264 286V214a36 36 0 0 1 72 0V286M300 178V254" pathLength="1"/>
+  <path d="M226 254H374M226 286H374M232 254v32M244 254v32M256 254v32M268 254v32M280 254v32M292 254v32M304 254v32M316 254v32M328 254v32M340 254v32M352 254v32M364 254v32" pathLength="1"/>
+  <g class="mark"><circle cx="300" cy="202" r="12"/><text x="300" y="203">4</text></g>
+</g>
+<g data-zone="dach" style="--d:4">
+  <polygon class="zone-fill" points="72,172 300,88 528,172"/>
+  <path d="M72 172H528L520 166H80ZM80 166L300 90L520 166M206 166L300 128L394 166" pathLength="1"/>
+  <path d="M430 135V108H452V142" pathLength="1"/>
+  <text class="label" x="300" y="158">DACH</text>
+</g>
+    </svg>

@@ -1,0 +1,90 @@
+/* Runde 2: Konzept 1 als Basis, Reise-Linie, Inhalt, Einleitung, gelbe Felder.
+   Was gewählt wird, wandert nach guide.css. */
+
+.s-aub, .s-bur { --glow1: rgba(244, 227, 161, .2); --glow2: rgba(244, 227, 161, .07); --dotbg: var(--bg); }
+.s-egg { --glow1: rgba(94, 19, 40, .14); --glow2: rgba(94, 19, 40, .05); --dotbg: var(--bg); }
+
+/* ---------- Reise-Linie ---------- */
+.jl { position: absolute; left: 44px; top: 0; bottom: 0; width: 1px; background: var(--accent); opacity: .38; }
+.jt { position: absolute; left: 0; right: 0; top: 50px; height: 1px; background: var(--accent); opacity: .38; }
+.jdot { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--glow1), 0 0 0 13px var(--glow2); }
+.jdot.hollow { background: var(--dotbg); border: 1px solid var(--accent); box-shadow: none; }
+.jlab { position: absolute; white-space: nowrap; }
+.jlab b { font: 400 15px/1 var(--serif); letter-spacing: 0; color: var(--accent); }
+
+/* Seiten mit Linie links bekommen mehr Rand links */
+.pg.jleft .pad { left: 84px; }
+.pg.jtop .pad { top: 96px; }
+
+/* ---------- Inhaltsverzeichnis ---------- */
+.toc { list-style: none; position: absolute; left: 0; right: 60px; }
+.toc li { position: relative; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; padding-left: 84px; }
+.toc li .jdot { left: 37.5px; top: 50%; margin-top: -6.5px; }
+.toc .n { font: 400 24px/1 var(--serif); color: var(--accent); }
+.toc .t { font: 400 19px/1.2 var(--serif); color: var(--fg); }
+.toc .s { display: block; margin-top: 4px; font: 300 11px/1.4 var(--sans); color: var(--muted); }
+.toc .p { font: 400 11px/1 var(--sans); letter-spacing: 1px; color: var(--muted); }
+.toc li.extra .t { font-style: normal; }
+.toc.lined li { border-top: 1px solid var(--line); }
+.toc.lined li:last-child { border-bottom: 1px solid var(--line); }
+.toc.nodots li { padding-left: 60px; }
+
+/* Reise oben auf der Inhaltsseite (Konzept B) */
+.jmap { position: absolute; left: 0; right: 0; top: 0; height: 100px; }
+.jmap .jdot { top: 43.5px; }
+.jmap .lab { position: absolute; top: 66px; width: 40px; margin-left: -20px; text-align: center; font: 400 13px/1 var(--serif); color: var(--accent); }
+
+/* ---------- Einleitung ---------- */
+.story { columns: 2; column-gap: 36px; }
+.story p { font-size: 13px; line-height: 1.72; color: var(--text); margin-bottom: 12px; break-inside: avoid; }
+.story p:first-child::first-letter { float: left; font: 400 54px/.8 var(--serif); color: var(--accent); margin: 6px 8px 0 0; }
+.story.one { columns: 1; }
+.story.nd p:first-child::first-letter { float: none; font: inherit; color: inherit; margin: 0; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.steps li { border-top: 1px solid var(--accent); padding-top: 12px; font-size: 11.5px; line-height: 1.55; color: var(--text); }
+.steps b { display: flex; gap: 10px; align-items: baseline; font: 400 19px/1.2 var(--serif); color: var(--fg); margin-bottom: 6px; }
+.steps b span { color: var(--accent); }
+.steps.col { grid-template-columns: 1fr; gap: 14px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.facts > div { border-top: 1px solid var(--line); padding-top: 12px; }
+.facts .num { white-space: nowrap; display: block; font-size: 54px; line-height: 1; color: var(--accent); margin-bottom: 10px; }
+.facts p { font-size: 11.5px; line-height: 1.55; color: var(--text); }
+.facts small { display: block; margin-top: 6px; font-size: 9px; color: var(--muted); }
+.facts.col { grid-template-columns: 1fr; gap: 0; }
+.facts.col > div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 14px 0; }
+.facts.col .num { font-size: 40px; margin: 0; white-space: nowrap; }
+.tip { font: italic 300 11px/1.5 var(--sans); color: var(--muted); }
+.close { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--accent); }
+.close .erk { font-size: 26px; }
+.sign { font: 400 22px/1 var(--serif); color: var(--accent); margin-top: 10px; }
+.photo { position: absolute; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Eröffnung ---------- */
+.next { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.next li { border-top: 1px solid var(--accent); padding-top: 10px; font-size: 11.5px; line-height: 1.5; color: var(--text); }
+.next b { display: block; font: 400 19px/1.2 var(--serif); color: var(--fg); margin-bottom: 4px; }
+.next.col { grid-template-columns: 1fr; gap: 12px; }
+
+/* ---------- Wissen ---------- */
+.exrow { display: grid; grid-template-columns: 190px 190px 1fr; gap: 20px; align-items: start; }
+.exrow .post p.tag { font-size: 7.5px; letter-spacing: 1.6px; }
+.exside .why { list-style: none; margin-bottom: 14px; }
+.exside .why li { font-size: 11px; line-height: 1.5; padding: 6px 0 6px 18px; border-top: 1px solid var(--line); position: relative; color: var(--text); }
+.exside .why li::before { content: "✦"; position: absolute; left: 0; color: var(--accent); font-size: 9px; top: 7px; }
+.exside .fact { padding: 10px 0; border-top: 1px solid var(--line); gap: 14px; }
+.exside .fact .num { font-size: 42px; min-width: 70px; }
+.exside .fact p { font-size: 10.5px; line-height: 1.5; }
+.wi .yn li { padding: 8px 0 8px 22px; font-size: 11.5px; line-height: 1.5; }
+.wi .yn li::before { top: 8px; }
+.erkb { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--accent); }
+.erkb .tag { margin-bottom: 8px; }
+
+/* ---------- Arbeitsblatt ---------- */
+.blk { margin-bottom: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.ar .blk.grow { flex: 1; display: flex; flex-direction: column; margin-bottom: 18px; }
+.ar .blk.grow .fld { flex: 1; height: auto; }
+
+.in .pad.spread { justify-content: space-between; }
+.in .pad.spread .close { margin-top: 0; }

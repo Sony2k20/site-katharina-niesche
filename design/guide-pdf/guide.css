@@ -1,0 +1,146 @@
+/* Druck-Styles für den Free Guide als PDF · Katharina Niesche
+   Farben und Schriften kommen nur aus design/website/assets/tokens.css.
+   Eine Seite ist .pg (A4 hoch), jede Seite hat genau eine Fläche (.s-aub, .s-bur, .s-egg, .s-but).
+   Felder mit data-field werden beim Export zu echten PDF-Formularfeldern (siehe render.py). */
+
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+@media screen { body { background: #140716; display: grid; justify-content: center; gap: 28px; padding: 28px; } }
+
+.pg { width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: var(--bg); color: var(--text); }
+.s-aub, .s-bur, .s-egg, .s-but { background: var(--bg); color: var(--text); }
+.pg:last-child { break-after: auto; }
+
+/* ---------- Flächen wie auf der Website ---------- */
+.s-aub { --bg: var(--aubergine); --fg: var(--creme); --text: var(--sand); --accent: var(--butter); --muted: #D2BFCA; --line: rgba(244, 227, 161, .22); --field: rgba(244, 227, 161, .07); }
+.s-bur { --bg: var(--burgundy); --fg: var(--creme); --text: var(--sand); --accent: var(--butter); --muted: #EBD3D8; --line: rgba(244, 227, 161, .22); --field: rgba(244, 227, 161, .07); }
+.s-egg { --bg: var(--eierschale); --fg: var(--aubergine); --text: #3A2240; --accent: var(--burgundy); --muted: #5E4A55; --line: rgba(45, 19, 48, .16); --field: rgba(45, 19, 48, .045); }
+.s-but { --bg: var(--butter); --fg: var(--aubergine); --text: var(--aubergine); --accent: var(--burgundy); --muted: #5E4A55; --line: rgba(45, 19, 48, .17); --field: rgba(45, 19, 48, .05); }
+
+/* ---------- Typografie ---------- */
+.serif, h1, h2, h3, .num, .thought, .erk { font-family: var(--serif); font-weight: var(--hw); color: var(--fg); text-wrap: balance; }
+h1 i, h2 i, h3 i, .erk i, .serif i, .big i { font-style: normal; color: var(--accent); }
+p { text-wrap: pretty; }
+b, strong { font-weight: 600; }
+.kick { display: flex; align-items: center; gap: 12px; font: 600 9.5px/1.4 var(--sans); letter-spacing: 2.4px; text-transform: uppercase; color: var(--accent); }
+.kick .line { width: 36px; height: 1px; background: currentColor; opacity: .8; }
+.tag { font: 600 8.5px/1.4 var(--sans); letter-spacing: 2.2px; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 14px; line-height: 1.7; color: var(--text); }
+.txt { font-size: 12.5px; line-height: 1.68; color: var(--text); }
+.muted { color: var(--muted); }
+.thought { font-size: 21px; line-height: 1.22; color: var(--accent); }
+.erk { font-size: 25px; line-height: 1.2; }
+
+/* Fußzeile jeder Innenseite */
+.foot { position: absolute; left: 60px; right: 60px; bottom: 30px; display: flex; justify-content: space-between; font: 400 8.5px/1 var(--sans); letter-spacing: 1.2px; color: var(--muted); }
+
+/* ---------- Gezeichnetes Handy (wie auf der Guide-Seite, Stil „Fein“) ---------- */
+.ph { position: absolute; aspect-ratio: 300 / 622; }
+.ph-halo { position: absolute; inset: -18% -40%; background: radial-gradient(closest-side, rgba(244, 227, 161, .16), rgba(244, 227, 161, 0)); }
+.ph-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ph-frame .o { fill: none; stroke: var(--butter); stroke-opacity: .85; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ph-frame .fine { stroke-opacity: .35; stroke-width: 1; }
+.ph-frame .btns { stroke-width: 2.6; stroke-opacity: .6; }
+.ph-frame .island { fill: var(--nacht); stroke-opacity: .35; }
+.ph-frame .body { fill-rule: evenodd; stroke: none; }
+.ph-screen { position: absolute; left: 4%; top: 1.9293%; width: 92%; height: 96.1415%; overflow: hidden; border-radius: 13.04% / 6.02%; background: var(--nacht); }
+.ph-screen svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ph-screen text { font-family: var(--sans); fill: var(--sand); }
+.ph-screen text.b { fill: var(--creme); font-weight: 600; }
+.ph-screen text.m { fill: #D2BFCA; fill-opacity: .8; }
+.ph-screen text.a { fill: var(--butter); font-weight: 600; }
+.ph-screen text.on-but { fill: var(--aubergine); }
+.ph-screen text.sf { font-family: var(--serif); font-weight: 400; }
+.ph-screen .o { fill: none; stroke: rgba(247, 235, 196, .72); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.ph-screen .thin { stroke: rgba(247, 235, 196, .6); stroke-width: .9; }
+.ph-screen .f { fill: none; stroke: rgba(247, 235, 196, .14); stroke-width: .8; }
+:is(.ph-screen, .post) .ring { stroke: var(--butter); stroke-width: 1.6; }
+:is(.ph-screen, .post) .plum { fill: var(--pflaume); }
+:is(.ph-screen, .post) .bur { fill: var(--burgundy); }
+:is(.ph-screen, .post) .aub { fill: var(--aubergine); }
+:is(.ph-screen, .post) .but { fill: var(--butter); }
+:is(.ph-screen, .post) .crem { fill: var(--creme); }
+.ph-screen .noline { stroke: none; }
+.ph-screen .pill { fill: rgba(59, 25, 64, .9); stroke: rgba(247, 235, 196, .18); }
+:is(.ph-screen, .post) .hair { fill: var(--nacht); stroke: rgba(247, 235, 196, .28); }
+:is(.ph-screen, .post) .skin { fill: var(--sand); stroke: rgba(31, 11, 33, .55); }
+:is(.ph-screen, .post) .cloth { fill: var(--burgundy); stroke: rgba(247, 235, 196, .25); }
+:is(.ph-screen, .post) .fln { fill: none; stroke: var(--nacht); stroke-width: 1.6; }
+:is(.ph-screen, .post) .feat { fill: none; stroke: var(--aubergine); stroke-width: 1.2; }
+/* Spotlight: alles wird dunkel, nur die gemeinte Stelle bleibt hell und leuchtet */
+.ph-screen .dim { fill: var(--nacht); fill-opacity: .72; }
+.ph-screen .glow { fill: none; stroke: var(--butter); }
+
+/* Gedanke der Wunschkunden am Rand, mit feiner Linie zur Stelle im Handy */
+.note { position: absolute; }
+.note .tag { color: var(--muted); letter-spacing: 1.8px; margin-bottom: 8px; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lines path { fill: none; stroke: var(--accent); stroke-width: 1; stroke-opacity: .8; }
+.lines circle { fill: var(--accent); }
+
+/* ---------- Bausteine der Innenseiten ---------- */
+.pad { position: absolute; inset: 58px 60px 70px; display: flex; flex-direction: column; }
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.yn h3 { font-size: 19px; margin-bottom: 10px; }
+.yn ul { list-style: none; }
+.yn li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.55; color: var(--text); }
+.yn li:last-child { border-bottom: 1px solid var(--line); }
+.yn li::before { position: absolute; left: 0; top: 9px; color: var(--accent); font-size: 11px; }
+.yn .ja li::before { content: "✦"; }
+.yn .nein li::before { content: "✕"; color: var(--muted); }
+
+.fact { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.fact .num { font-size: 64px; line-height: .9; color: var(--accent); }
+.fact p { font-size: 12px; line-height: 1.6; }
+.fact small { display: block; margin-top: 4px; font-size: 9px; color: var(--muted); }
+
+/* Mini-Beiträge für „So kann es aussehen“ (dunkle Instagram-Ausschnitte) */
+.posts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.post { }
+.post .tag { display: block; margin-bottom: 8px; }
+.post .tag.weak { color: var(--muted); }
+.post svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.post svg text { font-family: var(--sans); fill: var(--sand); }
+.post svg text.b { fill: var(--creme); font-weight: 600; }
+.post svg text.m { fill: #D2BFCA; fill-opacity: .8; }
+.post svg text.sf { font-family: var(--serif); }
+.post svg text.on-but { fill: var(--aubergine); }
+.post svg .o { fill: none; stroke: rgba(247, 235, 196, .72); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.post p { margin-top: 8px; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+
+/* Schreibfelder: data-field wird beim Export ausfüllbar. Aussehen je Konzept über .f-… am Seitenkörper. */
+.q { font: 600 11.5px/1.4 var(--sans); color: var(--fg); }
+.hint { font: italic 300 10px/1.4 var(--sans); color: var(--muted); margin-top: 2px; }
+.fld { height: 30px; margin-top: 8px; }
+.fld.tall { height: 64px; }
+.fld.xtall { height: 96px; }
+.f-lines .fld { border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0 31px, var(--line) 31px 32px); }
+.f-lines .fld:not(.tall):not(.xtall) { background: none; }
+.f-box .fld { border: 1px solid rgba(45, 19, 48, .28); border-radius: 8px; }
+.f-tint .fld { background: var(--field); border-radius: 4px; }
+.f-butter .fld { background: rgba(244, 227, 161, .62); border-radius: 2px; border-bottom: 1px solid rgba(94, 19, 40, .35); }
+.f-dots .fld { background-image: radial-gradient(circle, rgba(45, 19, 48, .22) .8px, transparent 1px); background-size: 12px 12px; border-radius: 4px; }
+
+.tbl { display: grid; grid-template-columns: 1fr 1fr 1.4fr; column-gap: 12px; row-gap: 0; }
+.tbl .th { font: 600 8.5px/1.4 var(--sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); padding-bottom: 2px; }
+.tbl .fld { margin-top: 6px; height: 26px; }
+
+.rate { display: flex; align-items: center; gap: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.rate .q { margin-right: auto; }
+.rate label { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text); }
+.rate .box { width: 14px; height: 14px; border: 1px solid var(--accent); border-radius: 50%; }
+
+.hooks { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.hooks li { border-top: 1px solid var(--line); padding-top: 8px; font-size: 10.5px; line-height: 1.5; color: var(--text); }
+.hooks b { display: block; font: 400 15px/1.2 var(--serif); color: var(--fg); margin-bottom: 4px; }
+.hooks i { font-style: normal; color: var(--accent); }
+
+/* Stempel „Zum Ausfüllen“ */
+.seal { position: absolute; border-radius: 50%; border: 1px solid var(--accent); display: grid; place-items: center; text-align: center; font: 600 8.5px/1.45 var(--sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
+
+/* Fortschritt der 9 Stationen */
+.prog { display: flex; gap: 6px; align-items: center; }
+.prog span { width: 22px; height: 2px; background: var(--line); }
+.prog span.on { background: var(--accent); }
