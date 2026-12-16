@@ -12,6 +12,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/ueber-mich.html` | Über mich (fertig seit 05.12.2026). Einstieg, dann die Story als roter Faden in sechs Kapiteln (Bank, Unfall, Pause, Neubau, Umbau, Heute), danach Wofür ich stehe, Überzeugungen, Ziele und Lern mich kennen. |
 | `design/website/guide.html` | Free Guide „Warum ich dir folge und buche“ (fertig seit 09.12.2026, Hero mit Notebook, Tablet und Papier seit 13.12.2026). Anmeldung oben, Schmerzpunkte, das gezeichnete Handy, Zahlen, fünf Fragen, Nutzen, Warum von mir, Abschluss mit Anmeldung. |
 | `design/website/veranstaltungen.html` | Veranstaltungen (fertig seit 16.12.2026). Hero mit Foto, 01 Deine Tickets (WE ARE WORTHY Retreat als Ticket), 02 Newsletter für neue Termine, 03 Der Vibe, Abschluss. Der Rückblick für die Zeit nach dem Retreat liegt fertig in `design/konzepte/veranstaltungen/5-final.html`. |
+| `design/website/linktree.html` | Linktree für die Instagram-Bio (fertig seit 16.12.2026). Eigenes Layout ohne Kopfzeile und Footer, siehe Bausteine des Linktree. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
 | `design/website/assets/website.css` | Alle Bausteine (Flächen, Typografie, Buttons, Kopfzeile, Hero, Listen, Footer, Selbstcheck usw.). |
@@ -332,6 +333,21 @@ Freigegeben am 16.12.2026. Markup in `design/website/veranstaltungen.html`, Styl
 - **02 Newsletter** `.vs-list-grid`: Text und `.gd-points` links, Anmeldung `.gd-signup` rechts mit feiner Linie davor, wie beim Free Guide.
 - **03 Der Vibe** `.vs-mosaic`: Fotos als Mosaik, vier Spalten, einzelne Bilder mit `.tall` zwei Reihen hoch.
 - **Platzhalter** `.vs-ph`: gestrichelter Rahmen mit Wort in Großbuchstaben für Inhalte, die noch fehlen.
+
+### Bausteine des Linktree
+
+Freigegeben am 16.12.2026 nach drei Entwurfsrunden (Archiv in `design/konzepte/linktree/`, gewählt wurde Runde 3, Variante E). Markup in `design/website/linktree.html`, Styles im Teil „Linktree“ am Ende von `website.css`. Klassen beginnen mit `lk-`, dazu `.tk` (Ticket) und `.lb` (Button). Vorgabe: Alles bis zu Impressum und Datenschutz passt auf 360 × 700 ohne Scrollen. Diese Ausnahmen, von Katharina so entschieden, gelten nur hier:
+
+- **Ohne Kopfzeile und Footer.** Eine schmale Spalte (max. 480px) auf Aubergine (`.lk.s.s-aub`), knapp einen Bildschirm hoch. Darunter nur eine leise Zeile mit Impressum und Datenschutz (`.lk-legal`), bei Hover Butter.
+- **Foto oben mit Schnitt.** `.lk-banner` füllt den freien Platz oben mit einem Arbeitsfoto (Laptop und Kaffee), entsättigt, mit Aubergine-Verlauf darüber (oben leicht, unten kräftig), unten eine Butter-Linie. Das Foto ist ein Platzhalter bis zum Shooting.
+- **Rundes Porträt.** `.lk-avatar` sitzt mittig auf der Butter-Linie, rund, mit Aubergine-Ring und feiner Butter-Linie. Die Größe wächst mit der Bildschirmhöhe (132 bis 166px).
+- **Ticket.** Das Retreat steht als `.tk` in Burgundy ganz oben: abgerundete Ecken (14px), Datum als Label in Butter, Titel in Gloock, beides mittig, rechts ein Abriss mit gestrichelter Linie, zwei Kerben und dem Pfeil. Bei Hover hebt es sich 2px, der Pfeil rückt nach rechts. Der einzige Pfeil auf der Seite.
+- **Buttons.** `.lb` über die ganze Breite, gleiche Ecken wie das Ticket (14px), Text mittig in Versalien, feine Butter-Linie (`rgba(244, 227, 161, .55)`), ohne Pfeil. Bei Hover Butter mit Aubergine.
+- **Icons.** `.lk-social` zeigt Instagram, TikTok, Spotify, YouTube und Apple Podcasts als feine Strichzeichnung in Butter (SVG direkt im HTML, Linie 1.4, keine Flächen außer dem Punkt bei Instagram), 22px groß in einer 44px-Tippfläche. Bei Hover Creme und 2px nach oben.
+
+Unter dem Porträt Name in Gloock (Nachname in Akzentfarbe) und der Satz „Mit deiner Persönlichkeit zum Coaching-Business, das gebucht wird.“ Name, Satz, Icons und Links kommen beim Laden nacheinander (`.lk-in`).
+
+Reihenfolge: WE ARE WORTHY Retreat (Ticket), Kostenloser Social Media Guide, 1:1 Mentoring (zu den drei Wegen auf der Startseite), Website, Strategie-Infocall buchen. Ab März 2027 wird aus dem Retreat-Ticket „Veranstaltungen“.
 
 ### Footer
 

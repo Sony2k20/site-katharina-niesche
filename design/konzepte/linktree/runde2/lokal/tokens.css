@@ -1,0 +1,32 @@
+/* Design-Tokens der Website · Katharina Niesche
+   Einzige Quelle für Farben, Schriften, Abstände und Bewegung.
+   Beschreibung und Regeln: DESIGN.md im Hauptordner. Nichts hier ändern, ohne DESIGN.md mitzuziehen. */
+
+:root {
+  /* Farben */
+  --aubergine:  #2D1330;  /* Hauptgrund, Kopfzeile, Text auf hellen Flächen */
+  --pflaume:    #3B1940;  /* nur Platzhalter hinter Fotos, solange sie laden */
+  --burgundy:   #5E1328;  /* zweite dunkle Fläche, Akzent auf hellen Flächen */
+  --butter:     #F4E3A1;  /* Akzent auf dunklen Flächen, Hauptbutton, gelbe Fläche */
+  --sand:       #F7EBC4;  /* Fließtext auf dunklen Flächen */
+  --creme:      #FBF4E6;  /* Überschriften auf dunklen Flächen, Hover der hellen Buttons */
+  --eierschale: #F1E8D8;  /* helle Fläche */
+  --nacht:      #1F0B21;  /* nur Footer */
+  --muted:      #CDB8C3;  /* leise Texte (wird von jeder Fläche überschrieben) */
+  --line:       rgba(244, 227, 161, .2);
+  --line-strong: rgba(244, 227, 161, .4);
+
+  /* Schriften */
+  --serif: 'Gloock', Georgia, serif;          /* Überschriften, Zahlen, Zitate */
+  --sans:  'Poppins', system-ui, sans-serif;  /* Fließtext, Labels, Buttons */
+  --hw: 400;                                  /* Gewicht aller Serif-Texte */
+
+  /* Abstände und Raster */
+  --pad-x: clamp(20px, 5.6vw, 80px);   /* Seitenrand links und rechts */
+  --pad-y: clamp(88px, 10vw, 140px);   /* Abstand oben und unten in einem Abschnitt */
+  --max: 1440px;                       /* maximale Breite des Inhalts inklusive Rand */
+  --head: 84px;                        /* Höhe der Kopfzeile */
+
+  /* Bewegung */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

@@ -1,0 +1,43 @@
+/* Linktree · Runde 3 (16.12.2026). Varianten von Runde 2, Konzept 1 „Banner dunkel“.
+   Änderungen: Schatten über dem Foto schwarz statt lila (gleiche Stärke), Buttons mit abgerundeten
+   Ecken wie das Ticket statt ganz rund, Pfeil nur noch am Ticket, neue Sätze zur Positionierung. */
+
+.lk-banner.is-black::after { background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .82)); }
+.lk-banner.is-nacht::after { background: linear-gradient(rgba(31, 11, 33, .55), rgba(31, 11, 33, .82)); }
+.lk-banner.is-soft::after { background: linear-gradient(rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .85) 100%); }
+
+.r3 .lb { border-radius: 14px; }
+.r3 .lb::after { content: none; }
+.r3 .is-egg .lb { box-shadow: none; background: var(--eierschale); color: var(--aubergine); }
+.r3 .is-egg .lb:hover { background: var(--butter); }
+
+.r3.is-big .lk-avatar { width: 166px; height: 166px; margin-top: -83px; }
+.r3.is-big .lk-name { font-size: 34px; }
+.lk-banner.is-soft-aub::after { background: linear-gradient(rgba(45, 19, 48, .25) 0%, rgba(45, 19, 48, .55) 55%, rgba(45, 19, 48, .85) 100%); }
+
+/* Impressum und Datenschutz noch auf dem ersten Bildschirm, direkt unter den Buttons */
+.lk.r3 { height: calc(100svh - 44px); min-height: 560px; }
+.lk.r3 .lk-body { padding-bottom: 4px; }
+.r3 + .lk-legal { padding: 0 0 6px; }
+.r3 + .lk-legal a { display: inline-block; padding: 10px 0; }
+
+/* Ticket-Text mittig, Foto oben etwas niedriger, unten mehr Luft */
+.r3 .tk-main { align-items: center; text-align: center; }
+.lk.r3 { height: calc(100svh - 80px); }
+.r3 + .lk-legal { padding: 0 0 36px; }
+/* Foto oben noch etwas niedriger */
+.lk.r3 { height: calc(100svh - 104px); }
+.r3 .lk-banner { min-height: 76px; }
+.r3 + .lk-legal { padding-bottom: 60px; }
+/* Gleichmäßigere Abstände: Porträt, Name, Satz, Icons, Links */
+.r3 .lk-avatar { margin-bottom: 16px; }
+.r3 .lk-claim { margin-top: 8px; }
+.r3 .lk-social { margin-top: 10px; }
+.r3 .lk-links { margin-top: 14px; gap: 9px; }
+.lk.r3 { height: calc(100svh - 84px); }
+.r3 + .lk-legal { padding-bottom: 40px; }
+/* Porträt wächst mit der Bildschirmhöhe, damit es auf kleinen Handys oben nicht angeschnitten wird */
+.r3.is-big .lk-avatar { width: clamp(132px, 21svh, 166px); height: clamp(132px, 21svh, 166px); margin-top: calc(clamp(132px, 21svh, 166px) / -2); }
+/* Icons und Buttons wieder etwas näher */
+.r3 .lk-social { margin-top: 6px; }
+.r3 .lk-links { margin-top: 10px; gap: 8px; }
