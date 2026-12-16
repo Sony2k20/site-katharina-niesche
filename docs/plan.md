@@ -7,9 +7,12 @@
 | 0 – Grundlagen (Git, Archivordner, Kurzcheck Wix-Dashboard) | ✅ erledigt 29.10.2026 |
 | 1 – Content-Archiv aller Seiten (`archive/`, Inventur in `archive/inventory.md`) | ✅ erledigt 29.10.2026 |
 | 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`. Umbau-Seite fertig (04.12.2026): `design/website/umbau.html`. Über-mich-Seite fertig (05.12.2026): `design/website/ueber-mich.html`. Danach Startseite nach Umbau-Konzept (Weiche „Wo stehst du gerade?“). Aktueller Stand der Startseite in Astro umgesetzt (04.12.2026): `web/` |
-| 3 – Inhaltsseiten | offen, startet wenn die Konzeption fertig ist |
-| 4 – Eigenes Backend, Guide, Infocall-Buchung | offen |
+| 3 – Inhaltsseiten | läuft: Guide (09.12.2026) und Veranstaltungen (16.12.2026) im Design fertig. Offen: Linktree, Impressum, Datenschutz, 404 und die Seiten rund um die Anmeldung. In Astro gibt es bisher nur die Startseite. |
+| 4 – Eigenes Backend, Guide, Infocall-Buchung | offen, E-Mail-Ablauf als Vorschlag beschrieben (16.12.2026) |
 | 5 – Launch | offen |
+| Nach dem Launch | Verkaufsseiten mit Bezahlung, Print, Content, Podcast (gesammelt 16.12.2026) |
+
+**Checkliste (seit 16.12.2026):** Katharinas Abhakliste für alle offenen Projekte liegt in Notion: Business-Gehirn → Projekte → „Fahrplan: Website und alles danach“. Diese Datei bleibt das Gedächtnis mit Entscheidungen und Begründungen. Wenn ein Punkt fertig ist, in beiden nachziehen. Termine: Fotoshooting Anfang 2027 (Katharina), voll selbstständig ab 1. Juni 2027.
 
 ## Context
 
@@ -101,6 +104,8 @@ Reihenfolge: 1:1 Business is Calling → Über mich → Veranstaltungen (Buchung
 - **Veranstaltungen (16.12.2026):** Entwürfe fertig in `design/konzepte/veranstaltungen/` (erzeugt mit `build.py`). Gewählt: `2-final.html` mit dem WE ARE WORTHY Retreat als gestanztem rotem Ticket auf Butter (Button „I'M WORTHY“ zur Buchungsseite, dazu PDF und Podcast-Folge). Keine eigene Retreat-Unterseite, spätere Webinare und Workshops bekommen eine eigene Seite mit Buchung. Nächster Schritt: Seite nach `design/website/veranstaltungen.html` übernehmen, Ticket als Baustein in `website.css` und `DESIGN.md`, dann Astro (jede Veranstaltung als eigene Datei, vergangene rutschen automatisch in den Rückblick).
 - **Nach dem Retreat (ab 10.03.2027):** Seite auf den Rückblick aus `5-final.html` umstellen. Das Ticket reißt ab und bekommt den Stempel „War dabei“. Vorher sammeln: Fotos vom Retreat und Stimmen der Teilnehmerinnen (Vorname, Foto, kurzes Feedback). Auf Startseite und Über mich den Text bei „Als Nächstes“ tauschen, der Menüpunkt bleibt.
 Seitentexte als Astro-Inhalte im Repo. Bisherige URLs bleiben gleich. CTAs „Strategie-Infocall buchen“ bleiben bis Phase 4 offen.
+- **Noch offen (Stand 16.12.2026), in dieser Reihenfolge:** Linktree, Impressum, Datenschutz, 404-Seite, Seiten rund um die Anmeldung („Schau in dein Postfach“, „Bestätigt, dein Guide ist da“ mit Download und Hinweis auf den Infocall, Abmeldung). Bei Impressum und Datenschutz gestalten wir, die Texte kommen von einem Rechtstexte-Anbieter oder einer Anwältin. Dazu eine Wortmarke mit Favicon, weil Launch, Vorschaubilder und E-Mail-Kopf sie brauchen.
+- **Fotoliste fürs Shooting:** aus allen Seiten sammeln, welche Bildplätze es gibt und in welchem Format, damit Katharina das Shooting Anfang 2027 gezielt buchen kann.
 
 ### Phase 4 – Eigenes Backend, dann Guide und Infocall-Buchung
 Technik und Details werden geklärt, wenn es so weit ist. Nötige Funktionen:
@@ -110,6 +115,22 @@ Technik und Details werden geklärt, wenn es so weit ist. Nötige Funktionen:
 - **Event-Newsletter:** Anmeldung auf `/veranstaltungen`, Mails nur bei neuen Webinaren, Workshops und Retreats (seit 14.12.2026).
 - **Anmeldung und Bezahlung für eigene Veranstaltungen** (Webinare, Workshops, Retreats) direkt über die eigene Website statt über externe Buchungsseiten. Offen, wie genau (seit 14.12.2026).
 
+**E-Mail-Ablauf (Vorschlag 16.12.2026, noch nicht entschieden):**
+- Eine Bestätigungsmail (Double-Opt-in) mit einer Gestaltungsvorlage. Der Text richtet sich nach der Quelle: Guide („Ein Klick noch, dann ist dein Guide da“, mit klarem Satz zur Newsletter-Einwilligung) oder Veranstaltungen („Ein Klick, dann erfährst du als Erste von neuen Events“).
+- Guide: Formular → „Schau in dein Postfach“ → Bestätigung → Danke-Seite mit Download → Guide-Mail → drei bis vier Nachfass-Mails über etwa zwei Wochen, die zum Infocall führen.
+- Veranstaltungen: Formular → „Schau in dein Postfach“ → Bestätigung → Willkommensmail (was kommt, wie oft, nächstes Event).
+- Eine Kontaktliste, jede Person mit Markierung, woher sie kam. Keine getrennten Listen.
+- Vorher zu entscheiden: Was bekommen Newsletter-Abonnentinnen regelmäßig? Bisher gibt es nur Mails zu neuen Events, wer den Guide holt, willigt aber in „den Newsletter“ ein.
+- Ausgangsmaterial: der Text der bisherigen Wix-Bestätigungsmail und Katharinas Entwurf der Guide-Mail (bringt sie mit).
+
+**Außerdem für Phase 4:**
+- Tools auswählen (Newsletter, Infocall-Buchung, Bezahlung), Server in der EU, gut verbindbar. Erst eine Entscheidungsvorlage, dann wählen.
+- Eigene Absenderadresse (z. B. hallo@katharinaniesche.de) mit SPF, DKIM und DMARC, damit die Mails nicht im Spam landen.
+- Bestehende Kontakte aus Wix mit Einwilligungsnachweis (Zeitpunkt, Quelle) exportieren, sonst dürfen sie nicht weiter angeschrieben werden.
+- Infocall: Bestätigungsmail, Erinnerung am Vortag, eventuell kurzer Fragebogen vorab.
+- AGB für 1:1 und Veranstaltungen, Widerrufsbelehrung (viele Kundinnen kaufen als Privatperson). Rechnungen und Steuer mit der Steuerberatung klären, vor dem 1. Juni 2027.
+- Alle fertigen Seiten aus `design/website/` nach Astro übernehmen.
+
 ### Phase 5 – Launch
 - Gestrichene Seiten: Weiterleitungen laut `archive/inventory.md` (Event-Seiten → `/veranstaltungen`, Profil → `/ueber-mich`, Blog, Programme, Spenden, Preispläne → `/`).
 - SEO: Titles/Descriptions aus dem Archiv übernehmen, Sitemap, OG-Bilder.
@@ -118,6 +139,16 @@ Technik und Details werden geklärt, wenn es so weit ist. Nötige Funktionen:
 - In `web/src/data/links.ts` darf kein `OFFEN` mehr stehen.
 - Suchmaschinen-Sperre der Testseite in `web/nginx/default.conf` entfernen.
 - Vollständige Abnahme in der Vorschau, dann die Domain umschalten und Wix kündigen.
+- Statistik am besten ohne Cookies, dann bleibt der Cookie-Banner einfach.
+
+### Nach dem Launch (gesammelt 16.12.2026)
+Eigene Projekte, die auf der fertigen Website aufbauen. Alles im Branding aus `DESIGN.md`. Die Abhakliste dazu steht in Notion.
+- **Verkaufsseiten** für Umbau und Neubau mit Preis, Details, FAQ und direkter Bezahlung, dazu eine Danke-Seite nach dem Kauf.
+- **Flyer** (beidseitig, zum Auslegen) und **Visitenkarte**, ganz neu, mit QR-Code zum Guide.
+- **Logo** über die Wortmarke hinaus, falls gewünscht.
+- **Content und Instagram:** Profil analysieren, Bio, Farben, Strategie, Canva-Vorlagen.
+- **Business-Podcast:** Name, Cover, Intro und Outro, Trailer, Beschreibung, erste Folgen. Ziel: spätestens 1. Juni 2027. Danach den Podcast-Abschnitt der Website umstellen.
+- **Arbeitsmaterial:** Folienvorlage für Webinare und Workshops, E-Mail-Signatur, Vorlagen für Rechnung und Angebot, Willkommenspaket für neue 1:1-Kundinnen, ein fester Ablauf zum Sammeln von Kundenstimmen.
 
 ## Verifikation
 - Phase 1: Jede URL aus den Wix-Sitemaps hat einen Archiv-Eintrag mit Entscheidung.
