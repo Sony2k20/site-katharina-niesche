@@ -829,3 +829,87 @@ document.documentElement.classList.add('js');
     io.observe(show);
   });
 })();
+
+/* ===== Veranstaltungen: Ticket [.tx] (freigegeben am 16.12.2026) =====
+   Zeichnet jede Ticket-Hälfte als eigene SVG-Form: runde Ecken außen, Kerben und halbe Stanzlöcher
+   an der Perforation. Beide Hälften teilen dieselben Punkte, darum passen sie zusammen und bleiben
+   auch abgerissen vollständige Formen. Am Handy liegt der Abschnitt unter dem Ticket. */
+(() => {
+  const tickets = document.querySelectorAll('.tx');
+  if (!tickets.length) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 18;      // runde Ecke außen
+  const N = 16;      // Kerbe an der Perforation
+  const STEP = 15;   // Abstand der Stanzlöcher
+  const HOLE = 3.5;  // Radius der Stanzlöcher
+
+  // Kante entlang der Perforation. vertical: Naht senkrecht (x fest), sonst waagerecht (y fest).
+  function seamEdge(vertical, fixed, len, ascending) {
+    const P = (t) => (vertical ? `${fixed} ${t}` : `${t} ${fixed}`);
+    const span = len - 2 * N;
+    const n = Math.max(1, Math.floor(span / STEP));
+    const pad = (span - (n - 1) * STEP) / 2;
+    let pts = Array.from({ length: n }, (_, j) => N + pad + j * STEP);
+    if (!ascending) pts = pts.reverse();
+    return pts.map((t) => {
+      const a = ascending ? t - HOLE : t + HOLE;
+      const b = ascending ? t + HOLE : t - HOLE;
+      return `L ${P(a)} A ${HOLE} ${HOLE} 0 0 0 ${P(b)}`;
+    }).join(' ');
+  }
+
+  // Form im Uhrzeigersinn. seam: Seite mit Perforation ('right' | 'left' | 'top' | 'bottom').
+  function shape(w, h, seam) {
+    const notch = {
+      tl: seam === 'left' || seam === 'top', tr: seam === 'right' || seam === 'top',
+      br: seam === 'right' || seam === 'bottom', bl: seam === 'left' || seam === 'bottom',
+    };
+    const c = (k) => (notch[k] ? N : R);
+    const arc = (k, x, y) => `A ${c(k)} ${c(k)} 0 0 ${notch[k] ? 0 : 1} ${x} ${y}`;
+    const side = (name, x, y, vertical, fixed, len, asc) =>
+      (seam === name ? seamEdge(vertical, fixed, len, asc) + ' ' : '') + `L ${x} ${y}`;
+    return [
+      `M ${c('tl')} 0`,
+      side('top', w - c('tr'), 0, false, 0, w, true),
+      arc('tr', w, c('tr')),
+      side('right', w, h - c('br'), true, w, h, true),
+      arc('br', w - c('br'), h),
+      side('bottom', c('bl'), h, false, h, w, false),
+      arc('bl', 0, h - c('bl')),
+      side('left', 0, c('tl'), true, 0, h, false),
+      arc('tl', c('tl'), 0),
+      'Z',
+    ].join(' ');
+  }
+
+  function pathFor(piece) {
+    let svg = piece.querySelector(':scope > .tx-svg');
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'tx-svg');
+      svg.setAttribute('aria-hidden', 'true');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', 'tx-shape');
+      svg.append(p);
+      piece.prepend(svg);
+    }
+    return svg;
+  }
+
+  function draw(tx) {
+    const main = tx.querySelector('.tx-main');
+    const stub = tx.querySelector('.tx-stub');
+    const stacked = stub.offsetTop >= main.offsetTop + main.offsetHeight - 2;
+    tx.classList.toggle('is-stacked', stacked);
+    for (const [piece, seam] of [[main, stacked ? 'bottom' : 'right'], [stub, stacked ? 'top' : 'left']]) {
+      const w = piece.offsetWidth, h = piece.offsetHeight;
+      const svg = pathFor(piece);
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.firstChild.setAttribute('d', shape(w, h, seam));
+    }
+  }
+
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => draw(e.target)));
+  tickets.forEach((tx) => { draw(tx); ro.observe(tx); });
+  if (document.fonts) document.fonts.ready.then(() => tickets.forEach(draw));
+})();

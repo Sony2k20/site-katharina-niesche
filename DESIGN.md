@@ -1,6 +1,6 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
@@ -11,6 +11,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/umbau.html` | Verkaufsseite Business is Calling · Umbau. Gleiche Bausteine und Reihenfolge wie Neubau, eigene Texte. Die Komplettanalyse ist eine Station im Ablauf zwischen Strategie-Infocall und Fundament. |
 | `design/website/ueber-mich.html` | Über mich (fertig seit 05.12.2026). Einstieg, dann die Story als roter Faden in sechs Kapiteln (Bank, Unfall, Pause, Neubau, Umbau, Heute), danach Wofür ich stehe, Überzeugungen, Ziele und Lern mich kennen. |
 | `design/website/guide.html` | Free Guide „Warum ich dir folge und buche“ (fertig seit 09.12.2026, Hero mit Notebook, Tablet und Papier seit 13.12.2026). Anmeldung oben, Schmerzpunkte, das gezeichnete Handy, Zahlen, fünf Fragen, Nutzen, Warum von mir, Abschluss mit Anmeldung. |
+| `design/website/veranstaltungen.html` | Veranstaltungen (fertig seit 16.12.2026). Hero mit Foto, 01 Deine Tickets (WE ARE WORTHY Retreat als Ticket), 02 Newsletter für neue Termine, 03 Der Vibe, Abschluss. Der Rückblick für die Zeit nach dem Retreat liegt fertig in `design/konzepte/veranstaltungen/5-final.html`. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
 | `design/website/assets/website.css` | Alle Bausteine (Flächen, Typografie, Buttons, Kopfzeile, Hero, Listen, Footer, Selbstcheck usw.). |
@@ -319,6 +320,19 @@ Freigegeben am 09.12.2026. Markup in `design/website/guide.html`, Styles in den 
 - **Warum von mir** `.gd-why`: wie `.ich-story`, unten ein Satz in Gloock (`.gd-later`, letzter Teil in Akzentfarbe) und ein Button zum Strategie-Infocall.
 - **Abschluss** `.gd-closing`: Fläche `s-but`, große Überschrift, Versprechen in zwei Zeilen (`.promise-lines`), „Das bekommst du“ als `.gd-points` (`.gd-get`), dann das Formular.
 
+### Bausteine der Veranstaltungsseite
+
+Freigegeben am 16.12.2026. Markup in `design/website/veranstaltungen.html`, Styles im Teil „Veranstaltungen“ am Ende von `website.css`, Verhalten im letzten Teil von `website.js`. Die Entwürfe liegen in `design/konzepte/veranstaltungen/` (`build.py`, Labor in `tickets.html`).
+
+- **Ticket** `.tx` mit `data-watch`: jede Veranstaltung ist ein rotes Ticket (Burgundy) auf der Butter-Fläche. Links `.tx-main` mit Bild (`.tx-pic`, runde Ecken 10px), Label, Titel `.vs-title`, Satz in Akzentfarbe `.vs-line`, Text, Fakten `.vs-facts` (Wann, Wo, Für wen, Mit) und Textlinks. Rechts der Abschnitt `.tx-stub` mit „Dein Platz“, Datum `.vs-t-date`, Preis `.vs-t-price`, Button und leiser Zeile `.note`. Innen gelten die Farben von Burgundy, auch wenn die Fläche Butter ist.
+- **Form**: Die Umrisse zeichnet `website.js` als SVG für jede Hälfte einzeln. Außen runde Ecken (18px), an der Perforation Kerben und gestanzte halbe Löcher. Kein Schatten, keine Linien im Ticket. Am Handy liegt der Abschnitt unter dem Ticket, die Perforation läuft dann waagerecht.
+- **Bewegung**: Fährt die Maus über ein kommendes Ticket, ruckelt der Abschnitt kurz, als würde jemand daran ziehen.
+- **Vergangene Veranstaltung** `.tx.is-done.is-torn` mit dem Stempel `.vs-stamp` („War dabei“ und Monat) im Abschnitt: beim Reinscrollen reißt der Abschnitt ab und kippt zur Seite, an beiden Hälften bleiben halbe Löcher. Danach erscheint der Stempel. Bei reduzierter Bewegung hängt der Abschnitt sofort schräg daneben. Gedacht für den Rückblick nach dem Retreat.
+- **01 Deine Tickets** `.tx-compact`: kleinere H2 in einer Zeile, Plakat im Hochformat ganz sichtbar, Fakten nebeneinander. Überschrift und erstes Ticket passen ab 1280×800 zusammen auf einen Bildschirm. Mehrere Tickets stehen in `.txs` untereinander.
+- **02 Newsletter** `.vs-list-grid`: Text und `.gd-points` links, Anmeldung `.gd-signup` rechts mit feiner Linie davor, wie beim Free Guide.
+- **03 Der Vibe** `.vs-mosaic`: Fotos als Mosaik, vier Spalten, einzelne Bilder mit `.tall` zwei Reihen hoch.
+- **Platzhalter** `.vs-ph`: gestrichelter Rahmen mit Wort in Großbuchstaben für Inhalte, die noch fehlen.
+
 ### Footer
 
 Nacht-Fläche. Oben groß der Name in Butter, rechts daneben das Label, darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
@@ -382,6 +396,19 @@ Die Über-mich-Seite folgt dieser Reihenfolge:
 | 10 Lern mich kennen | `s-aub` (`.um-kennen`) |
 | Abschluss | `s-but` |
 | Footer | `s-nacht` |
+
+Die Veranstaltungsseite folgt dieser Reihenfolge:
+
+| Abschnitt | Fläche |
+|---|---|
+| Hero | `s-aub` mit Foto |
+| 01 Deine Tickets | `s-but` mit roten Tickets |
+| 02 Immer als Erste (Newsletter) | `s-bur` |
+| 03 Der Vibe | `s-aub` |
+| Abschluss | `s-but` |
+| Footer | `s-nacht` |
+
+Ausnahme zu Regel 5, von Katharina so entschieden: Der Ticket-Abschnitt steht auf Butter, weil das rote Ticket dort am stärksten leuchtet.
 
 Ausnahme zu Regel 1, von Katharina so entschieden: Einstieg und Story stehen beide auf Aubergine und wirken wie ein Abschnitt, der Faden verbindet sie. Ein Farbwechsel oder Verlauf dazwischen ist nicht gewünscht. Die erste neue Fläche kommt bei 07.
 
