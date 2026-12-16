@@ -56,7 +56,7 @@ Grundrichtung stimmt (erst erfassen → Startseite überarbeiten → Designsyste
 
 ### Entscheidungen (aus Rückfragen)
 - **Erfassung:** Content-Archiv statt pixelgenauer Nachbauten.
-- **Retreat:** Buchung bleibt über den Google-Drive-PDF-Link. Wix-Event-Seiten (`/event-list`, `/event-details/…`) werden gestrichen → Weiterleitung auf `/veranstaltungen`.
+- **Retreat:** Buchung über die Buchungsseite (boards.com), Infos im Google-Drive-PDF (geändert 16.12.2026). Wix-Event-Seiten (`/event-list`, `/event-details/…`) werden gestrichen → Weiterleitung auf `/veranstaltungen`.
 - **Vorlagenreste:** Blog (+ Profil), Programme, Spenden, Preispläne und Beispiel-Events werden gestrichen und weitergeleitet – am 29.10.2026 bestätigt (Details in `archive/inventory.md`).
 - **Anbindung:** an die bestehende Wix-Seite (kein neues Projekt). Neues Frontend läuft als Vorschau, Umschalten erst am Ende.
 - **Zeitpunkt der Anbindung:** nach den Inhaltsseiten, direkt vor Guide und Infocall-Buchung (Phase 4).
@@ -98,6 +98,8 @@ Werkzeug: Built-in-Browser (Text, Links, Screenshots) + `curl` für Sitemaps und
 
 ### Phase 3 – Inhaltsseiten (ohne Wix-Funktionen)
 Reihenfolge: 1:1 Business is Calling → Über mich → Veranstaltungen (Buchung per PDF-Link) → Linktree → Impressum/Datenschutz.
+- **Veranstaltungen (16.12.2026):** Entwürfe fertig in `design/konzepte/veranstaltungen/` (erzeugt mit `build.py`). Gewählt: `2-final.html` mit dem WE ARE WORTHY Retreat als gestanztem rotem Ticket auf Butter (Button „I'M WORTHY“ zur Buchungsseite, dazu PDF und Podcast-Folge). Keine eigene Retreat-Unterseite, spätere Webinare und Workshops bekommen eine eigene Seite mit Buchung. Nächster Schritt: Seite nach `design/website/veranstaltungen.html` übernehmen, Ticket als Baustein in `website.css` und `DESIGN.md`, dann Astro (jede Veranstaltung als eigene Datei, vergangene rutschen automatisch in den Rückblick).
+- **Nach dem Retreat (ab 10.03.2027):** Seite auf den Rückblick aus `5-final.html` umstellen. Das Ticket reißt ab und bekommt den Stempel „War dabei“. Vorher sammeln: Fotos vom Retreat und Stimmen der Teilnehmerinnen (Vorname, Foto, kurzes Feedback). Auf Startseite und Über mich den Text bei „Als Nächstes“ tauschen, der Menüpunkt bleibt.
 Seitentexte als Astro-Inhalte im Repo. Bisherige URLs bleiben gleich. CTAs „Strategie-Infocall buchen“ bleiben bis Phase 4 offen.
 
 ### Phase 4 – Eigenes Backend, dann Guide und Infocall-Buchung
@@ -105,6 +107,8 @@ Technik und Details werden geklärt, wenn es so weit ist. Nötige Funktionen:
 - **Strategie-Infocall:** Termine anzeigen und buchen (45 Minuten, Zoom).
 - **Free Guide:** Anmeldung mit Newsletter-Einwilligung, Guide kommt per Mail.
 - **Kontaktverwaltung** für Anmeldungen und Buchungen.
+- **Event-Newsletter:** Anmeldung auf `/veranstaltungen`, Mails nur bei neuen Webinaren, Workshops und Retreats (seit 14.12.2026).
+- **Anmeldung und Bezahlung für eigene Veranstaltungen** (Webinare, Workshops, Retreats) direkt über die eigene Website statt über externe Buchungsseiten. Offen, wie genau (seit 14.12.2026).
 
 ### Phase 5 – Launch
 - Gestrichene Seiten: Weiterleitungen laut `archive/inventory.md` (Event-Seiten → `/veranstaltungen`, Profil → `/ueber-mich`, Blog, Programme, Spenden, Preispläne → `/`).

@@ -1,0 +1,120 @@
+/* Ticket-Labor (Runde 4, 16.12.2026). Nur der Ticketbereich, Formen zeichnet tickets.js. */
+
+.lab-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(36px, 4vw, 56px); }
+.lab-head .stack { max-width: 720px; }
+.lab-head p { margin: 0; }
+.lab-replay { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; background: none; color: var(--fg); font: 600 11px/1 var(--sans); letter-spacing: 2.2px; text-transform: uppercase; cursor: pointer; }
+.lab-replay:hover { background: var(--fg); color: var(--bg); }
+.lab-pair { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px); }
+.lab-label { margin: 0 0 14px; font: 600 11px/1 var(--sans); letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Grundform ---------- */
+.tx { --tear-delay: .9s; --bg: var(--burgundy); --fg: var(--creme); --text: var(--sand); --accent: var(--butter); --muted: #EBD3D8; --line: rgba(244, 227, 161, .22); --btn-bg: var(--butter); --btn-fg: var(--aubergine); --btn-hover: var(--creme);
+  position: relative; display: grid; color: var(--text); }
+@media (min-width: 900px) { .tx { grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 300px); } }
+.tx-main, .tx-stub { position: relative; }
+.tx-main { display: grid; }
+@media (min-width: 900px) { .tx-main { grid-template-columns: clamp(210px, 20vw, 270px) minmax(0, 1fr); } }
+.tx-main > :not(svg), .tx-stub > :not(svg) { position: relative; z-index: 1; }
+.tx-svg, .tx-perf { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tx-perf { z-index: 2; }
+.tx-pic { position: relative; overflow: hidden; border-radius: 10px; min-height: 250px; margin: 22px 0 22px 22px; }
+.tx-pic > .pic { position: absolute; inset: 0; }
+@media (max-width: 899px) { .tx-pic { margin: 20px 20px 0; aspect-ratio: 4 / 3; min-height: 0; } }
+.tx-body { display: flex; flex-direction: column; gap: 14px; padding: clamp(28px, 3vw, 44px); }
+.tx-body > p { margin: 0; }
+.tx-body .vs-title { color: var(--fg); }
+.tx-stub { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(30px, 3vw, 44px) clamp(28px, 2.6vw, 40px); }
+.tx-stub .tag { color: var(--muted); }
+.tx-stub .btn { align-self: stretch; justify-content: center; }
+.tx-stub .note { margin: -4px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+.tx-stub .link, .tx-body .link { color: var(--fg); }
+.tx-stub .link { align-self: center; }
+
+.tx-shape { fill: var(--burgundy); }
+.tx-echo { display: none; }
+.tx-perf line { stroke: rgba(244, 227, 161, .55); stroke-width: 1.4; stroke-dasharray: 2 7; stroke-linecap: round; transition: opacity .3s; }
+
+/* Kleiner Ruck am Abriss, wenn man über ein kommendes Ticket fährt */
+.tx-stub { transform-origin: 0 100%; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.tx { --tug: rotate(1.4deg); --tear: translate(34px, 18px) rotate(5deg); }
+.tx.is-stacked { --tug: rotate(-1.2deg); --tear: translate(0, 26px) rotate(-3deg); }
+.tx.is-stacked .tx-stub { transform-origin: 100% 0; }
+@media (hover: hover) { .tx:not(.is-torn):hover .tx-stub { transform: var(--tug); } }
+
+/* ---------- Abreißen ---------- */
+.tx.is-torn { margin-right: 46px; }
+.tx.is-torn.is-stacked { margin-right: 0; margin-bottom: 34px; }
+@keyframes tx-tear {
+  0% { transform: none; }
+  16% { transform: var(--tug); }
+  30% { transform: var(--tug); }
+  100% { transform: var(--tear); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .tx.is-torn.is-in .tx-stub { animation: tx-tear 1.5s cubic-bezier(.6, 0, .25, 1) var(--tear-delay) both; }
+  .js .tx.is-torn.is-in .tx-perf line { opacity: 0; transition-delay: calc(var(--tear-delay) + .35s); }
+  .js .tx .vs-stamp { opacity: 0; transform: rotate(-14deg) scale(1.7); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+  .js .tx.is-in .vs-stamp { opacity: .92; transform: rotate(-14deg) scale(1); transition-delay: calc(var(--tear-delay) + 1.5s); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tx.is-torn .tx-stub { transform: var(--tear); }
+  .tx.is-torn .tx-perf { display: none; }
+}
+.no-js .tx.is-torn .tx-stub { transform: var(--tear); }
+.tx .vs-stamp { box-shadow: inset 0 0 0 5px var(--bg), inset 0 0 0 6px var(--accent); }
+.tx.is-done .tx-stub { padding-top: clamp(124px, 11vw, 150px); }
+.tx.is-done .tx-pic img { filter: saturate(.8); }
+
+/* ---------- Option A · Skizze: die Kontur zeichnet sich, dann füllt sich das Ticket ---------- */
+.o-skizze .tx { --tear-delay: 2.7s; }
+.o-skizze .tx-shape { stroke: var(--burgundy); stroke-width: 1.6; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .o-skizze .tx-shape { stroke-dasharray: 1 2; stroke-dashoffset: 1; fill-opacity: 0; }
+  .js .o-skizze .tx.is-in .tx-shape { stroke-dashoffset: 0; fill-opacity: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.45, 0, .2, 1), fill-opacity .7s ease 1.35s; }
+  .js .o-skizze .tx-stub .tx-shape { transition-delay: .25s, 1.6s; }
+  .js .o-skizze .tx :is(.tx-pic, .tx-body, .tx-stub > :not(svg, .vs-stamp)), .js .o-skizze .tx-perf { opacity: 0; transition: opacity .7s ease; }
+  .js .o-skizze .tx.is-in :is(.tx-pic, .tx-body, .tx-stub > :not(svg, .vs-stamp)), .js .o-skizze .tx.is-in .tx-perf { opacity: 1; transition-delay: 1.8s; }
+}
+
+/* ---------- Option B · Stanzung: Löcher statt Strichen, abgerissen bleiben halbe Löcher ---------- */
+.o-stanz .tx { --tear-delay: .8s; }
+
+/* ---------- Option C · Versatz: zweite Kontur in Aubergine, leicht verschoben wie ein Druck ---------- */
+.o-versatz .tx-echo { display: block; fill: none; stroke: var(--aubergine); stroke-width: 1.5; stroke-linejoin: round; transform: translate(9px, 9px); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.o-versatz .tx-shape { stroke: rgba(244, 227, 161, .4); stroke-width: 1; }
+@media (hover: hover) { .o-versatz .tx:not(.is-torn):hover .tx-echo { transform: translate(14px, 14px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .o-versatz .tx-echo { transform: translate(0, 0); }
+  .js .o-versatz .tx.is-in .tx-echo { transform: translate(9px, 9px); transition: transform .9s cubic-bezier(.3, 1.5, .5, 1) .3s; }
+}
+
+/* ---------- Option D · Linie auf Rot: nur Kontur, zeichnet sich selbst ---------- */
+.o-linie .tx { --tear-delay: 2.2s; }
+.o-linie .tx-shape { fill: rgba(31, 11, 33, .14); stroke: var(--butter); stroke-width: 1.3; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .o-linie .tx-shape { stroke-dasharray: 1 2; stroke-dashoffset: 1; fill-opacity: 0; }
+  .js .o-linie .tx.is-in .tx-shape { stroke-dashoffset: 0; fill-opacity: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.45, 0, .2, 1), fill-opacity .8s ease 1.4s; }
+  .js .o-linie .tx-stub .tx-shape { transition-delay: .3s, 1.6s; }
+  .js .o-linie .tx :is(.tx-pic, .tx-body, .tx-stub > :not(svg, .vs-stamp)) { opacity: 0; transition: opacity .7s ease; }
+  .js .o-linie .tx.is-in :is(.tx-pic, .tx-body, .tx-stub > :not(svg, .vs-stamp)) { opacity: 1; transition-delay: 1.5s; }
+}
+.tx-stub > .vs-stamp { position: absolute; z-index: 2; }
+
+/* In den fertigen Seiten */
+.txs { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px); }
+.s-but .vs-v-foto { border-color: rgba(45, 19, 48, .35); }
+
+/* Seite 2: Überschrift und erstes Ticket passen zusammen auf einen Bildschirm, Plakat ganz sichtbar */
+.tx-compact { padding-top: clamp(48px, 8svh, 84px); }
+.tx-compact .section-head-lg { margin-bottom: clamp(26px, 3.4svh, 40px); }
+.tx-compact .h2 { font-size: clamp(34px, 3.4vw, 52px); }
+@media (min-width: 900px) {
+  .tx-compact .tx-main { grid-template-columns: clamp(210px, 18vw, 262px) minmax(0, 1fr); }
+  .tx-compact .tx-pic { align-self: center; aspect-ratio: 787 / 1400; min-height: 0; }
+  .tx-compact .tx-body { gap: 11px; padding: 28px clamp(28px, 2.6vw, 38px); }
+  .tx-compact .tx-stub { gap: 12px; padding-block: 26px; }
+  .tx-compact .vs-facts { gap: 12px 22px; margin-top: 2px; padding-top: 14px; }
+}
+@media (min-width: 1180px) { .tx-compact .vs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .tx-compact .tx-pic { aspect-ratio: 787 / 1400; width: min(72%, 270px); justify-self: center; margin: 24px auto 0; } }
