@@ -7,7 +7,7 @@
 | 0 – Grundlagen (Git, Archivordner, Kurzcheck Wix-Dashboard) | ✅ erledigt 29.10.2026 |
 | 1 – Content-Archiv aller Seiten (`archive/`, Inventur in `archive/inventory.md`) | ✅ erledigt 29.10.2026 |
 | 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`. Umbau-Seite fertig (04.12.2026): `design/website/umbau.html`. Über-mich-Seite fertig (05.12.2026): `design/website/ueber-mich.html`. Danach Startseite nach Umbau-Konzept (Weiche „Wo stehst du gerade?“). Aktueller Stand der Startseite in Astro umgesetzt (04.12.2026): `web/` |
-| 3 – Inhaltsseiten | läuft: Guide (09.12.2026) und Veranstaltungen (16.12.2026) im Design fertig. Linktree fertig (16.12.2026): `design/website/linktree.html`. Offen: Impressum, Datenschutz, 404 und die Seiten rund um die Anmeldung. In Astro gibt es bisher nur die Startseite. |
+| 3 – Inhaltsseiten | läuft: Guide (09.12.2026) und Veranstaltungen (16.12.2026) im Design fertig. Linktree fertig (16.12.2026): `design/website/linktree.html`. Impressum fertig (19.12.2026): `design/website/impressum.html`, das Layout gilt auch für den Datenschutz. Offen: Datenschutz, 404 und die Seiten rund um die Anmeldung. In Astro gibt es bisher nur die Startseite. |
 | 4 – Eigenes Backend, Guide, Infocall-Buchung | offen, E-Mail-Ablauf als Vorschlag beschrieben (16.12.2026) |
 | 5 – Launch | offen |
 | Nach dem Launch | Verkaufsseiten mit Bezahlung, Print, Content, Podcast (gesammelt 16.12.2026) |

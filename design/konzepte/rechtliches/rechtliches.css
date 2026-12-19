@@ -1,0 +1,76 @@
+/* Konzepte Rechtliches (Impressum, später Datenschutz) · Runde 1, 19.12.2026
+   Nur für die Entwürfe. Das gewählte Konzept wandert danach als Teil „Rechtliches“ in website.css.
+   Farben, Schriften und Abstände kommen nur aus tokens.css und den Flächenklassen. Klassen beginnen mit rt-. */
+
+/* ---------- Gemeinsam ---------- */
+/* Kopf der Seite: kürzer als ein Hero, kein Foto */
+.rt-head { padding-block: clamp(72px, 9vw, 128px) clamp(56px, 7vw, 96px); }
+.rt-head .h2 { max-width: 18ch; }
+/* Titel eines Rechtsabschnitts, Größe wie die Listentitel in .mirror */
+.rt-title { font: var(--hw) clamp(22px, 2vw, 26px)/1.2 var(--serif); color: var(--fg); }
+/* Fließtext der Rechtstexte */
+.rt-text { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+.rt-text p { color: var(--text); }
+.rt-addr { font-style: normal; }
+/* E-Mail in Akzentfarbe mit der feinen Linie der Textlinks, aber ohne Versalien und Pfeil */
+.rt-mail { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: border-color .4s; overflow-wrap: anywhere; }
+.rt-mail:hover { border-color: transparent; }
+
+/* ---------- Konzept 1 · Ruhig: alles mittig, eine schmale Spalte auf Eierschale ---------- */
+.rt-calm-head .stack { align-items: center; text-align: center; }
+.rt-calm-head .h2 { margin-inline: auto; }
+.rt-calm { max-width: 760px; margin-inline: auto; }
+.rt-calm-block { display: flex; flex-direction: column; gap: 16px; padding: 40px 0; border-top: 1px solid var(--line); }
+.rt-calm-block:last-child { border-bottom: 1px solid var(--line); }
+.rt-calm-block .rt-text { max-width: none; }
+.rt-calm-mark { text-align: center; margin-top: 48px; color: var(--accent); font-size: 14px; }
+
+/* ---------- Konzept 2 · Zwei Spalten: Nummer und Titel links, Text rechts, alles auf Aubergine ---------- */
+.rt-rows { list-style: none; margin: 0; padding: 0; }
+.rt-rows > li { display: grid; gap: 16px clamp(40px, 6vw, 88px); padding: 36px 0; border-top: 1px solid var(--line); }
+.rt-rows > li:last-child { border-bottom: 1px solid var(--line); }
+.rt-rows-left { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: baseline; }
+.rt-rows-left > span { font: var(--hw) 40px/1 var(--serif); color: var(--accent); }
+@media (min-width: 900px) { .rt-rows > li { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+
+/* ---------- Konzept 3 · Visitenkarte und Inhaltsverzeichnis ---------- */
+.rt-card-grid { display: grid; gap: clamp(48px, 6vw, 88px); }
+@media (min-width: 900px) { .rt-card-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; } }
+/* Visitenkarte direkt auf der Fläche, feine Butter-Linie davor wie bei der Guide-Anmeldung */
+.rt-card { display: flex; flex-direction: column; gap: 28px; padding-left: clamp(24px, 3vw, 44px); border-left: 1px solid var(--line); }
+.rt-card > div { display: flex; flex-direction: column; gap: 8px; }
+.rt-card-name { font: var(--hw) clamp(28px, 2.6vw, 36px)/1.1 var(--serif); color: var(--fg); }
+.rt-card p { color: var(--text); }
+
+.rt-toc-grid { display: grid; gap: 48px clamp(40px, 6vw, 88px); }
+@media (min-width: 900px) {
+  .rt-toc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; }
+  /* Das Verzeichnis bleibt oben stehen, solange rechts noch Text kommt. Sobald das Textende unten am
+     Bildschirm auftaucht, bleibt es an seinem Platz und die ganze Seite scrollt gemeinsam weiter.
+     Dafür endet die Spalte um den freien Platz unter dem Verzeichnis früher (--toc-h setzt rechtliches.js).
+     Ohne Skript gilt das normale Mitlaufen bis zum Textende. */
+  .rt-toc-col { align-self: stretch; padding-bottom: max(0px, calc(100svh - var(--head) - 40px - var(--toc-h, 100svh))); }
+  .rt-toc { position: sticky; top: calc(var(--head) + 40px); }
+}
+.rt-toc { display: flex; flex-direction: column; gap: 18px; }
+.rt-toc ol { list-style: none; margin: 0; padding: 0; }
+.rt-toc a { display: grid; grid-template-columns: 36px 1fr; align-items: baseline; gap: 12px; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--muted); transition: color .3s; }
+.rt-toc li:last-child a { border-bottom: 1px solid var(--line); }
+.rt-toc a span { font: var(--hw) 18px/1 var(--serif); color: var(--accent); }
+.rt-toc a:hover, .rt-toc a[aria-current="true"] { color: var(--fg); }
+.rt-toc a[aria-current="true"] { font-weight: 400; }
+.rt-toc-note { font-size: 14px; }
+.rt-articles { display: flex; flex-direction: column; }
+.rt-articles article { display: flex; flex-direction: column; gap: 16px; padding: 0 0 48px; scroll-margin-top: calc(var(--head) + 40px); }
+.rt-articles article + article { padding-top: 48px; border-top: 1px solid var(--line); }
+.rt-articles article:last-child { padding-bottom: 0; }
+.rt-articles .rt-title span { color: var(--accent); margin-right: 14px; }
+
+/* ---------- Übersicht der Konzepte ---------- */
+.rt-cmp { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 clamp(28px, 4vw, 64px); }
+@media (min-width: 900px) { .rt-cmp { grid-template-columns: repeat(3, 1fr); } }
+.rt-cmp a { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 32px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.rt-cmp .num { font: var(--hw) clamp(44px, 4.4vw, 60px)/1 var(--serif); color: var(--accent); }
+.rt-cmp strong { font: var(--hw) clamp(22px, 2vw, 26px)/1.2 var(--serif); color: var(--fg); }
+.rt-cmp .link { margin-top: auto; }
+.rt-cmp a:hover strong { color: var(--accent); }
