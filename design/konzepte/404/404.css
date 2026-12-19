@@ -1,0 +1,8 @@
+/* Konzepte 404 · Runde 1, 19.12.2026
+   Nur für die Entwürfe. Was vom gewählten Konzept gebraucht wird, wandert danach als Teil „404“ in website.css.
+   Farben, Schriften und Abstände kommen nur aus tokens.css und den Flächenklassen. Klassen beginnen mit nf-. */
+
+/* ---------- Konzept 1 · Ruhig: Abschluss-Layout auf Aubergine, H1 so groß wie die H2 im Abschluss ---------- */
+.nf-calm h1 { font: var(--hw) clamp(40px, 6vw, 80px)/1.02 var(--serif); color: var(--fg); max-width: 16ch; text-wrap: balance; }
+.nf-calm h1 i { font-style: normal; color: var(--accent); }
+.nf-calm .actions { justify-content: center; }

@@ -1,6 +1,6 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026, Impressum und Datenschutz seit 19.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026, Impressum, Datenschutz und die 404-Seite seit 19.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
@@ -14,6 +14,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/veranstaltungen.html` | Veranstaltungen (fertig seit 16.12.2026). Hero mit Foto, 01 Deine Tickets (WE ARE WORTHY Retreat als Ticket), 02 Newsletter für neue Termine, 03 Der Vibe, Abschluss. Der Rückblick für die Zeit nach dem Retreat liegt fertig in `design/konzepte/veranstaltungen/5-final.html`. |
 | `design/website/impressum.html` | Impressum (fertig seit 19.12.2026). Kopf mit Visitenkarte, darunter Inhaltsverzeichnis und Text. Vorlage auch für die Datenschutzerklärung, siehe Bausteine der Seiten unter Rechtliches. |
 | `design/website/datenschutz.html` | Datenschutzerklärung (fertig seit 19.12.2026). Aufbau wie das Impressum, das Verzeichnis ist in fünf Kapitel gegliedert. Der Text ist der alte Wix-Text in Ich- und Du-Form und wird vor dem Launch neu erstellt (`docs/plan.md`, Phase 5). |
+| `design/website/404.html` | Seite für Adressen, die es nicht gibt (fertig seit 19.12.2026). Kopf und drei Wege weiter auf einem Bildschirm, siehe Bausteine der 404-Seite. |
 | `design/website/linktree.html` | Linktree für die Instagram-Bio (fertig seit 16.12.2026). Eigenes Layout ohne Kopfzeile und Footer, siehe Bausteine des Linktree. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
@@ -264,7 +265,7 @@ Einzige Ausnahme von der Regel ohne helle Boxen. Drei Karten nebeneinander auf B
 
 ### Abschluss
 
-Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter der Button. Steht auf jeder Seite direkt vor dem Footer. Ausnahme sind die Seiten unter Rechtliches (Impressum, Datenschutz), sie haben keinen Abschluss und keinen Button.
+Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter der Button. Steht auf jeder Seite direkt vor dem Footer. Ausnahme sind die Seiten unter Rechtliches (Impressum, Datenschutz) und die 404-Seite, sie haben keinen Abschluss.
 
 ```html
 <section class="section s s-but">
@@ -364,6 +365,16 @@ Freigegeben am 19.12.2026 mit dem Impressum, gilt genauso für die Datenschutzer
 - **Hinweis auf den Generator** `.rt-gen`: leise Zeile unter dem letzten Abschnitt. Pflicht, solange der Text aus der kostenlosen Version von Datenschutz-Generator.de stammt.
 - **Texte** werden 1:1 übernommen. Einzige Anpassung ist die Du-Form, wo der alte Text siezt. Spricht der alte Text von „wir“, steht dort „ich“ (von Katharina so entschieden).
 
+### Bausteine der 404-Seite
+
+Freigegeben am 19.12.2026. Markup in `design/website/404.html`, Styles im Teil „404“ am Ende von `website.css`. Klassen beginnen mit `nf-`. Die Entwürfe liegen in `design/konzepte/404/` (gewählt wurde Konzept 3, Wegweiser, ohne den Abschluss).
+
+- **Ein Bildschirm** `.nf` am `<main>`: Ab 900px passen Kopf und Wege zusammen genau auf einen Bildschirm unter der Kopfzeile, Abstände und Schriften wachsen mit der Bildschirmhöhe wie bei `.fit`. Man muss nicht scrollen, der Footer liegt darunter. Unter 900px stehen beide Abschnitte normal untereinander.
+- **Kopf** `.nf-head`: Fläche `s-aub`, Label „Fehler 404“ (nur Linie, keine Nummer), Überschrift „Hier geht es nicht weiter. *Dafür hier.*“ und ein kurzer Text, was passiert ist.
+- **Wege weiter** `.nf-ways`: Fläche `s-egg`, darin `.um-kennen` mit drei Spalten (1:1 Mentoring, Free Guide, Über mich), jeweils Label, Name in Gloock, ein Satz und ein Textlink. Die Links stehen in allen Spalten auf einer Linie. Die Eierschale füllt den Rest des Bildschirms, die Wege stehen darin mittig.
+- **Ohne Abschluss**, von Katharina so entschieden. Auf die Wege folgt direkt der Footer.
+- Die Seite hat `<meta name="robots" content="noindex">`.
+
 ### Footer
 
 Nacht-Fläche. Oben groß der Name in Butter, rechts daneben das Label, darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
@@ -447,7 +458,15 @@ Die Seiten unter Rechtliches (Impressum, Datenschutz) folgen dieser Reihenfolge:
 | Inhaltsverzeichnis und Text | `s-egg` |
 | Footer | `s-nacht` |
 
-Ausnahme zum Abschluss, von Katharina so entschieden: Impressum und Datenschutz sind reine Informationsseiten ohne Abschluss und ohne Button, auf den Text folgt direkt der Footer.
+Die 404-Seite folgt dieser Reihenfolge:
+
+| Abschnitt | Fläche |
+|---|---|
+| Kopf | `s-aub` |
+| Drei Wege weiter | `s-egg` |
+| Footer | `s-nacht` |
+
+Ausnahme zum Abschluss, von Katharina so entschieden: Impressum und Datenschutz sind reine Informationsseiten ohne Abschluss und ohne Button, auf den Text folgt direkt der Footer. Die 404-Seite hat ebenfalls keinen Abschluss, damit sie auf einen Bildschirm passt.
 
 Ausnahme zu Regel 5, von Katharina so entschieden: Der Ticket-Abschnitt steht auf Butter, weil das rote Ticket dort am stärksten leuchtet.
 

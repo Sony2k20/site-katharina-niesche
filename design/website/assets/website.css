@@ -1570,3 +1570,30 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 .rt-chapter { display: flex; flex-direction: column; scroll-margin-top: calc(var(--head) + 40px); }
 .rt-chapter + .rt-chapter { margin-top: 48px; padding-top: 72px; border-top: 1px solid var(--line); }
 .rt-ch-head { margin-bottom: 32px; }
+
+/* =====================================================================
+   404 · freigegeben am 19.12.2026
+   Kopf auf Aubergine, darunter auf Eierschale drei Wege weiter (wie „Lern mich kennen“).
+   Ab 900px passen beide zusammen auf einen Bildschirm, Abstände und Schriften wachsen mit der
+   Bildschirmhöhe wie bei .fit. Kein Abschluss vor dem Footer.
+   Entwürfe in design/konzepte/404/ (gewählt: Konzept 3, Wegweiser). Klassen beginnen mit nf-.
+   ===================================================================== */
+.nf-head { padding-block: clamp(56px, 8vw, 96px) clamp(48px, 6vw, 72px); }
+.nf-head .h2 { max-width: 18ch; }
+.nf-head .lead { max-width: 760px; }
+.nf-ways { padding-block: clamp(32px, 5vw, 56px) clamp(56px, 8vw, 96px); }
+/* Die Links stehen in allen drei Spalten auf einer Linie */
+.nf-ways .um-kennen .link { margin-top: auto; }
+@media (min-width: 900px) {
+  /* minus 1px für die Linie unter der Kopfzeile, sonst blitzt der Footer unten auf */
+  .nf { display: flex; flex-direction: column; min-height: calc(100svh - var(--head) - 1px); }
+  .nf-head { padding-block: clamp(32px, 9svh - 16px, 96px) clamp(28px, 6svh - 8px, 72px); }
+  .nf-head .stack { gap: clamp(14px, 2.6svh, 28px); }
+  .nf-head .h2 { font-size: clamp(30px, min(3.9vw, 6.2svh), 64px); }
+  .nf-head .lead { font-size: clamp(16px, 2.3svh, 20px); }
+  .nf-ways { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(20px, 5svh - 8px, 64px); }
+  .nf-ways .wrap { width: 100%; }
+  .nf-ways .um-kennen li { padding-block: clamp(18px, 3.4svh, 32px); gap: clamp(8px, 1.4svh, 12px); }
+  .nf-ways .um-kennen strong { font-size: clamp(22px, min(2.2vw, 3.6svh), 30px); }
+  .nf-ways .um-kennen p:not(.tag) { font-size: clamp(15px, 2.1svh, 17px); line-height: 1.65; }
+}
