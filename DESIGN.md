@@ -12,6 +12,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/ueber-mich.html` | Über mich (fertig seit 05.12.2026). Einstieg, dann die Story als roter Faden in sechs Kapiteln (Bank, Unfall, Pause, Neubau, Umbau, Heute), danach Wofür ich stehe, Überzeugungen, Ziele und Lern mich kennen. |
 | `design/website/guide.html` | Free Guide „Warum ich dir folge und buche“ (fertig seit 09.12.2026, Hero mit Notebook, Tablet und Papier seit 13.12.2026). Anmeldung oben, Schmerzpunkte, das gezeichnete Handy, Zahlen, fünf Fragen, Nutzen, Warum von mir, Abschluss mit Anmeldung. |
 | `design/website/veranstaltungen.html` | Veranstaltungen (fertig seit 16.12.2026). Hero mit Foto, 01 Deine Tickets (WE ARE WORTHY Retreat als Ticket), 02 Newsletter für neue Termine, 03 Der Vibe, Abschluss. Der Rückblick für die Zeit nach dem Retreat liegt fertig in `design/konzepte/veranstaltungen/5-final.html`. |
+| `design/website/impressum.html` | Impressum (fertig seit 19.12.2026). Kopf mit Visitenkarte, darunter Inhaltsverzeichnis und Text. Vorlage auch für die Datenschutzerklärung, siehe Bausteine der Seiten unter Rechtliches. |
 | `design/website/linktree.html` | Linktree für die Instagram-Bio (fertig seit 16.12.2026). Eigenes Layout ohne Kopfzeile und Footer, siehe Bausteine des Linktree. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
@@ -262,7 +263,7 @@ Einzige Ausnahme von der Regel ohne helle Boxen. Drei Karten nebeneinander auf B
 
 ### Abschluss
 
-Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter der Button. Steht auf jeder Seite direkt vor dem Footer.
+Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter der Button. Steht auf jeder Seite direkt vor dem Footer. Ausnahme sind die Seiten unter Rechtliches (Impressum, Datenschutz), sie haben keinen Abschluss und keinen Button.
 
 ```html
 <section class="section s s-but">
@@ -349,6 +350,16 @@ Unter dem Porträt Name in Gloock (Nachname in Akzentfarbe) und der Satz „Mit 
 
 Reihenfolge: WE ARE WORTHY Retreat (Ticket), Kostenloser Social Media Guide, 1:1 Mentoring (zu den drei Wegen auf der Startseite), Website, Strategie-Infocall buchen. Ab März 2027 wird aus dem Retreat-Ticket „Veranstaltungen“.
 
+### Bausteine der Seiten unter Rechtliches
+
+Freigegeben am 19.12.2026 mit dem Impressum, gilt genauso für die Datenschutzerklärung. Markup in `design/website/impressum.html`, Styles im Teil „Rechtliches“ am Ende von `website.css`, Verhalten im letzten Teil von `website.js`. Klassen beginnen mit `rt-`. Die Entwürfe liegen in `design/konzepte/rechtliches/` (gewählt wurde Konzept 3, Visitenkarte und Inhalt).
+
+- **Kopf mit Visitenkarte** `.rt-head` mit `.rt-card-grid`: Fläche `s-aub`, kürzer als ein Hero, kein Foto. Links Label „Rechtliches“ (nur Linie, keine Nummer) und die Überschrift in zwei Teilen („Impressum. *Wer hinter dieser Seite steht.*“). Rechts die Visitenkarte `.rt-card` mit feiner Linie davor: je ein kleines Label (`.tag`), darunter der Inhalt. Der Name steht groß in Gloock (`.rt-card-name`). Im Impressum stehen hier Angaben gemäß § 5 DDG, Kontakt und Verantwortlich nach MStV.
+- **E-Mail** `.rt-mail`: Akzentfarbe mit feiner Linie darunter, ohne Versalien und Pfeil. Bei Hover verschwindet die Linie.
+- **Inhaltsverzeichnis und Text** `.rt-toc-grid`: Fläche `s-egg`. Links `.rt-toc-col` mit dem Verzeichnis `.rt-toc` (Label „Inhalt“, Nummer in Gloock in Akzentfarbe, Titel in der leisen Farbe, feine Linien dazwischen). Rechts `.rt-articles`, jeder Abschnitt ist ein `<article>` mit `id`, Titel `.rt-title` (Nummer in Akzentfarbe, Titel in Gloock) und Text `.rt-text` (max. 68 Zeichen breit). Der Abschnitt, der gerade gelesen wird, ist im Verzeichnis dunkel.
+- **Mitlaufen**: Ab 900px bleibt das Verzeichnis oben stehen, solange rechts noch Text kommt. Sobald das Textende unten am Bildschirm auftaucht, bleibt es an seinem Platz und die ganze Seite scrollt gemeinsam weiter (von Katharina so gewünscht). `website.js` gibt dafür die Höhe des Verzeichnisses als `--toc-h` an die Spalte. Unter 900px steht das Verzeichnis einfach über dem Text.
+- **Texte** werden 1:1 übernommen. Einzige Anpassung ist die Du-Form, wo der alte Text siezt.
+
 ### Footer
 
 Nacht-Fläche. Oben groß der Name in Butter, rechts daneben das Label, darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
@@ -423,6 +434,16 @@ Die Veranstaltungsseite folgt dieser Reihenfolge:
 | 03 Der Vibe | `s-aub` |
 | Abschluss | `s-but` |
 | Footer | `s-nacht` |
+
+Die Seiten unter Rechtliches (Impressum, später Datenschutz) folgen dieser Reihenfolge:
+
+| Abschnitt | Fläche |
+|---|---|
+| Kopf mit Visitenkarte | `s-aub` |
+| Inhaltsverzeichnis und Text | `s-egg` |
+| Footer | `s-nacht` |
+
+Ausnahme zum Abschluss, von Katharina so entschieden: Impressum und Datenschutz sind reine Informationsseiten ohne Abschluss und ohne Button, auf den Text folgt direkt der Footer.
 
 Ausnahme zu Regel 5, von Katharina so entschieden: Der Ticket-Abschnitt steht auf Butter, weil das rote Ticket dort am stärksten leuchtet.
 

@@ -913,3 +913,23 @@ document.documentElement.classList.add('js');
   tickets.forEach((tx) => { draw(tx); ro.observe(tx); });
   if (document.fonts) document.fonts.ready.then(() => tickets.forEach(draw));
 })();
+
+// Rechtliches (Impressum, später Datenschutz): Inhaltsverzeichnis neben dem Text.
+// Es läuft mit, bis das Textende unten am Bildschirm ankommt (siehe .rt-toc-col in website.css),
+// und hebt den Abschnitt hervor, der gerade gelesen wird (aria-current).
+(() => {
+  const toc = document.querySelector('.rt-toc');
+  if (!toc) return;
+  const col = toc.parentElement;
+  const setHeight = () => col.style.setProperty('--toc-h', `${toc.offsetHeight}px`);
+  setHeight();
+  new ResizeObserver(setHeight).observe(toc);
+
+  const links = [...toc.querySelectorAll('a')];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const mark = (id) => links.forEach((a) => a.setAttribute('aria-current', String(a === byId.get(id))));
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) mark(e.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
+})();

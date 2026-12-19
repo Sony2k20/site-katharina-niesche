@@ -1503,3 +1503,49 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
   .lk-in > *:nth-child(4) { animation-delay: .24s; }
   @keyframes lk-in { from { opacity: 0; transform: translateY(12px); } }
 }
+
+/* =====================================================================
+   Rechtliches (Impressum, später Datenschutz) · freigegeben am 19.12.2026
+   Kopf mit Visitenkarte, darunter Inhaltsverzeichnis und Text. Kein Abschluss vor dem Footer.
+   Entwürfe in design/konzepte/rechtliches/ (gewählt: Konzept 3). Klassen beginnen mit rt-.
+   ===================================================================== */
+/* Kopf: kürzer als ein Hero, kein Foto. Links Label und Überschrift, rechts die Visitenkarte */
+.rt-head { padding-block: clamp(72px, 9vw, 128px) clamp(56px, 7vw, 96px); }
+.rt-head .h2 { max-width: 18ch; }
+.rt-card-grid { display: grid; gap: clamp(48px, 6vw, 88px); }
+@media (min-width: 900px) { .rt-card-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; } }
+/* Visitenkarte direkt auf der Fläche, feine Linie davor wie bei der Guide-Anmeldung */
+.rt-card { display: flex; flex-direction: column; gap: 28px; padding-left: clamp(24px, 3vw, 44px); border-left: 1px solid var(--line); }
+.rt-card > div { display: flex; flex-direction: column; gap: 8px; }
+.rt-card-name { font: var(--hw) clamp(28px, 2.6vw, 36px)/1.1 var(--serif); color: var(--fg); }
+.rt-card p { color: var(--text); }
+/* E-Mail in Akzentfarbe mit der feinen Linie der Textlinks, ohne Versalien und Pfeil */
+.rt-mail { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: border-color .4s; overflow-wrap: anywhere; }
+.rt-mail:hover { border-color: transparent; }
+
+/* Inhaltsverzeichnis links, Text rechts */
+.rt-toc-grid { display: grid; gap: 48px clamp(40px, 6vw, 88px); }
+@media (min-width: 900px) {
+  .rt-toc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; }
+  /* Das Verzeichnis bleibt oben stehen, solange rechts noch Text kommt. Sobald das Textende unten am
+     Bildschirm auftaucht, bleibt es an seinem Platz und die ganze Seite scrollt gemeinsam weiter.
+     Dafür endet die Spalte um den freien Platz unter dem Verzeichnis früher (--toc-h setzt website.js).
+     Ohne Skript läuft es bis zum Textende mit. */
+  .rt-toc-col { align-self: stretch; padding-bottom: max(0px, calc(100svh - var(--head) - 40px - var(--toc-h, 100svh))); }
+  .rt-toc { position: sticky; top: calc(var(--head) + 40px); }
+}
+.rt-toc { display: flex; flex-direction: column; gap: 18px; }
+.rt-toc ol { list-style: none; margin: 0; padding: 0; }
+.rt-toc a { display: grid; grid-template-columns: 36px 1fr; align-items: baseline; gap: 12px; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--muted); transition: color .3s; }
+.rt-toc li:last-child a { border-bottom: 1px solid var(--line); }
+.rt-toc a span { font: var(--hw) 18px/1 var(--serif); color: var(--accent); }
+.rt-toc a:hover, .rt-toc a[aria-current="true"] { color: var(--fg); }
+
+/* Abschnitte: Nummer und Titel in Gloock, Text in Poppins, feine Linie dazwischen */
+.rt-articles { display: flex; flex-direction: column; }
+.rt-articles article { display: flex; flex-direction: column; gap: 16px; padding: 0 0 48px; scroll-margin-top: calc(var(--head) + 40px); }
+.rt-articles article + article { padding-top: 48px; border-top: 1px solid var(--line); }
+.rt-articles article:last-child { padding-bottom: 0; }
+.rt-title { font: var(--hw) clamp(22px, 2vw, 26px)/1.2 var(--serif); color: var(--fg); }
+.rt-title span { color: var(--accent); margin-right: 14px; }
+.rt-text { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
