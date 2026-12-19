@@ -914,7 +914,7 @@ document.documentElement.classList.add('js');
   if (document.fonts) document.fonts.ready.then(() => tickets.forEach(draw));
 })();
 
-// Rechtliches (Impressum, später Datenschutz): Inhaltsverzeichnis neben dem Text.
+// Rechtliches (Impressum, Datenschutz): Inhaltsverzeichnis neben dem Text.
 // Es läuft mit, bis das Textende unten am Bildschirm ankommt (siehe .rt-toc-col in website.css),
 // und hebt den Abschnitt hervor, der gerade gelesen wird (aria-current).
 (() => {

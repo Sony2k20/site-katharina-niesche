@@ -1,6 +1,6 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026, Impressum und Datenschutz seit 19.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
@@ -13,6 +13,7 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/guide.html` | Free Guide „Warum ich dir folge und buche“ (fertig seit 09.12.2026, Hero mit Notebook, Tablet und Papier seit 13.12.2026). Anmeldung oben, Schmerzpunkte, das gezeichnete Handy, Zahlen, fünf Fragen, Nutzen, Warum von mir, Abschluss mit Anmeldung. |
 | `design/website/veranstaltungen.html` | Veranstaltungen (fertig seit 16.12.2026). Hero mit Foto, 01 Deine Tickets (WE ARE WORTHY Retreat als Ticket), 02 Newsletter für neue Termine, 03 Der Vibe, Abschluss. Der Rückblick für die Zeit nach dem Retreat liegt fertig in `design/konzepte/veranstaltungen/5-final.html`. |
 | `design/website/impressum.html` | Impressum (fertig seit 19.12.2026). Kopf mit Visitenkarte, darunter Inhaltsverzeichnis und Text. Vorlage auch für die Datenschutzerklärung, siehe Bausteine der Seiten unter Rechtliches. |
+| `design/website/datenschutz.html` | Datenschutzerklärung (fertig seit 19.12.2026). Aufbau wie das Impressum, das Verzeichnis ist in fünf Kapitel gegliedert. Der Text ist der alte Wix-Text in Ich- und Du-Form und wird vor dem Launch neu erstellt (`docs/plan.md`, Phase 5). |
 | `design/website/linktree.html` | Linktree für die Instagram-Bio (fertig seit 16.12.2026). Eigenes Layout ohne Kopfzeile und Footer, siehe Bausteine des Linktree. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
@@ -352,13 +353,16 @@ Reihenfolge: WE ARE WORTHY Retreat (Ticket), Kostenloser Social Media Guide, 1:1
 
 ### Bausteine der Seiten unter Rechtliches
 
-Freigegeben am 19.12.2026 mit dem Impressum, gilt genauso für die Datenschutzerklärung. Markup in `design/website/impressum.html`, Styles im Teil „Rechtliches“ am Ende von `website.css`, Verhalten im letzten Teil von `website.js`. Klassen beginnen mit `rt-`. Die Entwürfe liegen in `design/konzepte/rechtliches/` (gewählt wurde Konzept 3, Visitenkarte und Inhalt).
+Freigegeben am 19.12.2026 mit dem Impressum, gilt genauso für die Datenschutzerklärung. Markup in `design/website/impressum.html` und `design/website/datenschutz.html`, Styles im Teil „Rechtliches“ am Ende von `website.css`, Verhalten im letzten Teil von `website.js`. Klassen beginnen mit `rt-`. Die Entwürfe liegen in `design/konzepte/rechtliches/` (gewählt wurde Konzept 3, Visitenkarte und Inhalt), die für das Verzeichnis des Datenschutzes in `design/konzepte/datenschutz/` (gewählt wurde Konzept 3, Kapitel).
 
-- **Kopf mit Visitenkarte** `.rt-head` mit `.rt-card-grid`: Fläche `s-aub`, kürzer als ein Hero, kein Foto. Links Label „Rechtliches“ (nur Linie, keine Nummer) und die Überschrift in zwei Teilen („Impressum. *Wer hinter dieser Seite steht.*“). Rechts die Visitenkarte `.rt-card` mit feiner Linie davor: je ein kleines Label (`.tag`), darunter der Inhalt. Der Name steht groß in Gloock (`.rt-card-name`). Im Impressum stehen hier Angaben gemäß § 5 DDG, Kontakt und Verantwortlich nach MStV.
+- **Kopf mit Visitenkarte** `.rt-head` mit `.rt-card-grid`: Fläche `s-aub`, kürzer als ein Hero, kein Foto. Links Label „Rechtliches“ (nur Linie, keine Nummer) und die Überschrift in zwei Teilen („Impressum. *Wer hinter dieser Seite steht.*“). Rechts die Visitenkarte `.rt-card` mit feiner Linie davor: je ein kleines Label (`.tag`), darunter der Inhalt. Der Name steht groß in Gloock (`.rt-card-name`). Im Impressum stehen hier Angaben gemäß § 5 DDG, Kontakt und Verantwortlich nach MStV. Im Datenschutz stehen Verantwortlich, Kontakt (E-Mail und Link zum Impressum) und Stand.
 - **E-Mail** `.rt-mail`: Akzentfarbe mit feiner Linie darunter, ohne Versalien und Pfeil. Bei Hover verschwindet die Linie.
 - **Inhaltsverzeichnis und Text** `.rt-toc-grid`: Fläche `s-egg`. Links `.rt-toc-col` mit dem Verzeichnis `.rt-toc` (Label „Inhalt“, Nummer in Gloock in Akzentfarbe, Titel in der leisen Farbe, feine Linien dazwischen). Rechts `.rt-articles`, jeder Abschnitt ist ein `<article>` mit `id`, Titel `.rt-title` (Nummer in Akzentfarbe, Titel in Gloock) und Text `.rt-text` (max. 68 Zeichen breit). Der Abschnitt, der gerade gelesen wird, ist im Verzeichnis dunkel.
 - **Mitlaufen**: Ab 900px bleibt das Verzeichnis oben stehen, solange rechts noch Text kommt. Sobald das Textende unten am Bildschirm auftaucht, bleibt es an seinem Platz und die ganze Seite scrollt gemeinsam weiter (von Katharina so gewünscht). `website.js` gibt dafür die Höhe des Verzeichnisses als `--toc-h` an die Spalte. Unter 900px steht das Verzeichnis einfach über dem Text.
-- **Texte** werden 1:1 übernommen. Einzige Anpassung ist die Du-Form, wo der alte Text siezt.
+- **Verzeichnis mit Kapiteln** `.rt-toc-ch` (Datenschutz, freigegeben am 19.12.2026): Bei vielen Abschnitten stehen im Verzeichnis nur Kapitel (`.rt-ch`, Nummer 1 bis 5). Das Kapitel, in dem gerade gelesen wird, ist dunkel und klappt auf, darunter seine Abschnitte kleiner und ohne Linien (Nummer 01 bis 18). Im Text ist jedes Kapitel ein `.rt-chapter` mit `id`, beginnt mit einem Label `.kicker.rt-ch-head` („Kapitel 1 · Allgemeines“) und ist vom vorigen durch mehr Luft und eine feine Linie getrennt. Am Handy stehen nur die Kapitel über dem Text. Die Reihenfolge der Abschnitte bleibt wie im Original.
+- **Zwischenüberschriften, Listen, Stichwörter**: Zwischenüberschriften im Text sind ein kleines Label (`h3.tag.rt-sub`). Listen `.rt-list` haben feine Linien zwischen den Punkten. Fette Stichwörter („Auskunftsrecht:“) stehen in Poppins 600 in der dunklen Farbe. Links im Text sehen aus wie die E-Mail (`.rt-mail`).
+- **Hinweis auf den Generator** `.rt-gen`: leise Zeile unter dem letzten Abschnitt. Pflicht, solange der Text aus der kostenlosen Version von Datenschutz-Generator.de stammt.
+- **Texte** werden 1:1 übernommen. Einzige Anpassung ist die Du-Form, wo der alte Text siezt. Spricht der alte Text von „wir“, steht dort „ich“ (von Katharina so entschieden).
 
 ### Footer
 
@@ -435,7 +439,7 @@ Die Veranstaltungsseite folgt dieser Reihenfolge:
 | Abschluss | `s-but` |
 | Footer | `s-nacht` |
 
-Die Seiten unter Rechtliches (Impressum, später Datenschutz) folgen dieser Reihenfolge:
+Die Seiten unter Rechtliches (Impressum, Datenschutz) folgen dieser Reihenfolge:
 
 | Abschnitt | Fläche |
 |---|---|

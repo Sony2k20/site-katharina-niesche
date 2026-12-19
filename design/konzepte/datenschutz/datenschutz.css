@@ -1,0 +1,52 @@
+/* Konzepte Datenschutz · Runde 1, 19.12.2026
+   Nur für die Entwürfe. Baut auf dem Teil „Rechtliches“ in website.css auf. Der gemeinsame Teil und das
+   gewählte Verzeichnis wandern danach dorthin. Farben, Schriften und Abstände nur aus tokens.css
+   und den Flächenklassen. Klassen beginnen mit rt-. */
+
+/* ---------- Gemeinsam: Zwischenüberschriften, Listen, fette Stichwörter, Hinweis auf den Generator ---------- */
+.rt-text p { color: var(--text); }
+.rt-text strong { font-weight: 600; color: var(--fg); }
+.rt-sub { margin-top: 12px; }
+.rt-list { list-style: none; margin: 0; padding: 0; }
+.rt-list li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--text); }
+.rt-list li:last-child { border-bottom: 1px solid var(--line); }
+.rt-gen { margin-top: 56px; font-size: 14px; color: var(--muted); }
+
+/* ---------- Konzept 1 · Eng und scrollbar ---------- */
+@media (min-width: 900px) {
+  /* Höhe: Bildschirm minus Kopfzeile, Abstand oben und unten (je 40px) und Label „Inhalt“ */
+  .rt-toc-tight ol { position: relative; max-height: calc(100svh - var(--head) - 80px - 34px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-right: 10px; }
+  .rt-toc-tight a { min-height: 0; padding: 7px 0; grid-template-columns: 30px 1fr; font-size: 14px; line-height: 1.35; }
+  .rt-toc-tight a span { font-size: 15px; }
+}
+
+/* ---------- Konzept 2 · Zwei Spalten über dem Text ---------- */
+.rt-wide { max-width: 920px; }
+.rt-toc-cols { margin-bottom: clamp(56px, 7vw, 96px); }
+@media (min-width: 900px) {
+  /* 18 Abschnitte, 9 pro Spalte, die Zeilen stehen auf gleicher Höhe */
+  .rt-toc-cols ol { display: grid; grid-auto-flow: column; grid-template-rows: repeat(9, auto); column-gap: clamp(40px, 5vw, 72px); }
+  .rt-toc-cols li:nth-child(9) a { border-bottom: 1px solid var(--line); }
+}
+
+/* ---------- Konzept 3 · Kapitel ---------- */
+.rt-toc-ch li:last-child a { border-bottom: 0; }
+.rt-toc-ch > ol { border-bottom: 1px solid var(--line); }
+.rt-toc-ch ol ol { display: none; padding: 0 0 12px 48px; }
+.rt-toc-ch ol ol a { min-height: 0; padding: 5px 0; border: 0; grid-template-columns: 28px 1fr; font-size: 14px; line-height: 1.35; }
+.rt-toc-ch ol ol a span { font-size: 14px; }
+/* Das Kapitel, in dem gerade gelesen wird, ist dunkel und zeigt seine Abschnitte */
+.rt-ch:has([aria-current="true"]) > a { color: var(--fg); }
+.rt-ch:has([aria-current="true"]) > ol { display: block; }
+.rt-chapter { display: flex; flex-direction: column; scroll-margin-top: calc(var(--head) + 40px); }
+.rt-chapter + .rt-chapter { margin-top: 48px; padding-top: 72px; border-top: 1px solid var(--line); }
+.rt-ch-head { margin-bottom: 32px; }
+
+/* ---------- Vergleichsseite ---------- */
+.rt-cmp { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 clamp(28px, 4vw, 64px); }
+@media (min-width: 900px) { .rt-cmp { grid-template-columns: repeat(3, 1fr); } }
+.rt-cmp a { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 32px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.rt-cmp .num { font: var(--hw) clamp(44px, 4.4vw, 60px)/1 var(--serif); color: var(--accent); }
+.rt-cmp strong { font: var(--hw) clamp(22px, 2vw, 26px)/1.2 var(--serif); color: var(--fg); }
+.rt-cmp .link { margin-top: auto; }
+.rt-cmp a:hover strong { color: var(--accent); }

@@ -1505,7 +1505,7 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 }
 
 /* =====================================================================
-   Rechtliches (Impressum, später Datenschutz) · freigegeben am 19.12.2026
+   Rechtliches (Impressum, Datenschutz) · freigegeben am 19.12.2026
    Kopf mit Visitenkarte, darunter Inhaltsverzeichnis und Text. Kein Abschluss vor dem Footer.
    Entwürfe in design/konzepte/rechtliches/ (gewählt: Konzept 3). Klassen beginnen mit rt-.
    ===================================================================== */
@@ -1549,3 +1549,24 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 .rt-title { font: var(--hw) clamp(22px, 2vw, 26px)/1.2 var(--serif); color: var(--fg); }
 .rt-title span { color: var(--accent); margin-right: 14px; }
 .rt-text { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+/* Datenschutz (freigegeben am 19.12.2026, Konzept 3 aus design/konzepte/datenschutz/):
+   Zwischenüberschriften als kleines Label, Listen mit feinen Linien, fette Stichwörter, Hinweis auf den Generator */
+.rt-text strong { font-weight: 600; color: var(--fg); }
+.rt-sub { margin-top: 12px; }
+.rt-list { list-style: none; margin: 0; padding: 0; }
+.rt-list li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--text); }
+.rt-list li:last-child { border-bottom: 1px solid var(--line); }
+.rt-gen { margin-top: 56px; font-size: 14px; color: var(--muted); }
+/* Verzeichnis mit Kapiteln: Das Kapitel, in dem gerade gelesen wird, ist dunkel und zeigt seine Abschnitte.
+   Hervorheben macht website.js (aria-current), das Aufklappen nur CSS. Am Handy stehen nur die Kapitel da. */
+.rt-toc-ch li:last-child a { border-bottom: 0; }
+.rt-toc-ch > ol { border-bottom: 1px solid var(--line); }
+.rt-toc-ch ol ol { display: none; padding: 0 0 12px 48px; }
+.rt-toc-ch ol ol a { min-height: 0; padding: 5px 0; border: 0; grid-template-columns: 28px 1fr; font-size: 14px; line-height: 1.35; }
+.rt-toc-ch ol ol a span { font-size: 14px; }
+.rt-ch:has([aria-current="true"]) > a { color: var(--fg); }
+.rt-ch:has([aria-current="true"]) > ol { display: block; }
+/* Im Text beginnt jedes Kapitel mit einem Label (.kicker), dazwischen mehr Luft und eine Linie */
+.rt-chapter { display: flex; flex-direction: column; scroll-margin-top: calc(var(--head) + 40px); }
+.rt-chapter + .rt-chapter { margin-top: 48px; padding-top: 72px; border-top: 1px solid var(--line); }
+.rt-ch-head { margin-bottom: 32px; }
