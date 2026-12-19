@@ -886,7 +886,7 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 /* ---------- Hero: Text links, Anmeldung rechts direkt auf der Fläche, getrennt durch eine feine Linie ---------- */
 .gd-hero { padding-block: clamp(24px, 3.5svh, 72px); }
 .gd-hero-grid { display: grid; gap: 56px; align-items: center; }
-.gd-hero .hero-text { padding-block: 0; max-width: 720px; gap: clamp(16px, 2.8svh, 30px); }
+.gd-hero .hero-text { margin-top: 0; padding-block: 0; max-width: 720px; gap: clamp(16px, 2.8svh, 30px); }
 .gd-hero .h-hero { font-size: clamp(40px, min(4.8vw, 7.4svh), 84px); }
 .gd-hero .lead { max-width: 620px; }
 @media (min-width: 900px) {
@@ -921,11 +921,6 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 .gd-form .btn { align-self: stretch; justify-content: center; }
 .gd-note { font-size: 13px; color: var(--muted); }
 /* nach dem Absenden: kurze Nachricht an Stelle des Formulars */
-.gd-done { display: flex; flex-direction: column; gap: 14px; }
-.gd-done[hidden] { display: none; }
-.gd-done p:first-child { font: var(--hw) clamp(28px, 2.6vw, 40px)/1.1 var(--serif); color: var(--fg); }
-.gd-done p:first-child i { color: var(--accent); }
-.gd-signup.is-sent .gd-done { animation: enter .7s var(--ease) both; }
 /* auf hellen Flächen eine dunkle Linie unter den Feldern */
 .s-but .gd-field input, .s-egg .gd-field input { --line-in: rgba(45, 19, 48, .4); }
 
@@ -1596,4 +1591,20 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
   .nf-ways .um-kennen li { padding-block: clamp(18px, 3.4svh, 32px); gap: clamp(8px, 1.4svh, 12px); }
   .nf-ways .um-kennen strong { font-size: clamp(22px, min(2.2vw, 3.6svh), 30px); }
   .nf-ways .um-kennen p:not(.tag) { font-size: clamp(15px, 2.1svh, 17px); line-height: 1.65; }
+}
+
+/* =====================================================================
+   Anmeldung · freigegeben am 19.12.2026
+   Vier Seiten rund um die Anmeldung, nicht im Menü, noindex: postfach.html (Guide und Events),
+   bestaetigt.html (Guide), dabei.html (Events), abgemeldet.html (alle). Jede ist ein Hero mit Foto
+   wie die Startseite. Nur bestaetigt.html nutzt den Guide-Hero mit Notebook, Tablet und Papier.
+   Entwürfe in design/konzepte/anmeldung/ (gewählt: Konzept 3, Persönlich). Klassen beginnen mit an-.
+   ===================================================================== */
+/* Bestätigt: Notebook, Tablet und Papier rechts so groß wie die Spalte, nicht nur so groß wie im Guide-Hero */
+.an-show .gd-show { justify-self: center; }
+@media (min-width: 900px) {
+  .an-show .gd-show { width: 100%; justify-self: end; }
+  .an-show { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(40px, 4.4vw, 80px); }
+  /* Überschrift höchstens 66px, damit „Dein Guide ist da.“ auch auf großen Bildschirmen in einer Zeile bleibt */
+  .an-show .h-hero { font-size: clamp(40px, min(4.8vw, 7.4svh), 66px); }
 }

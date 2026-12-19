@@ -1,6 +1,6 @@
 # DESIGN.md · Designsystem der Website Katharina Niesche
 
-Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026, Impressum, Datenschutz und die 404-Seite seit 19.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
+Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weiteren Seiten. Die Neubau-Seite ist seit 04.12.2026 fertig, die Umbau-Seite ist am selben Tag aus ihr entstanden und ebenfalls fertig. Die Über-mich-Seite ist seit 05.12.2026 fertig, die Veranstaltungsseite seit 16.12.2026, Impressum, Datenschutz, die 404-Seite und die Seiten rund um die Anmeldung seit 19.12.2026. Jede neue Seite soll genau so aussehen und sich genau so anfühlen. Was hier nicht steht, wird nicht erfunden, sondern erst mit Katharina geklärt.
 
 ## 0. Wo alles liegt
 
@@ -15,6 +15,11 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/impressum.html` | Impressum (fertig seit 19.12.2026). Kopf mit Visitenkarte, darunter Inhaltsverzeichnis und Text. Vorlage auch für die Datenschutzerklärung, siehe Bausteine der Seiten unter Rechtliches. |
 | `design/website/datenschutz.html` | Datenschutzerklärung (fertig seit 19.12.2026). Aufbau wie das Impressum, das Verzeichnis ist in fünf Kapitel gegliedert. Der Text ist der alte Wix-Text in Ich- und Du-Form und wird vor dem Launch neu erstellt (`docs/plan.md`, Phase 5). |
 | `design/website/404.html` | Seite für Adressen, die es nicht gibt (fertig seit 19.12.2026). Kopf und drei Wege weiter auf einem Bildschirm, siehe Bausteine der 404-Seite. |
+| `design/website/postfach.html` | „Schau in dein Postfach“ nach dem Absenden eines Formulars (fertig seit 19.12.2026). Gilt für Guide und Events. Siehe Bausteine der Anmeldeseiten. |
+| `design/website/bestaetigt.html` | „Bestätigt, dein Guide ist da“ nach dem Klick in der Bestätigungsmail, mit Download und leisem Link zum Infocall (fertig seit 19.12.2026). |
+| `design/website/dabei.html` | „Du bist dabei“, die Bestätigt-Seite für die Event-News (fertig seit 19.12.2026). |
+| `design/website/abgemeldet.html` | „Du bist abgemeldet“ nach dem Abmelde-Link in einer Mail (fertig seit 19.12.2026). Gilt für alle. |
+| `design/website/downloads/` | Der Guide als PDF (`warum-ich-dir-folge-und-buche.pdf`, Kopie von `design/guide-pdf/runde3/rot.pdf`). |
 | `design/website/linktree.html` | Linktree für die Instagram-Bio (fertig seit 16.12.2026). Eigenes Layout ohne Kopfzeile und Footer, siehe Bausteine des Linktree. |
 | `design/website/vorlage.html` | Leere Seite mit Kopfzeile, drei Beispielabschnitten und Footer. Startpunkt für jede neue Seite. |
 | `design/website/assets/tokens.css` | Einzige Quelle für Farben, Schriften, Abstände und die Bewegungskurve. |
@@ -265,7 +270,7 @@ Einzige Ausnahme von der Regel ohne helle Boxen. Drei Karten nebeneinander auf B
 
 ### Abschluss
 
-Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter der Button. Steht auf jeder Seite direkt vor dem Footer. Ausnahme sind die Seiten unter Rechtliches (Impressum, Datenschutz) und die 404-Seite, sie haben keinen Abschluss.
+Butter-Fläche, zentriert, große H2, optional ein Absatz `.promise`, darunter der Button. Steht auf jeder Seite direkt vor dem Footer. Ausnahme sind die Seiten unter Rechtliches (Impressum, Datenschutz), die 404-Seite und die Anmeldeseiten, sie haben keinen Abschluss.
 
 ```html
 <section class="section s s-but">
@@ -323,6 +328,7 @@ Freigegeben am 09.12.2026. Markup in `design/website/guide.html`, Styles in den 
 - **Fünf Fragen** `.gq` mit `data-gq`: links Überschrift und Hinweis, rechts Story-Balken, eine Frage nach der anderen mit „Ja, genau“ und „Eher nicht“. Nach jeder Antwort kommt eine Rückmeldung `.gq-fb` (Satz in Gloock, kurzer Impuls, Link „Nächste Frage“), am Ende das Ergebnis mit Button. Die Antworten bleiben auf der Seite.
 - **Warum von mir** `.gd-why`: wie `.ich-story`, unten ein Satz in Gloock (`.gd-later`, letzter Teil in Akzentfarbe) und ein Button zum Strategie-Infocall.
 - **Abschluss** `.gd-closing`: Fläche `s-but`, große Überschrift, Versprechen in zwei Zeilen (`.promise-lines`), „Das bekommst du“ als `.gd-points` (`.gd-get`), dann das Formular.
+- **Nach dem Absenden** (seit 19.12.2026): Jedes Formular `.gd-signup[data-signup]` führt auf `postfach.html`, auch das auf der Veranstaltungsseite. Die frühere Nachricht im Formular („Fast geschafft“) gibt es nicht mehr. Name und E-Mail kommen nicht in die Adresse, gemerkt wird nur, von welchem Formular man kam (für „Vertippt?“). Verschickt wird noch nichts, das kommt mit dem Newsletter-Tool in Phase 4.
 
 ### Bausteine der Veranstaltungsseite
 
@@ -374,6 +380,16 @@ Freigegeben am 19.12.2026. Markup in `design/website/404.html`, Styles im Teil �
 - **Wege weiter** `.nf-ways`: Fläche `s-egg`, darin `.um-kennen` mit drei Spalten (1:1 Mentoring, Free Guide, Über mich), jeweils Label, Name in Gloock, ein Satz und ein Textlink. Die Links stehen in allen Spalten auf einer Linie. Die Eierschale füllt den Rest des Bildschirms, die Wege stehen darin mittig.
 - **Ohne Abschluss**, von Katharina so entschieden. Auf die Wege folgt direkt der Footer.
 - Die Seite hat `<meta name="robots" content="noindex">`.
+
+### Bausteine der Anmeldeseiten
+
+Freigegeben am 19.12.2026. Vier Seiten: `postfach.html`, `bestaetigt.html`, `dabei.html`, `abgemeldet.html`. Sie stehen nicht im Menü und haben `<meta name="robots" content="noindex">`. Kopfzeile und Footer wie überall. Styles im Teil „Anmeldung“ am Ende von `website.css`, Klassen beginnen mit `an-`. Die Entwürfe liegen in `design/konzepte/anmeldung/` (gewählt wurde Konzept 3, Persönlich, mit kleinem Infocall-Hinweis statt eigenem Abschnitt).
+
+- **Postfach, Dabei, Abgemeldet** nutzen den Hero der Startseite `.hero` mit Foto, Label, H1 in drei Zeilen (letzte in Akzentfarbe), Einleitung, Button oder Textlink und darunter eine leise Zeile `.gd-note`. Fotos: Laptop und Eiskaffee (Postfach, Platzhalter bis zum Shooting), Workshop lachend (Dabei), lila Jacke (Abgemeldet). Ohne Abschluss.
+- **Postfach**: sagt, dass die Mail von Katharina Niesche kommt und meist in ein, zwei Minuten da ist, und dass ein Klick auf den Button darin die Adresse bestätigt. Kein Button, nur der leise Link „Vertippt? Nochmal eintragen“ `[data-back]`, der zurück zu dem Formular führt, von dem man kam (ohne Herkunft: Guide-Seite). Darunter der Hinweis auf Spam und Werbung.
+- **Bestätigt** nutzt den Guide-Hero `.gd-hero` mit `.an-show`: links Label, H1 „Bestätigt. *Dein Guide ist da.*“, Text, Button „Guide herunterladen“ (lädt das PDF aus `downloads/`), daneben der leise Link „Lieber zu zweit? Infocall buchen“ und die Zeile „PDF zum Ausfüllen · 38 Seiten · 1,4 MB“. Rechts der Guide auf Notebook, Tablet und Papier `.gd-show`, ab 900px so breit wie die Spalte (Text zu Bild 1 zu 1,2, H1 höchstens 66px). Unter 900px steht das Bild unter dem Text. Ohne Abschluss, der Infocall ist bewusst nur ein Link.
+- **Dabei**: kein Infocall und kein Name eines Events. Button „Aktuelle Termine ansehen“ und Link zu Instagram.
+- **Abgemeldet**: kurz und freundlich, Button „Zur Website“, Link zu Instagram. Darunter „Aus Versehen geklickt?“ mit Links zum Formular für den Guide und für die Event-News.
 
 ### Footer
 
@@ -466,7 +482,14 @@ Die 404-Seite folgt dieser Reihenfolge:
 | Drei Wege weiter | `s-egg` |
 | Footer | `s-nacht` |
 
-Ausnahme zum Abschluss, von Katharina so entschieden: Impressum und Datenschutz sind reine Informationsseiten ohne Abschluss und ohne Button, auf den Text folgt direkt der Footer. Die 404-Seite hat ebenfalls keinen Abschluss, damit sie auf einen Bildschirm passt.
+Die Anmeldeseiten folgen dieser Reihenfolge:
+
+| Abschnitt | Fläche |
+|---|---|
+| Hero (mit Foto, auf Bestätigt mit dem Guide) | `s-aub` |
+| Footer | `s-nacht` |
+
+Ausnahme zum Abschluss, von Katharina so entschieden: Impressum und Datenschutz sind reine Informationsseiten ohne Abschluss und ohne Button, auf den Text folgt direkt der Footer. Die 404-Seite hat ebenfalls keinen Abschluss, damit sie auf einen Bildschirm passt. Die Anmeldeseiten haben auch keinen, sie sind kurze Zwischenstationen.
 
 Ausnahme zu Regel 5, von Katharina so entschieden: Der Ticket-Abschnitt steht auf Butter, weil das rote Ticket dort am stärksten leuchtet.
 
@@ -488,7 +511,7 @@ Regeln dafür:
 
 - Unter 1040px wird die Navigation zum Knopf `Menü`, das Menü klappt über die ganze Breite auf, der Infocall steht dort als Butter-Text statt als Button.
 - Unter 900px stehen alle `.split`-Spalten untereinander, Abschnitte füllen nicht mehr den ganzen Bildschirm (`.full` wirkt nicht), `.mirror` wird einspaltig, `.plan` zweispaltig ohne Linie, Über mich zeigt das Foto unter dem Text.
-- Unter 760px steht das Hero-Foto oben (60% der Bildschirmhöhe), der Text schiebt sich darüber, der Farbverlauf kommt von unten.
+- Unter 760px steht das Hero-Foto oben (60% der Bildschirmhöhe), der Text schiebt sich darüber, der Farbverlauf kommt von unten. Der Guide-Hero `.gd-hero` hat kein Foto, sein Text schiebt sich deshalb nicht nach oben und rutscht nicht unter die Kopfzeile (korrigiert am 19.12.2026).
 - Unter 1000px stehen die Wege-Karten untereinander und zeigen alle Inhalte. Im Selbstcheck steht die Rückmeldung direkt unter den Antworten und vor dem Weiter-Button.
 - Auf den Angebotsseiten gibt es unter 900px keine stehenden Bühnen. Karteikasten, Villa-Übergang und Darüberschieben werden zu normalen Abschnitten untereinander, das Telefon steht über dem Abschluss-Text. Bei reduzierter Bewegung bleiben Karteikasten und Darüberschieben ebenfalls normale Abschnitte, der Villa-Übergang springt ohne Tippen direkt um.
 - `.results` hat eine Spalte unter 700px, zwei bis 1100px, darüber drei. Der Footer hat unter 700px eine Spalte.

@@ -1,0 +1,91 @@
+/* Konzepte Anmeldung · Runde 1, 19.12.2026
+   Nur für die Entwürfe. Gewählt wurde Konzept 3, sein einziger Zusatz steht jetzt als Teil „Anmeldung“ in website.css.
+   Farben, Schriften und Abstände kommen nur aus tokens.css und den Flächenklassen. Klassen beginnen mit an-. */
+
+/* ---------- Konzept 1 · Ruhig: Abschluss-Layout auf Aubergine, H1 so groß wie die H2 im Abschluss (wie 404-Konzept 1) ---------- */
+.an-calm h1 { font: var(--hw) clamp(40px, 6vw, 80px)/1.02 var(--serif); color: var(--fg); max-width: 16ch; text-wrap: balance; }
+.an-calm h1 i { font-style: normal; color: var(--accent); }
+.an-calm .actions { justify-content: center; }
+.an-calm .an-small { max-width: 520px; font-size: 15px; color: var(--muted); }
+
+/* ---------- Konzept 3 · Persönlich: Bestätigt mit dem Guide auf Notebook, Tablet und Papier rechts ---------- */
+.an-show-grid { align-items: center; }
+.an-show-grid .gd-show { justify-self: center; }
+
+/* =====================================================================================================
+   Runde 2: Jede Seite ist genau ein Bildschirm unter der Kopfzeile, auch am Handy. Abstände und Schriften
+   wachsen mit der Bildschirmhöhe wie bei .fit. Der Footer liegt darunter.
+   ===================================================================================================== */
+.an-one { min-height: calc(100svh - var(--head)); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(20px, 4svh, 72px); }
+.an-one > .wrap { width: 100%; }
+.an-one .h2 { font-size: clamp(30px, min(4.4vw, 5.6svh), 60px); }
+.an-one .lead { font-size: clamp(15px, 2.1svh, 18px); line-height: 1.65; }
+.an-one .gd-note { margin: 0; }
+
+/* Rundes Porträt, gebaut wie das im Linktree: Ring in der Farbe der Fläche, feine Butter-Linie */
+.an-avatar { --size: clamp(56px, 9svh, 88px); flex: none; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; background: var(--pflaume); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--butter); }
+.an-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 9%; transform: scale(1.55); transform-origin: 45% 40%; }
+
+/* Schritte als Liste: Ziffer in Gloock, erledigte Schritte leise, der aktuelle mit „Jetzt“ */
+.an-steps { list-style: none; margin: 0; padding: 0; }
+.an-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 0 14px; padding: clamp(9px, 1.7svh, 18px) 0; border-top: 1px solid var(--line); }
+.an-steps li:last-child { border-bottom: 1px solid var(--line); }
+.an-steps .an-n { font: var(--hw) clamp(24px, 3.4svh, 32px)/1 var(--serif); color: var(--accent); }
+.an-steps strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: var(--hw) clamp(18px, 2.5svh, 23px)/1.2 var(--serif); color: var(--fg); }
+.an-steps p { margin: 4px 0 0; font-size: clamp(14px, 1.9svh, 16px); line-height: 1.55; }
+.an-steps .link { padding-top: 6px; }
+.an-steps .is-done :is(.an-n, strong, p) { color: var(--muted); }
+.an-steps .is-done .tag { color: var(--muted); }
+
+/* Fortschritt als Linie mit drei Punkten, gebaut wie die Schritte auf einer Linie (.plan) der Startseite */
+.an-track { position: relative; list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 520px; }
+.an-track::before, .an-track::after { content: ""; position: absolute; top: 9px; left: calc(100% / 6); height: 1px; }
+.an-track::before { right: calc(100% / 6); background: rgba(244, 227, 161, .25); }
+.an-track::after { width: calc(100% * 2 / 3 * var(--fill, 0)); background: var(--butter); }
+.an-track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font: 600 11px/1.3 var(--sans); letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+.an-track li::before { content: ""; width: 19px; height: 19px; border-radius: 50%; border: 1px solid var(--butter); background: var(--bg); }
+.an-track .is-done::before { background: var(--butter); }
+.an-track .is-now { color: var(--accent); }
+.an-track .is-now::before { box-shadow: 0 0 0 5px rgba(244, 227, 161, .16), 0 0 18px 4px rgba(244, 227, 161, .22); }
+
+/* ---------- Konzept 4 · Brief ---------- */
+.an-letter { display: grid; gap: clamp(20px, 3.4svh, 40px); align-items: center; }
+.an-note, .an-next { display: flex; flex-direction: column; gap: clamp(12px, 2.2svh, 24px); }
+.an-who { display: flex; align-items: center; gap: 20px; }
+.an-note .actions, .an-next .actions { margin: 0; }
+@media (min-width: 900px) {
+  .an-letter { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(48px, 6vw, 112px); }
+  .an-next { padding-left: clamp(32px, 4vw, 64px); border-left: 1px solid var(--line); }
+}
+
+/* ---------- Konzept 5 · Foto: Hero über einen Bildschirm, am Handy das Foto als Streifen ---------- */
+.an-photo.hero { min-height: calc(100svh - var(--head)); padding-block: 0; }
+.an-photo .hero-text { gap: clamp(14px, 2.6svh, 28px); padding-block: clamp(24px, 5svh, 64px); max-width: min(560px, 40vw); }
+.an-photo .an-track { max-width: 460px; }
+@media (max-width: 760px) {
+  .an-photo.hero { justify-content: flex-start; }
+  .an-photo .hero-photo { width: 100%; height: 30svh; }
+  .an-photo.hero::before { background: linear-gradient(180deg, rgba(45, 19, 48, 0) 12svh, rgba(45, 19, 48, .55) 22svh, var(--aubergine) 30svh); }
+  .an-photo .hero-text { max-width: none; margin-top: -7svh; padding-block: 0 24px; }
+  .an-photo .h2 { font-size: clamp(28px, 4.4svh, 40px); }
+}
+
+/* ---------- Konzept 6 · Mitte ---------- */
+.an-center { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.3svh, 26px); text-align: center; }
+.an-center .h2 { max-width: 18ch; }
+.an-center .lead { max-width: 600px; }
+.an-center .actions { justify-content: center; margin: 0; }
+.an-center .gd-note { max-width: 520px; }
+.an-call { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 560px; padding: clamp(12px, 2svh, 20px) clamp(18px, 2.6vw, 32px); border: 1px solid rgba(244, 227, 161, .55); }
+.an-call p { font-size: 15px; line-height: 1.55; }
+.an-call b { font-weight: 600; color: var(--fg); }
+.an-call .link { align-self: center; }
+@media (max-width: 899px) {
+  .an-letter .an-avatar { --size: 56px; }
+  .an-note, .an-next { gap: 12px; }
+  .an-steps li { padding: 8px 0; }
+  .an-steps .an-n { font-size: 24px; }
+  .an-steps strong { font-size: 19px; }
+  .an-steps p { margin-top: 2px; font-size: 14px; }
+  .an-steps .is-done p { display: none; }
+}

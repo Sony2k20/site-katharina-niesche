@@ -571,22 +571,24 @@ document.documentElement.classList.add('js');
 
 // Bausteine der Free-Guide-Seite. Jeder Teil läuft nur, wenn die Seite den Baustein hat. Beschreibung: DESIGN.md im Hauptordner.
 (() => {
-  // Anmeldung [data-signup]: Designvorlage. Nach dem Absenden erscheint die Nachricht, verschickt wird noch nichts.
-  // Die echte Anmeldung (Bestätigungsmail, Newsletter, Guide per Mail) kommt mit dem eigenen Backend.
+  // Anmeldung [data-signup]: Designvorlage. Nach dem Absenden geht es auf postfach.html, verschickt wird noch nichts.
+  // Die echte Anmeldung (Bestätigungsmail, Newsletter, Guide per Mail) kommt mit dem Newsletter-Tool in Phase 4.
+  // Name und Adresse landen nicht in der Adresse der Seite. Gemerkt wird nur, von welchem Formular du kamst.
   document.querySelectorAll('[data-signup]').forEach((box) => {
     const form = box.querySelector('form');
-    const done = box.querySelector('.gd-done');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = form.querySelector('[name="vorname"]').value.trim();
-      const hello = done.querySelector('[data-hello]');
-      if (hello) hello.textContent = name ? `Fast geschafft, ${name}.` : 'Fast geschafft.';
-      form.hidden = true;
-      done.hidden = false;
-      box.classList.add('is-sent');
-      done.querySelector('p').setAttribute('tabindex', '-1');
-      done.querySelector('p').focus({ preventScroll: true });
+      const section = box.closest('section[id]');
+      try { sessionStorage.setItem('signup-back', location.pathname.split('/').pop() + (section ? `#${section.id}` : '')); } catch (_) {}
+      location.href = 'postfach.html';
     });
+  });
+
+  // „Vertippt? Nochmal eintragen“ auf postfach.html [data-back]: zurück zu dem Formular, von dem du kamst.
+  document.querySelectorAll('[data-back]').forEach((a) => {
+    let back = null;
+    try { back = sessionStorage.getItem('signup-back'); } catch (_) {}
+    if (back && /^[\w-]+\.html(#[\w-]+)?$/.test(back)) a.href = back;
   });
 
   // Mini-Selbstcheck [data-gcheck]: mit jedem Haken wandert die Linie weiter, darunter steht die Tendenz.
