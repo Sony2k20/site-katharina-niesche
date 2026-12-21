@@ -27,11 +27,17 @@ Stand 04.12.2026. Die Startseite ist fertig und gilt als Vorlage für alle weite
 | `design/website/assets/website.js` | Gemeinsames Verhalten: Handy-Menü, Aufklappmenü, Einblenden beim Scrollen, Pause für das Laufband, Aufleuchten der Brand-Villa. Dazu die Bausteine der Angebotsseiten (Scroll-Bühnen, Fragen, Waage, Telefon), die nur laufen, wenn eine Seite sie hat. |
 | `design/website/assets/selbstcheck.js` | Der Selbstcheck mit allen Fragen und Rückmeldungen (nur Startseite). |
 | `design/website/img/` | Fotos von Katharina, Retreat-Foto und Podcast-Cover. |
+| `design/website/icons/` | Favicon aus dem Monogramm (seit 21.12.2026): Burgundy-Fläche, Monogramm KN mit feiner Linie in Creme. Die feine Linie bleibt in jeder Größe so fein wie im Monogramm (Katharinas Wahl, die kräftigere Fassung wirkte zu gequetscht). 16, 32 und 48 Pixel für den Browser-Tab, `apple-touch-icon.png` (180) für den Handy-Homescreen und `icon-512.png` für alles Große. Erzeugt mit `design/konzepte/wortmarke/favicon.html`. |
 
-Jede Seite lädt im `<head>` genau diese vier Zeilen und sonst kein eigenes CSS:
+Jede Seite lädt im `<head>` genau diese Zeilen und sonst kein eigenes CSS:
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@1,300&text=Katharina&display=block">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/website.css">
 <script src="assets/website.js" defer></script>
@@ -89,6 +95,8 @@ Jeder Abschnitt bekommt `class="s s-…"`. Die Fläche setzt Hintergrund, Textfa
 
 Zwei Schriften, beide von Google Fonts. Gloock für Überschriften, Zahlen und Zitate (`var(--serif)`), immer im Gewicht 400. Poppins für Fließtext, Labels, Buttons und Navigation (`var(--sans)`), in 300, 400 und 600.
 
+Eine dritte Schrift gibt es nur in der Wortmarke: Noto Serif Display kursiv 300 für „Katharina“. Sie wird nur mit genau diesen Buchstaben geladen (`text=Katharina`) und kommt sonst nirgends vor.
+
 Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorgehoben und erscheint dann aufrecht in der Akzentfarbe. Das ist das typische Muster jeder Überschrift. Erster Teil in Überschriftenfarbe, zweiter Teil in Akzentfarbe.
 
 ```html
@@ -115,8 +123,6 @@ Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorg
 | Button | `.btn` | Poppins 600 | 12px | 1 | 2.2px | Großbuchstaben |
 | Textlink | `.link` | Poppins 600 | 12px | 1.2 | 2.2px | Großbuchstaben, Akzentfarbe |
 | Navigation | `.nav a` | Poppins 400 | 14px | 1 | 1.2px | Großbuchstaben, Sand |
-| Logo | `.logo` | Gloock 400 | 24px | 1 | .5px | Creme |
-| Footer-Name | `.footer-name` | Gloock 400 | `clamp(40px, 4.6vw, 60px)` | 1 | normal | Butter |
 
 Überschriften haben `text-wrap: balance`, Absätze `text-wrap: pretty`. Keine Unterstreichungen außer der feinen Linie unter Textlinks.
 
@@ -143,19 +149,30 @@ Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorg
 
 ### Kopfzeile
 
-Fest oben (sticky), Aubergine, 84px hoch, feine Butter-Linie darunter. Logo links in Gloock, rechts die Navigation in Großbuchstaben. Der letzte Punkt `Infocall` ist ein Butter-Button (`.cta`). Unter 1040px wird daraus der Knopf `Menü` mit drei Strichen, das Menü klappt als Liste mit feinen Linien darunter auf.
+Fest oben (sticky), Aubergine, 84px hoch, feine Butter-Linie darunter. Links die Wortmarke (siehe unten), rechts die Navigation in Großbuchstaben. Der letzte Punkt `Infocall` ist ein Butter-Button (`.cta`). Unter 1040px wird daraus der Knopf `Menü` mit drei Strichen, das Menü klappt als Liste mit feinen Linien darunter auf.
 
 **Aufklappmenü** (`.nav-drop`, freigegeben am 02.12.2026). „1:1 Mentoring“ (seit 04.12.2026, vorher „Business is Calling“) ist ein Knopf und führt selbst nirgendwohin. Er öffnet bei Maus darüber, Klick oder Tastatur ein Feld mit Neubau und Umbau, Escape oder ein Klick daneben schließt es. Das Feld ist Aubergine mit feiner Butter-Linie als Rand, also keine helle Box. Jeder Eintrag zeigt den Namen („Business is Calling Neubau“, „Business is Calling Umbau“) im Stil der Navigation und darunter einen kurzen Satz in der leisen Farbe (Poppins 300, 14px), getrennt durch eine feine Linie. Die Sätze sortieren nach dem Startpunkt: „Ready, dein Coaching-Business zu starten?“ und „Ready, dein bestehendes Business zu schärfen?“. Das Feld ist 400px breit, damit jeder Satz in eine Zeile passt. Unter 1040px steht „1:1 Mentoring“ als Überschrift im Handy-Menü, Neubau und Umbau stehen eingerückt darunter und sind immer offen. Der Button rechts heißt „Strategie-Infocall“.
 
 ```html
 <header class="header">
   <div class="wrap">
-    <a class="logo" href="index.html">Katharina Niesche</a>
+    <a class="logo" href="index.html"><svg class="wordmark" …>…</svg></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menü</button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation"><div class="nav-drop"><button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-angebote">Business is Calling</button><div class="nav-drop-panel" id="nav-angebote"><a href="neubau.html">Neubau · 6 Monate<small>Du startest ganz neu.</small></a><a href="index.html#wege">Umbau · 4 Monate<small>Dein Angebot steht. Jetzt schärfen wir es für zahlende Kunden.</small></a></div></div><a href="#">Free Guide</a><a href="#">Über mich</a><a href="#">Veranstaltungen</a><a class="cta" href="#">Infocall</a></nav>
   </div>
 </header>
 ```
+
+### Wortmarke
+
+Seit 21.12.2026 steht in Kopfzeile und Footer die Wortmarke 8i aus `design/konzepte/wortmarke/` (Runde 6) als SVG direkt im HTML (`.wordmark`): „Katharina“ in Noto Serif Display kursiv, darunter rechtsbündig NIESCHE in Gloock, links davon eine feine Butter-Linie (`.wordmark-line`) auf Höhe der Oberkante von NIESCHE und BUSINESS MENTORIN in Poppins 400 auf derselben Grundlinie wie NIESCHE. Linie und Unterzeile sind genau so breit wie der Platz links von NIESCHE. Farben (gewählt am 21.12.2026, Fassung 3 aus `design/konzepte/kopfzeile/`): „Katharina“ (`.wordmark-vorname`) und die Linie in Butter, NIESCHE und BUSINESS MENTORIN in Sand wie die Menüpunkte. Das wirkt weicher als Creme, das neben dem Menü zu hart war. Kopfzeile bleibt Aubergine, Footer Nacht. Das vollständige SVG steht in `vorlage.html` und ist auf jeder Seite gleich, an den Zahlen darin wird nichts geändert.
+
+| Ort | Klasse | Breite |
+|---|---|---|
+| Kopfzeile | `.logo .wordmark` | 212px, bis 760px Breite 196px |
+| Footer | `.footer-mark .wordmark` | `clamp(260px, 32vw, 420px)` |
+
+Die Unterzeile bleibt auch in der Kopfzeile stehen. Ohne sie hängt die Linie allein über NIESCHE.
 
 ### Hero
 
@@ -393,7 +410,7 @@ Freigegeben am 19.12.2026. Vier Seiten: `postfach.html`, `bestaetigt.html`, `dab
 
 ### Footer
 
-Nacht-Fläche. Oben groß der Name in Butter, rechts daneben das Label, darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
+Nacht-Fläche. Oben groß die Wortmarke (`.footer-mark`), darunter eine feine Linie und drei Spalten (Seiten, Social Media, Rechtliches) mit leisen Links, die bei Hover Butter werden. Markup in `vorlage.html`, auf jeder Seite gleich.
 
 ### Bewegung
 

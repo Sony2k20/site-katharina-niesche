@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopfzeile und Footer · Wortmarke im Vergleich · Katharina Niesche</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="../../website/icons/favicon-32.png">
+<link rel="stylesheet" href="../../website/assets/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: var(--nacht); color: var(--sand); font: 300 14px/1.5 var(--sans); }
+  .bar { flex: none; padding: 16px 24px 14px; border-bottom: 1px solid var(--line); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 12px; }
+  h1 { margin: 0; font: 400 26px/1.1 var(--serif); color: var(--creme); }
+  h1 i { font-style: normal; color: var(--butter); }
+  .hint { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .lbl { font: 600 11px/1 var(--sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--butter); margin-right: 6px; min-width: 64px; }
+  button { font: 400 13px/1 var(--sans); color: var(--sand); background: none; border: 1px solid var(--line-strong); padding: 9px 13px; cursor: pointer; }
+  button:hover { border-color: var(--butter); }
+  button[aria-pressed="true"] { background: var(--butter); color: var(--aubergine); border-color: var(--butter); font-weight: 600; }
+  .v b { font-weight: 600; margin-right: 6px; }
+  .sw { display: inline-block; width: 11px; height: 11px; margin-left: 3px; vertical-align: -1px; border: 1px solid rgba(244,227,161,.35); }
+  .desc { margin: 12px 0 0; font-size: 15px; color: var(--creme); }
+  .desc span { color: var(--muted); }
+  .stage { flex: 1; min-height: 0; overflow: hidden; display: flex; justify-content: center; background: #140716; }
+  .frame { transform-origin: top center; }
+  iframe { display: block; border: 0; background: var(--aubergine); }
+  .mobile .frame { margin-top: 16px; box-shadow: 0 0 0 1px var(--line-strong); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="top">
+    <h1>Wortmarke in Kopfzeile und Footer. <i>Acht Fassungen.</i></h1>
+    <span class="hint">Pfeiltasten ← → wechseln die Fassung · Kopfzeile und Footer zeigen immer dieselbe Fassung</span>
+  </div>
+  <div class="row" id="variants"><span class="lbl">Fassung</span></div>
+  <div class="row" id="sizes"><span class="lbl">Größe</span></div>
+  <div class="row"><span class="lbl">Ansicht</span>
+    <button data-view="desk" aria-pressed="true">Computer</button><button data-view="mobile">Handy</button>
+    <span style="width:16px"></span>
+    <button data-jump="top">Nach oben</button><button data-jump="footer">Zum Footer</button>
+  </div>
+  <p class="desc" id="desc"></p>
+</div>
+<div class="stage" id="stage"><div class="frame" id="frame"><iframe id="page" src="../../website/index.html" title="Startseite"></iframe></div></div>
+
+<script>
+// Farben nur aus tokens.css
+const C = { aub: '#2D1330', bur: '#5E1328', nacht: '#1F0B21', butter: '#F4E3A1', sand: '#F7EBC4', creme: '#FBF4E6' };
+const NAMES = { aub: 'Aubergine', bur: 'Burgundy', nacht: 'Nacht', butter: 'Butter', sand: 'Sand', creme: 'Creme' };
+// k = Katharina, n = NIESCHE, s = BUSINESS MENTORIN, l = Linie
+const V = [
+  { name: 'Wie jetzt', size: 212, head: 'aub', foot: 'nacht', mark: { k: 'creme', n: 'creme', s: 'creme', l: 'butter' },
+    text: 'Der heutige Stand zum Vergleich. Wortmarke in Creme, kühler und heller als die Menüpunkte daneben.' },
+  { name: 'Wie das Menü', size: 196, head: 'aub', foot: 'nacht', mark: { k: 'sand', n: 'sand', s: 'sand', l: 'butter' },
+    text: 'Wortmarke in Sand, genau der Ton der Menüpunkte. Alles oben spricht dieselbe Farbe, die Wortmarke springt nicht mehr heraus.' },
+  { name: 'Katharina Butter', size: 196, head: 'aub', foot: 'nacht', mark: { k: 'butter', n: 'sand', s: 'sand', l: 'butter' },
+    text: 'Katharina in Butter wie Linie und Button, NIESCHE und Unterzeile in Sand. Der Vorname wird warm und persönlich.' },
+  { name: 'Ganz Butter', size: 196, head: 'aub', foot: 'nacht', mark: { k: 'butter', n: 'butter', s: 'butter', l: 'butter' },
+    text: 'Die ganze Wortmarke in Butter, wie früher der Name im Footer. Am weichsten auf Aubergine.' },
+  { name: 'Burgundy', size: 196, head: 'bur', foot: 'bur', mark: { k: 'creme', n: 'creme', s: 'creme', l: 'butter' },
+    text: 'Kopfzeile und Footer in Burgundy, wie das Favicon. Die Seite wird oben und unten von derselben Farbe eingerahmt.' },
+  { name: 'Burgundy mit Butter', size: 196, head: 'bur', foot: 'bur', mark: { k: 'butter', n: 'sand', s: 'sand', l: 'butter' },
+    text: 'Burgundy oben und unten, Katharina in Butter, NIESCHE und Unterzeile in Sand.' },
+  { name: 'Oben Burgundy, unten Nacht', size: 196, head: 'bur', foot: 'nacht', mark: { k: 'sand', n: 'sand', s: 'sand', l: 'butter' },
+    text: 'Kopfzeile Burgundy, Footer bleibt im dunklen Lila. Wortmarke in Sand wie das Menü.' },
+  { name: 'Klein und leise', size: 168, head: 'aub', foot: 'nacht', mark: { k: 'butter', n: 'sand', s: 'sand', l: 'butter' },
+    text: 'Wie Fassung 3, aber oben deutlich kleiner. Die Kopfzeile tritt zurück, der Hero bekommt die Bühne.' },
+];
+const SIZES = [212, 196, 180, 168, 152];
+let cur = 0, size = null, view = 'desk', jump = 'top';
+
+function css(v, px) {
+  const m = v.mark, hb = C[v.head], fb = C[v.foot];
+  const fill = (sel) => `${sel} .wordmark text:nth-of-type(1){fill:${C[m.k]}}${sel} .wordmark text:nth-of-type(2){fill:${C[m.n]}}${sel} .wordmark text:nth-of-type(3){fill:${C[m.s]}}${sel} .wordmark-line{stroke:${C[m.l]}}`;
+  return `.header{background:${hb}}@media(min-width:1041px){.header .nav-drop-panel{background:${hb}}}@media(max-width:1040px){.header .nav{background:${hb}}}`
+    + `.logo .wordmark{width:${px}px}` + fill('.logo') + fill('.footer-mark')
+    + `.footer.s{--bg:${fb};background:${fb}}`;
+}
+function apply() {
+  const v = V[cur], px = size || v.size, doc = document.getElementById('page').contentDocument;
+  if (doc && doc.head) {
+    let st = doc.getElementById('kopfzeile-variante');
+    if (!st) { st = doc.createElement('style'); st.id = 'kopfzeile-variante'; doc.head.append(st); }
+    st.textContent = css(v, px);
+  }
+  document.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === cur));
+  document.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.size === px));
+  const m = v.mark;
+  document.getElementById('desc').innerHTML = `${cur + 1} · ${v.name}. <span>${v.text} Kopfzeile ${NAMES[v.head]}, Footer ${NAMES[v.foot]}, Wortmarke oben ${px} px breit.</span>`;
+}
+function layout() {
+  const stage = document.getElementById('stage'), frame = document.getElementById('frame'), ifr = document.getElementById('page');
+  const W = view === 'mobile' ? 390 : 1440, H = view === 'mobile' ? 844 : 900;
+  const sc = Math.min(1, (stage.clientWidth - (view === 'mobile' ? 0 : 0)) / W, view === 'mobile' ? (stage.clientHeight - 32) / H : 9);
+  ifr.style.width = W + 'px';
+  ifr.style.height = (view === 'mobile' ? H : stage.clientHeight / sc) + 'px';
+  frame.style.transform = `scale(${sc})`;
+  frame.style.width = W + 'px';
+  frame.style.marginLeft = frame.style.marginRight = `${-(W - W * sc) / 2}px`;
+  stage.classList.toggle('mobile', view === 'mobile');
+}
+function scrollTo(where) {
+  const w = document.getElementById('page').contentWindow; if (!w) return;
+  const f = w.document.querySelector('.footer');
+  w.scrollTo({ top: where === 'footer' && f ? f.offsetTop : 0, behavior: 'instant' });
+}
+
+const vr = document.getElementById('variants');
+V.forEach((v, i) => {
+  const b = document.createElement('button'); b.className = 'v'; b.dataset.v = i;
+  b.innerHTML = `<b>${i + 1}</b>${v.name}<span class="sw" style="background:${C[v.head]}"></span><span class="sw" style="background:${C[v.mark.k]}"></span>`;
+  b.onclick = () => { cur = i; size = null; apply(); }; vr.append(b);
+});
+const sr = document.getElementById('sizes');
+SIZES.forEach((px) => { const b = document.createElement('button'); b.dataset.size = px; b.textContent = px + ' px' + (px === 212 ? ' (jetzt)' : ''); b.onclick = () => { size = px; apply(); }; sr.append(b); });
+document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => {
+  view = b.dataset.view; document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b)); layout();
+  setTimeout(() => scrollTo(jump), 150);
+});
+document.querySelectorAll('[data-jump]').forEach((b) => b.onclick = () => { jump = b.dataset.jump; scrollTo(jump); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { cur = (cur + 1) % V.length; size = null; apply(); }
+  if (e.key === 'ArrowLeft') { cur = (cur + V.length - 1) % V.length; size = null; apply(); }
+});
+document.getElementById('page').addEventListener('load', () => { apply(); scrollTo(jump); });
+addEventListener('resize', layout);
+layout(); apply();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortmarke · Runde 4 · Katharina Niesche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&family=Noto+Serif+Display:ital,wght@1,300&display=swap">
+<style>
+  :root { --aub: #2D1330; --pflaume: #3B1940; --bur: #5E1328; --butter: #F4E3A1; --sand: #F7EBC4; --creme: #FBF4E6; --egg: #F1E8D8; --nacht: #1F0B21; --muted: #D2BFCA; --line: rgba(244, 227, 161, .22); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--aub); color: var(--sand); font: 300 16px/1.7 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { margin: 0; font: 400 1em/1.05 'Gloock', Georgia, serif; color: var(--creme); text-wrap: balance; }
+  h1 i, h2 i { font-style: normal; color: var(--butter); }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: var(--butter); }
+  figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+  figcaption, .cap { font: 600 11px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+  .wrap { max-width: 1440px; margin-inline: auto; padding: clamp(48px, 6vw, 96px) clamp(20px, 5.6vw, 80px); }
+  .kicker { display: flex; align-items: center; gap: 16px; font: 600 12px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--butter); }
+  .kicker::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+  .head { display: grid; gap: 20px; max-width: 900px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .head h1 { font-size: clamp(36px, 4.8vw, 66px); }
+  .head h2 { font-size: clamp(32px, 3.6vw, 50px); }
+  .lead { font-size: 18px; }
+  .muted { color: var(--muted); font-size: 15px; }
+
+  .fv-sec { padding: 48px 0 72px; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+  .c { display: grid; gap: 28px; }
+  @media (min-width: 1000px) { .c { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; } }
+  .c-text { display: flex; flex-direction: column; gap: 14px; }
+  .num { font: 400 clamp(44px, 4.4vw, 60px)/1 'Gloock', serif; color: var(--butter); }
+  .c h2 { font-size: clamp(28px, 2.6vw, 38px); }
+  .changes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; }
+  .changes li { border-top: 1px solid var(--line); padding-top: 10px; }
+  .c-vis { display: grid; gap: 16px; }
+  .duo { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .use { display: grid; gap: 28px; }
+  .use-row { display: grid; gap: 24px; grid-template-columns: 1fr 1fr .62fr; align-items: end; }
+  @media (max-width: 800px) { .use-row { grid-template-columns: 1fr; } }
+
+  .st { container-type: inline-size; display: grid; place-items: center; padding: 9% 6%; color: var(--fg); background: var(--bg); }
+  .st > svg { width: calc(var(--k, .7) * 100cqi); height: auto; overflow: visible; }
+  .st.big { padding: 10% 6%; box-shadow: inset 0 0 0 1px var(--line); }
+  .st.card { aspect-ratio: 85 / 55; padding: 0; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8), inset 0 0 0 1px var(--line); }
+  .st.card > svg { width: min(calc(var(--k) * 110cqi), 70cqi); max-height: 56%; }
+  .s-aub { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); }
+  .s-egg { --bg: var(--egg); --fg: var(--aub); --acc: var(--bur); }
+  .s-bur { --bg: var(--bur); --fg: var(--creme); --acc: var(--butter); }
+
+  svg.wm { fill: currentColor; }
+  .g { font-family: 'Gloock', Georgia, serif; }
+  .p { font-family: 'Poppins', sans-serif; font-weight: 400; }
+  .ni { font-family: 'Noto Serif Display', serif; font-weight: 300; font-style: italic; }
+  .a { fill: var(--acc); }
+  .ls { stroke: var(--acc); fill: none; }
+  .lf { stroke: currentColor; fill: none; stroke-linecap: round; }
+
+  .bar { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); color: var(--fg); background: var(--bg); height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 28px; border-bottom: 1px solid rgba(244, 227, 161, .4); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .bar .logo svg { height: var(--hh, 26px); width: auto; display: block; overflow: visible; }
+  .bar nav { display: flex; align-items: center; gap: 22px; font: 400 12px/1 'Poppins', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: var(--sand); white-space: nowrap; }
+  .bar nav b { font-weight: 600; background: var(--butter); color: var(--aub); padding: 12px 16px; letter-spacing: 1.8px; }
+  @media (max-width: 700px) { .bar nav span { display: none; } }
+
+  /* Flyer A5 */
+  .flyer { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); container-type: inline-size; aspect-ratio: 148 / 210; background: var(--aub); color: var(--creme); display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; padding: 13% 10% 11%; box-shadow: 0 22px 50px -26px rgba(0, 0, 0, .9), inset 0 0 0 1px var(--line); }
+  .flyer svg { width: min(calc(var(--k) * 120cqi), 76cqi); height: auto; overflow: visible; }
+  .flyer h4 { align-self: center; font-size: 8.2cqi; line-height: 1.12; }
+  .flyer h4 i { font-style: normal; color: var(--butter); }
+  .flyer span { font: 600 3.2cqi/1 'Poppins', sans-serif; letter-spacing: .5cqi; text-transform: uppercase; background: var(--butter); color: var(--aub); padding: 4cqi 6cqi; }
+
+  .sizes { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); color: var(--fg); background: var(--aub); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 36px 32px; }
+  .sizes svg { height: auto; overflow: visible; }
+
+  /* Monogramme */
+  .research { display: grid; gap: 10px 32px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0 0 40px; padding: 0; list-style: none; font-size: 15px; }
+  .research li { border-top: 1px solid var(--line); padding-top: 10px; }
+  .research b { font-weight: 600; color: var(--butter); }
+  .mgrid { display: grid; gap: 48px 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); border-top: 1px solid var(--line); padding-top: 40px; }
+  .m { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .m h3 { font-size: 24px; }
+  .m h3 span { color: var(--butter); margin-right: 8px; }
+  .m .st.big { aspect-ratio: 4 / 3; }
+  .m .st.big > svg { max-height: 66cqi; }
+  .m .st.card > svg { width: calc(var(--k) * 56cqi); max-height: 40cqi; }
+  .duo > * { min-width: 0; }
+  .fav { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+  .fv { display: block; color: var(--creme); --acc: var(--butter); --bg: var(--aub); fill: currentColor; }
+  .fav > svg { outline: 1px solid rgba(244, 227, 161, .35); border-radius: 12%; }
+  .tab { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--egg); color: #3A2240; border-radius: 9px 9px 0 0; font: 400 12px/1 system-ui, sans-serif; }
+  .tab svg { width: 16px; height: 16px; flex: none; }
+  .sources { margin-top: 48px; font-size: 13px; color: var(--muted); }
+  .sources a { color: var(--muted); }
+</style>
+</head>
+<body>
+<template id="m-1"><svg class="wm" viewBox="0 0 1131.80 135.40" data-head="0 0 1131.80 77.00" style="--k:0.8;--hh:20px" role="img" aria-label="Katharina Niesche, Business Mentorin"><text class="g" x="0.00" y="75.00" font-size="100" textLength="1133.10" lengthAdjust="spacing">KATHARINA NIESCHE</text><g class="sub"><line class="ls" x1="0.00" y1="122.20" x2="308.56" y2="122.20" stroke-width="1.5"/><text class="p" x="330.09" y="133.40" font-size="32" textLength="471.65" lengthAdjust="spacing">BUSINESS MENTORIN</text><line class="ls" x1="823.24" y1="122.20" x2="1131.80" y2="122.20" stroke-width="1.5"/></g></svg></template>
+<template id="m-2d"><svg class="wm" viewBox="0 0 699.20 231.60" style="--k:0.5;--hh:50px" role="img" aria-label="Katharina Niesche, Business Mentorin"><text class="g" x="0.00" y="75.00" font-size="100" textLength="696.50" lengthAdjust="spacing">KATHARINA</text><line class="ls" x1="0.00" y1="114.80" x2="131.42" y2="114.80" stroke-width="1.2"/><text class="p" x="149.27" y="124.60" font-size="28" textLength="400.69" lengthAdjust="spacing">BUSINESS MENTORIN</text><line class="ls" x1="567.78" y1="114.80" x2="699.20" y2="114.80" stroke-width="1.2"/><text class="g" x="92.95" y="229.60" font-size="100" textLength="515.10" lengthAdjust="spacing">NIESCHE</text></svg></template>
+<template id="m-8a"><svg class="wm" viewBox="0 0 665.25 182.50" data-head="0 0 665.25 182.50" style="--k:0.58;--hh:46px" role="img" aria-label="Katharina Niesche, Business Mentorin"><text class="ni" x="2.10" y="118.00" font-size="150">Katharina</text><line class="ls" x1="0.00" y1="156.50" x2="329.49" y2="156.50" stroke-width="1.5"/><text class="g" x="351.75" y="179.50" font-size="52" textLength="314.17" lengthAdjust="spacing">NIESCHE</text><text class="p sub" x="-1.62" y="179.50" font-size="21" textLength="332.75" lengthAdjust="spacing">BUSINESS MENTORIN</text></svg></template>
+<template id="mo-spitze"><svg class="wm" viewBox="0 0 1314 870" style="--k:0.5" role="img" aria-label="Monogramm KN, Arm und Diagonale bilden eine Spitze"><defs><mask id="m-sp" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><polygon points="396.0,-30.0 473.4,-30.0 1102.2,770.0 396.0,770.0" fill="#000"/></mask></defs><g transform="translate(60,60)"><text class="g" x="0.0" y="750.0" font-size="1000">K</text><text class="g" x="436.0" y="750.0" font-size="1000" mask="url(#m-sp)">N</text></g></svg></template><template id="mo-ruecken"><svg class="wm" viewBox="0 0 1317 870" style="--k:0.5" role="img" aria-label="Monogramm NK, die Buchstaben teilen sich den Stamm"><defs><mask id="m-rk" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><rect x="417.0" y="-20.0" width="246.0" height="800.0" fill="#000"/><rect x="417.0" y="-20.0" width="332.0" height="82.0" fill="#000"/><rect x="417.0" y="688.0" width="332.0" height="92.0" fill="#000"/></mask></defs><g transform="translate(60,60)"><text class="g" x="0.0" y="750.0" font-size="1000">N</text><text class="g" x="437.0" y="750.0" font-size="1000" mask="url(#m-rk)">K</text></g></svg></template><template id="mo-haar"><svg class="wm" viewBox="0 0 1354 1330" style="--k:0.5" role="img" aria-label="Monogramm KN mit feiner geschwungener Linie"><defs><mask id="m-hr" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><polygon points="396.0,-30.0 473.4,-30.0 1102.2,770.0 396.0,770.0" fill="#000"/></mask></defs><g transform="translate(80,290)"><text class="g" x="0.0" y="750.0" font-size="1000">K</text><text class="g" x="436.0" y="750.0" font-size="1000" mask="url(#m-hr)">N</text><g class="lf" stroke-width="15"><path d="M 140 990 C 330 860, 480 560, 600 380 S 880 -60, 1060 -190"/><path d="M 140 990 c -40 26 -84 30 -104 2"/><path d="M 1060 -190 c 40 -26 84 -30 104 -2"/></g><circle cx="40" cy="984" r="25"/><circle cx="1160" cy="-196" r="25"/></g></svg></template><template id="f-spitze"><svg class="fv" viewBox="-144.5 -366.5 1603.1 1603.1"><rect x="-144.5" y="-366.5" width="1603.1" height="1603.1" rx="192.4" fill="#2D1330"/><defs><mask id="m-sp" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><polygon points="396.0,-30.0 473.4,-30.0 1102.2,770.0 396.0,770.0" fill="#000"/></mask></defs><g transform="translate(60,60)"><text class="g" x="0.0" y="750.0" font-size="1000">K</text><text class="g" x="436.0" y="750.0" font-size="1000" mask="url(#m-sp)">N</text></g></svg></template><template id="f-ruecken"><svg class="fv" viewBox="-144.9 -368.4 1606.7 1606.7"><rect x="-144.9" y="-368.4" width="1606.7" height="1606.7" rx="192.8" fill="#2D1330"/><defs><mask id="m-rk" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><rect x="417.0" y="-20.0" width="246.0" height="800.0" fill="#000"/><rect x="417.0" y="-20.0" width="332.0" height="82.0" fill="#000"/><rect x="417.0" y="688.0" width="332.0" height="92.0" fill="#000"/></mask></defs><g transform="translate(60,60)"><text class="g" x="0.0" y="750.0" font-size="1000">N</text><text class="g" x="437.0" y="750.0" font-size="1000" mask="url(#m-rk)">K</text></g></svg></template><template id="f-haar"><svg class="fv" viewBox="-148.9 -160.9 1651.9 1651.9"><rect x="-148.9" y="-160.9" width="1651.9" height="1651.9" rx="198.2" fill="#2D1330"/><defs><mask id="m-hr" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><polygon points="396.0,-30.0 473.4,-30.0 1102.2,770.0 396.0,770.0" fill="#000"/></mask></defs><g transform="translate(80,290)"><text class="g" x="0.0" y="750.0" font-size="1000">K</text><text class="g" x="436.0" y="750.0" font-size="1000" mask="url(#m-hr)">N</text><g class="lf" stroke-width="15"><path d="M 140 990 C 330 860, 480 560, 600 380 S 880 -60, 1060 -190"/><path d="M 140 990 c -40 26 -84 30 -104 2"/><path d="M 1060 -190 c 40 -26 84 -30 104 -2"/></g><circle cx="40" cy="984" r="25"/><circle cx="1160" cy="-196" r="25"/></g></svg></template>
+
+<main class="wrap">
+  <div class="head">
+    <p class="kicker">Wortmarke · Runde 4 · <a href="runde-1.html">Runde 1</a> · <a href="runde-2.html">Runde 2</a> · <a href="runde-3.html">Runde 3</a> · <a href="runde-5.html">Runde 5</a> · <a href="index.html">Runde 6</a></p>
+    <h1>Kürzere Unterzeile, <i>besser lesbar.</i></h1>
+    <p class="lead">Die Unterzeile heißt jetzt nur noch BUSINESS MENTORIN, ohne Bindestrich. Dadurch ist sie in allen drei Favoriten deutlich größer und auch klein noch lesbar. Am Ende drei neue Monogramme nach deinen Beispielen.</p>
+  </div>
+
+  
+  <article class="fv-sec" id="v-1">
+    <div class="c">
+      <div class="c-text">
+        <span class="num">1</span>
+        <h2>Eine Zeile</h2>
+        <p class="cap">Was sich geändert hat</p>
+        <ul class="changes"><li>Die Unterzeile heißt nur noch BUSINESS MENTORIN, ohne Bindestrich.</li><li>Sie ist dadurch um die Hälfte größer geworden (32 statt 21), bei gleich feiner Sperrung.</li><li>Die Linien links und rechts sind entsprechend kürzer und enden weiter genau an der Kante von K und E.</li></ul>
+        <p class="muted">Für Website, E-Mail und überall, wo es breit ist. Mit 2d zusammen ein Paar: gleiche Schrift, gleiche Unterzeile.</p>
+      </div>
+      <div class="c-vis">
+        <div class="st big s-aub" data-m="1"></div>
+        <div class="duo"><div class="st s-egg" data-m="1"></div><div class="st s-bur" data-m="1"></div></div>
+      </div>
+    </div>
+    <p class="cap">Im Einsatz</p>
+    <div class="use">
+      <figure><div class="bar" data-bar="1"></div><figcaption>Kopfzeile der Website, echte Größe</figcaption></figure>
+      <div class="use-row">
+        <figure><div class="st card s-aub" data-m="1"></div><figcaption>Visitenkarte, Vorderseite</figcaption></figure>
+        <figure><div class="st card s-egg" data-m="1"></div><figcaption>Visitenkarte auf Eierschale</figcaption></figure>
+        <figure><div class="flyer" data-flyer="1"></div><figcaption>Flyer A5</figcaption></figure>
+      </div>
+      <figure><div class="sizes" data-sizes="1"></div><figcaption>Klein: 320, 200 und 120 Pixel breit</figcaption></figure>
+    </div>
+  </article>
+  <article class="fv-sec" id="v-2d">
+    <div class="c">
+      <div class="c-text">
+        <span class="num">2d</span>
+        <h2>Gestapelt, Unterzeile in der Mitte</h2>
+        <p class="cap">Was sich geändert hat</p>
+        <ul class="changes"><li>Die Unterzeile heißt nur noch BUSINESS MENTORIN, ohne Bindestrich.</li><li>Sie ist um zwei Drittel größer geworden (28 statt 17) und steht weiter genau mittig zwischen den Namen.</li><li>Die engeren Zeilenabstände aus Runde 3 bleiben.</li></ul>
+        <p class="muted">Für Visitenkarte, Flyer, Instagram und Vorschaubilder. Auf der Website lieber die 1.</p>
+      </div>
+      <div class="c-vis">
+        <div class="st big s-aub" data-m="2d"></div>
+        <div class="duo"><div class="st s-egg" data-m="2d"></div><div class="st s-bur" data-m="2d"></div></div>
+      </div>
+    </div>
+    <p class="cap">Im Einsatz</p>
+    <div class="use">
+      <figure><div class="bar" data-bar="2d"></div><figcaption>Kopfzeile der Website, echte Größe</figcaption></figure>
+      <div class="use-row">
+        <figure><div class="st card s-aub" data-m="2d"></div><figcaption>Visitenkarte, Vorderseite</figcaption></figure>
+        <figure><div class="st card s-egg" data-m="2d"></div><figcaption>Visitenkarte auf Eierschale</figcaption></figure>
+        <figure><div class="flyer" data-flyer="2d"></div><figcaption>Flyer A5</figcaption></figure>
+      </div>
+      <figure><div class="sizes" data-sizes="2d"></div><figcaption>Klein: 320, 200 und 120 Pixel breit</figcaption></figure>
+    </div>
+  </article>
+  <article class="fv-sec" id="v-8a">
+    <div class="c">
+      <div class="c-text">
+        <span class="num">8a</span>
+        <h2>Kursiv und gerade</h2>
+        <p class="cap">Was sich geändert hat</p>
+        <ul class="changes"><li>Die Unterzeile heißt nur noch BUSINESS MENTORIN, ohne Bindestrich.</li><li>Sie ist um zwei Drittel größer geworden (21 statt 12,5) und weiter genau so lang wie die Linie darüber.</li><li>Damit sie unter die Linie passt, sitzt die Linie jetzt auf der optischen Mitte von NIESCHE, einen Hauch über der rechnerischen. So machen es Schriftgestalter auch beim Gedankenstrich.</li></ul>
+        <p class="muted">Die femininere Variante. Funktioniert breit und auf der Visitenkarte. In der Kopfzeile lasse ich die Unterzeile weg.</p>
+      </div>
+      <div class="c-vis">
+        <div class="st big s-aub" data-m="8a"></div>
+        <div class="duo"><div class="st s-egg" data-m="8a"></div><div class="st s-bur" data-m="8a"></div></div>
+      </div>
+    </div>
+    <p class="cap">Im Einsatz</p>
+    <div class="use">
+      <figure><div class="bar" data-bar="8a"></div><figcaption>Kopfzeile der Website, echte Größe</figcaption></figure>
+      <div class="use-row">
+        <figure><div class="st card s-aub" data-m="8a"></div><figcaption>Visitenkarte, Vorderseite</figcaption></figure>
+        <figure><div class="st card s-egg" data-m="8a"></div><figcaption>Visitenkarte auf Eierschale</figcaption></figure>
+        <figure><div class="flyer" data-flyer="8a"></div><figcaption>Flyer A5</figcaption></figure>
+      </div>
+      <figure><div class="sizes" data-sizes="8a"></div><figcaption>Klein: 320, 200 und 120 Pixel breit</figcaption></figure>
+    </div>
+  </article>
+
+  <section class="fv-sec">
+    <div class="head">
+      <p class="kicker">Kurzform</p>
+      <h2>Drei neue Monogramme. <i>Nach deinen Beispielen.</i></h2>
+      <p class="muted">Gebaut aus den echten Buchstaben von Gloock, deiner Überschriftenschrift. Was deine Beispiele gemeinsam haben, steckt in allen dreien: Die Buchstaben sind ineinander verschränkt, ein Strich gehört beiden, und dünne und dicke Striche wechseln sich ab wie bei einer Feder.</p>
+    </div>
+    <div class="mgrid">
+      <div class="m">
+        <div class="st s-aub big" data-mono="spitze"></div>
+        <h3><span>A</span>Spitze</h3>
+        <p class="muted">Nach deinem ersten Beispiel. Der feine Arm des K und die kräftige Diagonale des N treffen sich oben unter einer gemeinsamen Serife. Das N braucht seinen linken Stamm nicht mehr, das K übernimmt ihn.</p>
+        <div class="fav" data-fav="spitze"></div>
+        <div class="duo"><div class="st card s-bur" data-mono="spitze"></div><div class="st card s-egg" data-mono="spitze"></div></div>
+      </div>
+      <div class="m">
+        <div class="st s-aub big" data-mono="ruecken"></div>
+        <h3><span>B</span>Rücken an Rücken</h3>
+        <p class="muted">Nach deinem dritten Beispiel. N und K lehnen mit dem Rücken aneinander und teilen sich einen Stamm. Aus zwei Buchstaben wird ein Zeichen.</p>
+        <div class="fav" data-fav="ruecken"></div>
+        <div class="duo"><div class="st card s-bur" data-mono="ruecken"></div><div class="st card s-egg" data-mono="ruecken"></div></div>
+      </div>
+      <div class="m">
+        <div class="st s-aub big" data-mono="haar"></div>
+        <h3><span>C</span>Mit Haarlinie</h3>
+        <p class="muted">Nach deinem zweiten Beispiel. Wie A, dazu eine feine geschwungene Linie, die beide Buchstaben verbindet und sich an den Enden einrollt wie ein Federstrich.</p>
+        <div class="fav" data-fav="haar"></div>
+        <div class="duo"><div class="st card s-bur" data-mono="haar"></div><div class="st card s-egg" data-mono="haar"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  let uid = 0;
+  const clone = (id) => {
+    const svg = document.getElementById(id).content.firstElementChild.cloneNode(true);
+    const n = ++uid;
+    svg.querySelectorAll('[id]').forEach((el) => {
+      const old = el.id; el.id = old + '-' + n;
+      for (const at of ['clip-path', 'mask']) svg.querySelectorAll('[' + at + '="url(#' + old + ')"]').forEach((u) => u.setAttribute(at, 'url(#' + el.id + ')'));
+    });
+    return svg;
+  };
+  document.querySelectorAll('[data-m]').forEach((el) => el.append(clone('m-' + el.dataset.m)));
+  document.querySelectorAll('[data-mono]').forEach((el) => el.append(clone('mo-' + el.dataset.mono)));
+
+  document.querySelectorAll('[data-bar]').forEach((bar) => {
+    const svg = clone('m-' + bar.dataset.bar);
+    if (svg.dataset.head) { svg.setAttribute('viewBox', svg.dataset.head); svg.querySelectorAll('.sub').forEach((n) => n.remove()); }
+    const logo = document.createElement('div');
+    logo.className = 'logo';
+    logo.style.cssText = svg.getAttribute('style');
+    logo.append(svg);
+    const nav = document.createElement('nav');
+    nav.innerHTML = '<span>1:1 Mentoring</span><span>Free Guide</span><span>Über mich</span><b>Strategie-Infocall</b>';
+    bar.append(logo, nav);
+  });
+
+  document.querySelectorAll('[data-flyer]').forEach((el) => {
+    const svg = clone('m-' + el.dataset.flyer);
+    el.style.cssText = svg.getAttribute('style');
+    const h = document.createElement('h4');
+    h.innerHTML = 'Mit deiner Persönlichkeit zum Coaching-Business, <i>das gebucht wird.</i>';
+    const b = document.createElement('span');
+    b.textContent = 'Strategie-Infocall';
+    el.append(svg, h, b);
+  });
+
+  document.querySelectorAll('[data-sizes]').forEach((el) => {
+    [320, 200, 120].forEach((w) => { const svg = clone('m-' + el.dataset.sizes); svg.style.width = w + 'px'; el.append(svg); });
+  });
+
+  document.querySelectorAll('[data-fav]').forEach((el) => {
+    const id = 'f-' + el.dataset.fav;
+    [64, 32, 16].forEach((s) => { const svg = clone(id); svg.setAttribute('width', s); svg.setAttribute('height', s); el.append(svg); });
+    const tab = document.createElement('div');
+    tab.className = 'tab';
+    tab.append(clone(id), 'Katharina Niesche');
+    el.append(tab);
+  });
+</script>
+</body>
+</html>

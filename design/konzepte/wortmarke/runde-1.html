@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortmarke · Runde 1 · Katharina Niesche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&family=Noto+Serif+Display:ital,wght@0,300;1,300&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&display=swap">
+<style>
+  :root { --aub: #2D1330; --pflaume: #3B1940; --bur: #5E1328; --butter: #F4E3A1; --sand: #F7EBC4; --creme: #FBF4E6; --egg: #F1E8D8; --nacht: #1F0B21; --muted: #D2BFCA; --line: rgba(244, 227, 161, .22); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--aub); color: var(--sand); font: 300 16px/1.7 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0; font: 400 1em/1.05 'Gloock', Georgia, serif; color: var(--creme); text-wrap: balance; }
+  h1 i, h2 i { font-style: normal; color: var(--butter); }
+  p { margin: 0; text-wrap: pretty; }
+  .wrap { max-width: 1440px; margin-inline: auto; padding: clamp(48px, 6vw, 96px) clamp(20px, 5.6vw, 80px); }
+  .kicker { display: flex; align-items: center; gap: 16px; font: 600 12px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--butter); }
+  .kicker::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+  .head { display: grid; gap: 24px; max-width: 900px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .head h1 { font-size: clamp(36px, 4.8vw, 66px); }
+  .lead { font-size: 18px; }
+  .muted { color: var(--muted); font-size: 15px; }
+
+  /* Ein Konzept */
+  .c { display: grid; gap: 32px; padding: 48px 0 64px; border-top: 1px solid var(--line); }
+  @media (min-width: 1000px) { .c { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 56px; } }
+  .c-text { display: flex; flex-direction: column; gap: 14px; }
+  .num { font: 400 clamp(44px, 4.4vw, 60px)/1 'Gloock', serif; color: var(--butter); }
+  .c h2 { font-size: clamp(26px, 2.4vw, 34px); }
+  .c-vis { display: grid; gap: 16px; }
+  .duo { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .cap { font: 600 11px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
+
+  /* Bühnen in den drei Flächen */
+  .st { container-type: inline-size; display: grid; place-items: center; padding: 9% 6%; color: var(--fg); background: var(--bg); }
+  .st > svg { width: calc(var(--k, .7) * 100cqi); height: auto; overflow: visible; }
+  .st.big { padding: 11% 6%; box-shadow: inset 0 0 0 1px var(--line); }
+  .s-aub { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); }
+  .s-egg { --bg: var(--egg); --fg: var(--aub); --acc: var(--bur); }
+  .s-bur { --bg: var(--bur); --fg: var(--creme); --acc: var(--butter); }
+  .s-butter { --bg: var(--butter); --fg: var(--aub); --acc: var(--bur); }
+
+  /* Zeichen in der Wortmarke */
+  svg.wm { fill: currentColor; }
+  .g { font-family: 'Gloock', Georgia, serif; }
+  .p { font-family: 'Poppins', sans-serif; font-weight: 400; }
+  .n { font-family: 'Noto Serif Display', serif; font-weight: 300; }
+  .ni { font-family: 'Noto Serif Display', serif; font-weight: 300; font-style: italic; }
+  .hv { font-family: 'Herr Von Muellerhoff', cursive; }
+  .ms { font-family: 'Mrs Saint Delafield', cursive; }
+  .a { fill: var(--acc); }
+  .ls { stroke: var(--acc); fill: none; }
+  .ko { fill: var(--bg); }
+  .cut { stroke: var(--bg); paint-order: stroke; stroke-linejoin: round; }
+
+  /* Kopfzeile in echter Größe */
+  .bar { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); color: var(--fg); background: var(--bg); height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 28px; border-bottom: 1px solid rgba(244, 227, 161, .4); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .bar .logo svg { height: var(--hh, 26px); width: auto; display: block; overflow: visible; }
+  .bar nav { display: flex; align-items: center; gap: 22px; font: 400 12px/1 'Poppins', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: var(--sand); white-space: nowrap; }
+  .bar nav b { font-weight: 600; background: var(--butter); color: var(--aub); padding: 12px 16px; letter-spacing: 1.8px; }
+  .bar nav span:first-child, .bar nav span:nth-child(4) { display: none; }
+
+  /* Monogramme */
+  .mono { padding: 48px 0 64px; border-top: 1px solid var(--line); }
+  .mono > .head { margin-bottom: 40px; }
+  .mono h2 { font-size: clamp(32px, 3.4vw, 46px); }
+  .mgrid { display: grid; gap: 40px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .m { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .m h3 { font-size: 24px; }
+  .m h3 span { color: var(--butter); margin-right: 8px; }
+  .m .st { aspect-ratio: 1; }
+  .fav { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+  .fav svg { display: block; }
+  .fav > svg { outline: 1px solid rgba(244, 227, 161, .35); border-radius: 12%; }
+  .tab { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 9px 14px; width: max-content; max-width: 100%; background: var(--egg); color: #3A2240; border-radius: 9px 9px 0 0; font: 400 12px/1 system-ui, sans-serif; }
+  .tab svg { width: 16px; height: 16px; flex: none; }
+
+  /* Visitenkarten */
+  .egg { background: var(--egg); color: #3A2240; }
+  .egg h2 { color: var(--aub); font-size: clamp(32px, 3.4vw, 46px); }
+  .egg .kicker { color: var(--bur); }
+  .egg .muted { color: #5E4A55; }
+  .cards { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); margin-top: 40px; }
+  .card { aspect-ratio: 85 / 55; padding: 0 10%; box-shadow: 0 18px 40px -24px rgba(31, 11, 33, .55); }
+  .card > svg { width: min(calc(var(--k) * 125cqi), 84cqi); max-height: 62%; }
+  .card-n { font: 600 11px/1 'Poppins', sans-serif; letter-spacing: 2.5px; color: #5E4A55; margin-top: 10px; }
+  .hint { margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ============ Die zehn Wortmarken als Vorlagen ============ -->
+
+<!-- 1 Klassisch -->
+<template id="m1"><svg class="wm" viewBox="0 0 1200 140" data-head="0 0 1200 82" style="--k:.8;--hh:20px" role="img" aria-label="Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="g" x="0" y="78" font-size="100" textLength="1200" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+  <g class="sub">
+    <line class="ls" x1="0" x2="250" y1="123" y2="123" stroke-width="1.5"/>
+    <text class="p" x="280" y="130" font-size="20" textLength="640" lengthAdjust="spacing">BUSINESS-MENTORIN FÜR COACHES</text>
+    <line class="ls" x1="950" x2="1200" y1="123" y2="123" stroke-width="1.5"/>
+  </g>
+</svg></template>
+
+<!-- 2 Gestapelt -->
+<template id="m2"><svg class="wm" viewBox="0 0 600 240" data-head="0 0 600 186" style="--k:.5;--hh:46px" role="img" aria-label="Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="g" x="10" y="54" font-size="66" textLength="580" lengthAdjust="spacing">KATHARINA</text>
+  <text class="g" x="10" y="182" font-size="135" textLength="580" lengthAdjust="spacing">NIESCHE</text>
+  <g class="sub">
+    <line class="ls" x1="10" x2="112" y1="222" y2="222" stroke-width="1.2"/>
+    <text class="p" x="130" y="227" font-size="15" textLength="340" lengthAdjust="spacing">BUSINESS-MENTORIN FÜR COACHES</text>
+    <line class="ls" x1="488" x2="590" y1="222" y2="222" stroke-width="1.2"/>
+  </g>
+</svg></template>
+
+<!-- 3 Durchgezogen -->
+<template id="m3"><svg class="wm" viewBox="0 0 900 215" data-head="0 0 900 215" style="--k:.62;--hh:48px" role="img" aria-label="Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="g" x="240" y="36" font-size="30" textLength="420" lengthAdjust="spacing">KATHARINA</text>
+  <text class="g" x="0" y="205" font-size="200" textLength="900" lengthAdjust="spacing">NIESCHE</text>
+  <g class="sub">
+    <rect class="ko" x="-6" y="115" width="912" height="30"/>
+    <text class="p" x="30" y="135.6" font-size="16" textLength="840" lengthAdjust="spacing">BUSINESS-MENTORIN FÜR COACHES</text>
+  </g>
+</svg></template>
+
+<!-- 4 Großes K -->
+<template id="m4"><svg class="wm" viewBox="0 0 760 320" style="--k:.56;--hh:58px" role="img" aria-label="Katharina Niesche">
+  <text class="g" x="228" y="310" font-size="400">K</text>
+  <rect class="ko" x="0" y="140" width="760" height="48"/>
+  <text class="g" x="30" y="177" font-size="34" textLength="700" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+</svg></template>
+
+<!-- 5 Monogramm und Name -->
+<template id="m5"><svg class="wm" viewBox="0 0 790 150" style="--k:.72;--hh:40px" role="img" aria-label="KN, Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="g" x="0" y="135" font-size="160">K</text>
+  <text class="g" x="112" y="135" font-size="160">N</text>
+  <line class="ls" x1="268" x2="268" y1="18" y2="138" stroke-width="1.5"/>
+  <text class="g" x="300" y="72" font-size="44" textLength="480" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+  <text class="p" x="300" y="112" font-size="15" textLength="480" lengthAdjust="spacing">BUSINESS-MENTORIN FÜR COACHES</text>
+</svg></template>
+
+<!-- 6 Zwei Punkte -->
+<template id="m6"><svg class="wm" viewBox="0 0 860 150" data-head="0 0 860 92" style="--k:.64;--hh:30px" role="img" aria-label="Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="g" x="0" y="84" font-size="100">Kathar&#305;na N&#305;esche</text>
+  <circle class="a" cx="336" cy="16.5" r="9.5"/>
+  <circle class="a" cx="579.3" cy="16.5" r="9.5"/>
+  <text class="p sub" x="286" y="135" font-size="18" textLength="560" lengthAdjust="spacing">BUSINESS-MENTORIN FÜR COACHES</text>
+</svg></template>
+
+<!-- 7 Fein -->
+<template id="m7"><svg class="wm" viewBox="0 0 1200 150" data-head="0 0 1200 76" style="--k:.8;--hh:20px" role="img" aria-label="Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="n" x="0" y="70" font-size="90" textLength="1200" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+  <text class="ni sub" x="600" y="128" font-size="40" text-anchor="middle">Business-Mentorin für Coaches</text>
+</svg></template>
+
+<!-- 8 Kursiv und gerade -->
+<template id="m8"><svg class="wm" viewBox="0 0 700 200" style="--k:.58;--hh:46px" role="img" aria-label="Katharina Niesche">
+  <text class="ni" x="4" y="120" font-size="150">Katharina</text>
+  <line class="ls" x1="4" x2="360" y1="160" y2="160" stroke-width="1.5"/>
+  <text class="g" x="382" y="180" font-size="52" textLength="314" lengthAdjust="spacing">NIESCHE</text>
+</svg></template>
+
+<!-- 9 Signatur -->
+<template id="m9"><svg class="wm" viewBox="0 0 780 225" style="--k:.62;--hh:50px" role="img" aria-label="Katharina Niesche">
+  <text class="g" x="0" y="210" font-size="62" textLength="780" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+  <text class="hv a cut" x="109" y="176" font-size="200" stroke-width="6">Katharina</text>
+</svg></template>
+
+<!-- 10 Handschrift unten -->
+<template id="m10"><svg class="wm" viewBox="0 0 900 150" style="--k:.72;--hh:36px" role="img" aria-label="Katharina Niesche, Business-Mentorin für Coaches">
+  <text class="g" x="0" y="66" font-size="80" textLength="900" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+  <text class="ms a cut" x="900" y="118" font-size="72" text-anchor="end" stroke-width="6">Business-Mentorin für Coaches</text>
+</svg></template>
+
+<!-- ============ Monogramme ============ -->
+<template id="ma"><svg class="wm" viewBox="0 0 300 200" style="--k:.66" role="img" aria-label="Monogramm KN">
+  <text class="g" x="19.5" y="167.5" font-size="180">K</text>
+  <text class="g" x="145.5" y="167.5" font-size="180">N</text>
+</svg></template>
+<template id="mb"><svg class="wm" viewBox="0 0 250 210" style="--k:.6" role="img" aria-label="Monogramm KN verschränkt">
+  <text class="g" x="14" y="165" font-size="190">K</text>
+  <text class="g cut" x="88" y="192" font-size="190" stroke-width="8">N</text>
+</svg></template>
+<template id="mc"><svg class="wm" viewBox="0 0 760 320" style="--k:.82" role="img" aria-label="Großes K mit Namen">
+  <text class="g" x="228" y="310" font-size="400">K</text>
+  <rect class="ko" x="0" y="140" width="760" height="48"/>
+  <text class="g" x="30" y="177" font-size="34" textLength="700" lengthAdjust="spacing">KATHARINA NIESCHE</text>
+</svg></template>
+<template id="md"><svg class="wm" viewBox="0 0 200 240" style="--k:.46" role="img" aria-label="Monogramm KN im Oval">
+  <ellipse class="ls" cx="100" cy="120" rx="96" ry="116" stroke-width="2"/>
+  <ellipse class="ls" cx="100" cy="120" rx="88" ry="108" stroke-width="1"/>
+  <text class="g" x="100" y="153.75" font-size="90" text-anchor="middle">KN</text>
+</svg></template>
+
+<!-- Favicons: immer Aubergine-Quadrat mit Creme -->
+<template id="fa"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#2D1330"/><g fill="#FBF4E6"><text class="g" x="7" y="72" font-size="60">K</text><text class="g" x="49" y="72" font-size="60">N</text></g></svg></template>
+<template id="fb"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#2D1330"/><g fill="#FBF4E6"><text class="g" x="8" y="66" font-size="70">K</text><text class="g" x="36" y="84" font-size="70" stroke="#2D1330" stroke-width="4" paint-order="stroke">N</text></g></svg></template>
+<template id="fc"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#2D1330"/><text class="g" x="21" y="83" font-size="88" fill="#FBF4E6">K</text></svg></template>
+<template id="fd"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#2D1330"/><ellipse cx="50" cy="50" rx="38" ry="44" fill="none" stroke="#F4E3A1" stroke-width="3"/><text class="g" x="50" y="63" font-size="36" text-anchor="middle" fill="#FBF4E6">KN</text></svg></template>
+
+<main>
+<div class="wrap">
+  <div class="head">
+    <p class="kicker">Wortmarke · Runde 1 · <a href="runde-2.html" style="color:inherit">Runde 2</a> · <a href="runde-3.html" style="color:inherit">Runde 3</a> · <a href="runde-4.html" style="color:inherit">Runde 4</a> · <a href="runde-5.html" style="color:inherit">Runde 5</a> · <a href="index.html" style="color:inherit">Runde 6</a></p>
+    <h1>Zehn Wortmarken. <i>Welche bist du?</i></h1>
+    <p class="lead">Alle zehn in deinen Farben, jeweils groß auf Aubergine, dann auf Eierschale und Burgundy und unten in echter Größe in der Kopfzeile. Danach die vier Monogramme mit Favicon im Browser-Tab und alle zehn als Visitenkarte.</p>
+    <p class="muted">1 bis 6 sind aus Gloock, deiner Überschriftenschrift. 7 und 8 zeigen zum Vergleich Noto Serif Display, die feiner ist und eine echte Kursive hat. 9 und 10 sind die Varianten mit Schreibschrift. Die gewählte Marke bekommt danach eine Fassung in einer Zeile und eine gestapelte, wird sauber gezeichnet und als SVG gespeichert.</p>
+  </div>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">1</span>
+      <h2>Klassisch</h2>
+      <p>Dein Name in einer Zeile, weit gesperrt. Darunter die Unterzeile zwischen zwei feinen Linien, genau so breit wie der Name.</p>
+      <p class="muted">Stark: ruhig, zeitlos, passt sofort in die Kopfzeile. Achtung: Ohne eigenes Detail wird sie leicht austauschbar.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="1"></div>
+      <div class="duo"><div class="st s-egg" data-m="1"></div><div class="st s-bur" data-m="1"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="1"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">2</span>
+      <h2>Gestapelt</h2>
+      <p>KATHARINA klein und gesperrt, NIESCHE groß darunter, beide exakt gleich breit. Wie ein Titel auf einem Buchrücken.</p>
+      <p class="muted">Stark: wirkt selbstbewusst und fest, schön auf Visitenkarte und Instagram. Achtung: In der Kopfzeile wird sie klein.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="2"></div>
+      <div class="duo"><div class="st s-egg" data-m="2"></div><div class="st s-bur" data-m="2"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="2"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">3</span>
+      <h2>Durchgezogen</h2>
+      <p>NIESCHE riesig, und die Unterzeile läuft mitten durch die Buchstaben, wie bei Melissa. Dein Vorname sitzt klein obendrauf.</p>
+      <p class="muted">Stark: das mutigste Bild, sofort wiedererkennbar. Achtung: Nur groß lesbar. In der Kopfzeile fällt die Unterzeile weg.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="3"></div>
+      <div class="duo"><div class="st s-egg" data-m="3"></div><div class="st s-bur" data-m="3"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="3"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">4</span>
+      <h2>Großes K</h2>
+      <p>Ein großes K als Bühne, dein Name läuft quer hindurch. Das ist das Monogramm c unten, ausgeschrieben.</p>
+      <p class="muted">Stark: edel wie ein Siegel, perfekt für Visitenkarte, Flyer und Folienprägung. Achtung: Für die Kopfzeile ungeeignet, dort bräuchte es eine zweite Marke.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="4"></div>
+      <div class="duo"><div class="st s-egg" data-m="4"></div><div class="st s-bur" data-m="4"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="4"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">5</span>
+      <h2>Monogramm und Name</h2>
+      <p>Links das KN, bei dem die Spitzen vom K genau am ersten Strich vom N landen. Eine feine Linie, rechts Name und Unterzeile.</p>
+      <p class="muted">Stark: Kurzform und Wortmarke sind von Anfang an ein Paar, das KN ist gleich dein Favicon. Achtung: Wirkt etwas offizieller als die anderen.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="5"></div>
+      <div class="duo"><div class="st s-egg" data-m="5"></div><div class="st s-bur" data-m="5"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="5"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">6</span>
+      <h2>Zwei Punkte</h2>
+      <p>Normale Schreibweise wie jetzt, aber die beiden i-Punkte sind Butter. Ein winziges Detail, das man einmal sieht und dann immer.</p>
+      <p class="muted">Stark: nahbar und persönlich, am nächsten an deiner jetzigen Kopfzeile. Achtung: Wirkt leiser und weniger nach „Marke“ als die Großbuchstaben.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="6"></div>
+      <div class="duo"><div class="st s-egg" data-m="6"></div><div class="st s-bur" data-m="6"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="6"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">7</span>
+      <h2>Fein</h2>
+      <p>Noto Serif Display in Großbuchstaben, leicht und weit gesperrt. Die Unterzeile steht in echter Kursive darunter.</p>
+      <p class="muted">Stark: am elegantesten und femininsten, sehr editorial. Achtung: Neue Schrift neben Gloock, und klein wird sie zart.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="7"></div>
+      <div class="duo"><div class="st s-egg" data-m="7"></div><div class="st s-bur" data-m="7"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="7"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">8</span>
+      <h2>Kursiv und gerade</h2>
+      <p>Katharina groß in Kursive, NIESCHE klein und gerade in Gloock, verbunden durch eine feine Linie. Die Idee von MARGo, nur ohne Schreibschrift.</p>
+      <p class="muted">Stark: feminin durch die Kursive, selbstbewusst durch die Großbuchstaben. Achtung: Mischt zwei Schriften.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="8"></div>
+      <div class="duo"><div class="st s-egg" data-m="8"></div><div class="st s-bur" data-m="8"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="8"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">9</span>
+      <h2>Signatur</h2>
+      <p>Dein Name in Gloock, darüber schwingt „Katharina“ als feine Unterschrift in Butter. Wo sie die Buchstaben kreuzt, macht sie sich Platz.</p>
+      <p class="muted">Stark: am persönlichsten, wie unterschrieben. Mit deiner echten Unterschrift statt der Schrift wäre sie einzigartig. Achtung: Unruhiger als alle anderen.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="9"></div>
+      <div class="duo"><div class="st s-egg" data-m="9"></div><div class="st s-bur" data-m="9"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="9"></div>
+    </div>
+  </article>
+
+  <article class="c">
+    <div class="c-text">
+      <span class="num">10</span>
+      <h2>Handschrift unten</h2>
+      <p>Oben klar und gerade in Großbuchstaben, darunter die Unterzeile von Hand geschrieben. Die Schreibschrift ist nur die Begleitung, nicht der Name.</p>
+      <p class="muted">Stark: Der Name bleibt ruhig, die Handschrift bringt Wärme. Achtung: Die Unterzeile ist klein schlecht lesbar.</p>
+    </div>
+    <div class="c-vis">
+      <div class="st big s-aub" data-m="10"></div>
+      <div class="duo"><div class="st s-egg" data-m="10"></div><div class="st s-bur" data-m="10"></div></div>
+      <p class="cap">In der Kopfzeile · echte Größe</p>
+      <div class="bar" data-bar="10"></div>
+    </div>
+  </article>
+
+  <section class="mono">
+    <div class="head">
+      <p class="kicker">Kurzform</p>
+      <h2>Vier Monogramme. <i>Und wie sie als Favicon aussehen.</i></h2>
+      <p class="muted">Das Favicon ist das kleine Bild im Browser-Tab, 16 Pixel groß. Daneben 32 und 64 Pixel, wie es auf dem Handy-Startbildschirm oder als Profilbild erscheint.</p>
+    </div>
+    <div class="mgrid">
+      <div class="m">
+        <div class="st s-aub big" data-m="a"></div>
+        <h3><span>a</span>Gemeinsame Kante</h3>
+        <p class="muted">Die Spitzen vom K landen genau am ersten Strich vom N. Klar und auch klein lesbar.</p>
+        <div class="fav" data-fav="a"></div>
+      </div>
+      <div class="m">
+        <div class="st s-aub big" data-m="b"></div>
+        <h3><span>b</span>Verschränkt</h3>
+        <p class="muted">Das N schiebt sich ins K, wie bei CH. Edel, aber klein schnell ein Knäuel.</p>
+        <div class="fav" data-fav="b"></div>
+      </div>
+      <div class="m">
+        <div class="st s-aub big" data-m="c"></div>
+        <h3><span>c</span>Großes K</h3>
+        <p class="muted">Für Druck und Siegel. Als Favicon bleibt nur das K übrig.</p>
+        <div class="fav" data-fav="c"></div>
+      </div>
+      <div class="m">
+        <div class="st s-aub big" data-m="d"></div>
+        <h3><span>d</span>Im Oval</h3>
+        <p class="muted">KN in einem doppelten Oval wie bei MARGo. Klassisch, eher Siegel als Zeichen.</p>
+        <div class="fav" data-fav="d"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="egg">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Auf Papier</p>
+      <h2>Alle zehn als Visitenkarte.</h2>
+      <p class="muted">Vorderseite im Format 85 × 55 mm, abwechselnd Aubergine und Burgundy.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="muted hint">Die Schreibschriften in 9 und 10 sind Platzhalter (Herr Von Muellerhoff und Mrs Saint Delafield, beide frei nutzbar). Mit deiner echten Unterschrift würden wir sie ersetzen.</p>
+  </div>
+</section>
+</main>
+
+<script>
+  const mark = (id) => document.getElementById('m' + id).content.firstElementChild.cloneNode(true);
+  document.querySelectorAll('[data-m]').forEach((el) => el.append(mark(el.dataset.m)));
+
+  document.querySelectorAll('[data-bar]').forEach((bar) => {
+    const svg = mark(bar.dataset.bar);
+    if (svg.dataset.head) { svg.setAttribute('viewBox', svg.dataset.head); svg.querySelectorAll('.sub').forEach((n) => n.remove()); }
+    const logo = document.createElement('div');
+    logo.className = 'logo';
+    logo.style.cssText = svg.getAttribute('style');
+    logo.append(svg);
+    const nav = document.createElement('nav');
+    nav.innerHTML = '<span>1:1 Mentoring</span><span>Free Guide</span><span>Über mich</span><span>Veranstaltungen</span><b>Strategie-Infocall</b>';
+    bar.append(logo, nav);
+  });
+
+  document.querySelectorAll('[data-fav]').forEach((el) => {
+    const t = document.getElementById('f' + el.dataset.fav);
+    [64, 32, 16].forEach((s) => { const svg = t.content.firstElementChild.cloneNode(true); svg.setAttribute('width', s); svg.setAttribute('height', s); el.append(svg); });
+    const tab = document.createElement('div');
+    tab.className = 'tab';
+    tab.append(t.content.firstElementChild.cloneNode(true), 'Katharina Niesche');
+    el.append(tab);
+  });
+
+  const cards = document.getElementById('cards');
+  for (let i = 1; i <= 10; i++) {
+    const wrap = document.createElement('div');
+    const card = document.createElement('div');
+    card.className = 'st card ' + (i % 2 ? 's-aub' : 's-bur');
+    card.append(mark(i));
+    const n = document.createElement('p');
+    n.className = 'card-n';
+    n.textContent = String(i).padStart(2, '0');
+    wrap.append(card, n);
+    cards.append(wrap);
+  }
+</script>
+</body>
+</html>

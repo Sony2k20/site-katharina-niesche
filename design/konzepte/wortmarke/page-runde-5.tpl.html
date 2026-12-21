@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortmarke · Runde 5 · Katharina Niesche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&family=Noto+Serif+Display:ital,wght@1,300&display=swap">
+<style>
+  :root { --aub: #2D1330; --pflaume: #3B1940; --bur: #5E1328; --butter: #F4E3A1; --sand: #F7EBC4; --creme: #FBF4E6; --egg: #F1E8D8; --nacht: #1F0B21; --muted: #D2BFCA; --line: rgba(244, 227, 161, .22); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--aub); color: var(--sand); font: 300 16px/1.7 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { margin: 0; font: 400 1em/1.05 'Gloock', Georgia, serif; color: var(--creme); text-wrap: balance; }
+  h1 i, h2 i { font-style: normal; color: var(--butter); }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: var(--butter); }
+  figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+  figcaption, .cap { font: 600 11px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+  .wrap { max-width: 1440px; margin-inline: auto; padding: clamp(48px, 6vw, 96px) clamp(20px, 5.6vw, 80px); }
+  .kicker { display: flex; align-items: center; gap: 16px; font: 600 12px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--butter); }
+  .kicker::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+  .head { display: grid; gap: 20px; max-width: 900px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .head h1 { font-size: clamp(36px, 4.8vw, 66px); }
+  .head h2 { font-size: clamp(32px, 3.6vw, 50px); }
+  .lead { font-size: 18px; }
+  .muted { color: var(--muted); font-size: 15px; }
+
+  .fv-sec { padding: 48px 0 72px; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+  .c { display: grid; gap: 28px; }
+  @media (min-width: 1000px) { .c { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; } }
+  .c-text { display: flex; flex-direction: column; gap: 14px; }
+  .num { font: 400 clamp(44px, 4.4vw, 60px)/1 'Gloock', serif; color: var(--butter); }
+  .c h2 { font-size: clamp(28px, 2.6vw, 38px); }
+  .changes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; }
+  .changes li { border-top: 1px solid var(--line); padding-top: 10px; }
+  .c-vis { display: grid; gap: 16px; }
+  .duo { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .use { display: grid; gap: 28px; }
+  .use-row { display: grid; gap: 24px; grid-template-columns: 1fr 1fr .62fr; align-items: end; }
+  @media (max-width: 800px) { .use-row { grid-template-columns: 1fr; } }
+
+  .st { container-type: inline-size; display: grid; place-items: center; padding: 9% 6%; color: var(--fg); background: var(--bg); }
+  .st > svg { width: calc(var(--k, .7) * 100cqi); height: auto; overflow: visible; }
+  .st.big { padding: 10% 6%; box-shadow: inset 0 0 0 1px var(--line); }
+  .st.card { aspect-ratio: 85 / 55; padding: 0; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8), inset 0 0 0 1px var(--line); }
+  .st.card > svg { width: min(calc(var(--k) * 110cqi), 70cqi); max-height: 56%; }
+  .s-aub { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); }
+  .s-egg { --bg: var(--egg); --fg: var(--aub); --acc: var(--bur); }
+  .s-bur { --bg: var(--bur); --fg: var(--creme); --acc: var(--butter); }
+
+  svg.wm { fill: currentColor; }
+  .g { font-family: 'Gloock', Georgia, serif; }
+  .p { font-family: 'Poppins', sans-serif; font-weight: 400; }
+  .ni { font-family: 'Noto Serif Display', serif; font-weight: 300; font-style: italic; }
+  .a { fill: var(--acc); }
+  .ls { stroke: var(--acc); fill: none; }
+  .lf { stroke: currentColor; fill: none; stroke-linecap: round; }
+
+  .bar { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); color: var(--fg); background: var(--bg); height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 28px; border-bottom: 1px solid rgba(244, 227, 161, .4); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .bar .logo svg { height: var(--hh, 26px); width: auto; display: block; overflow: visible; }
+  .bar nav { display: flex; align-items: center; gap: 22px; font: 400 12px/1 'Poppins', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: var(--sand); white-space: nowrap; }
+  .bar nav b { font-weight: 600; background: var(--butter); color: var(--aub); padding: 12px 16px; letter-spacing: 1.8px; }
+  @media (max-width: 700px) { .bar nav span { display: none; } }
+
+  /* Flyer A5 */
+  .flyer { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); container-type: inline-size; aspect-ratio: 148 / 210; background: var(--aub); color: var(--creme); display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; padding: 13% 10% 11%; box-shadow: 0 22px 50px -26px rgba(0, 0, 0, .9), inset 0 0 0 1px var(--line); }
+  .flyer svg { width: min(calc(var(--k) * 120cqi), 76cqi); height: auto; overflow: visible; }
+  .flyer h4 { align-self: center; font-size: 8.2cqi; line-height: 1.12; }
+  .flyer h4 i { font-style: normal; color: var(--butter); }
+  .flyer span { font: 600 3.2cqi/1 'Poppins', sans-serif; letter-spacing: .5cqi; text-transform: uppercase; background: var(--butter); color: var(--aub); padding: 4cqi 6cqi; }
+
+  .sizes { --bg: var(--aub); --fg: var(--creme); --acc: var(--butter); color: var(--fg); background: var(--aub); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 36px 32px; }
+  .sizes svg { height: auto; overflow: visible; }
+
+  /* Monogramme */
+  .research { display: grid; gap: 10px 32px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0 0 40px; padding: 0; list-style: none; font-size: 15px; }
+  .research li { border-top: 1px solid var(--line); padding-top: 10px; }
+  .research b { font-weight: 600; color: var(--butter); }
+  .mgrid { display: grid; gap: 48px 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); border-top: 1px solid var(--line); padding-top: 40px; }
+  .m { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .m h3 { font-size: 24px; }
+  .m h3 span { color: var(--butter); margin-right: 8px; }
+  .m .st.big { aspect-ratio: 4 / 3; }
+  .m .st.big > svg { max-height: 66cqi; }
+  .m .st.card > svg { width: calc(var(--k) * 56cqi); max-height: 40cqi; }
+  .duo > * { min-width: 0; }
+  .fav { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+  .fv { display: block; color: var(--creme); --acc: var(--butter); --bg: var(--aub); fill: currentColor; }
+  .fav > svg { outline: 1px solid rgba(244, 227, 161, .35); border-radius: 12%; }
+  .tab { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--egg); color: #3A2240; border-radius: 9px 9px 0 0; font: 400 12px/1 system-ui, sans-serif; }
+  .tab svg { width: 16px; height: 16px; flex: none; }
+  .sources { margin-top: 48px; font-size: 13px; color: var(--muted); }
+  .sources a { color: var(--muted); }
+</style>
+</head>
+<body>
+{{TEMPLATES}}
+
+<main class="wrap">
+  <div class="head">
+    <p class="kicker">Wortmarke · Runde 5 · <a href="runde-1.html">Runde 1</a> · <a href="runde-2.html">Runde 2</a> · <a href="runde-3.html">Runde 3</a> · <a href="runde-4.html">Runde 4</a> · <a href="index.html">Runde 6</a></p>
+    <h1>8a in vier Fassungen, <i>alles bündig.</i></h1>
+    <p class="lead">Links beginnen K, Linie und B auf derselben Kante, rechts enden a und E auf derselben Kante, und Linie und Unterzeile sind genau gleich lang. Ich habe das bei 7-facher Vergrößerung nachgemessen. Dazu die Variante mit mittiger Unterzeile, einmal mit Linie oben, einmal ohne, einmal mit Linie unten. Am Ende fünf neue Monogramme in Richtung C.</p>
+  </div>
+
+  {{FAVS}}
+
+  <section class="fv-sec">
+    <div class="head">
+      <p class="kicker">Kurzform</p>
+      <h2>Fünf neue Monogramme. <i>In Richtung C.</i></h2>
+      <p class="muted">Alle bauen auf dem auf, was dir an C gefallen hat: die feine Linie mit runden Enden, die die Buchstaben weicher macht. Mal läuft sie anders herum, mal darunter, mal schwillt sie an wie ein Federstrich. A und B stehen zum Vergleich am Ende.</p>
+    </div>
+    <div class="mgrid">{{MONO}}
+    </div>
+  </section>
+</main>
+
+<script>
+  let uid = 0;
+  const clone = (id) => {
+    const svg = document.getElementById(id).content.firstElementChild.cloneNode(true);
+    const n = ++uid;
+    svg.querySelectorAll('[id]').forEach((el) => {
+      const old = el.id; el.id = old + '-' + n;
+      for (const at of ['clip-path', 'mask']) svg.querySelectorAll('[' + at + '="url(#' + old + ')"]').forEach((u) => u.setAttribute(at, 'url(#' + el.id + ')'));
+    });
+    return svg;
+  };
+  document.querySelectorAll('[data-m]').forEach((el) => el.append(clone('m-' + el.dataset.m)));
+  document.querySelectorAll('[data-mono]').forEach((el) => el.append(clone('mo-' + el.dataset.mono)));
+
+  document.querySelectorAll('[data-bar]').forEach((bar) => {
+    const svg = clone('m-' + bar.dataset.bar);
+    if (svg.dataset.head) { svg.setAttribute('viewBox', svg.dataset.head); svg.querySelectorAll('.sub').forEach((n) => n.remove()); }
+    const logo = document.createElement('div');
+    logo.className = 'logo';
+    logo.style.cssText = svg.getAttribute('style');
+    logo.append(svg);
+    const nav = document.createElement('nav');
+    nav.innerHTML = '<span>1:1 Mentoring</span><span>Free Guide</span><span>Über mich</span><b>Strategie-Infocall</b>';
+    bar.append(logo, nav);
+  });
+
+  document.querySelectorAll('[data-flyer]').forEach((el) => {
+    const svg = clone('m-' + el.dataset.flyer);
+    el.style.cssText = svg.getAttribute('style');
+    const h = document.createElement('h4');
+    h.innerHTML = 'Mit deiner Persönlichkeit zum Coaching-Business, <i>das gebucht wird.</i>';
+    const b = document.createElement('span');
+    b.textContent = 'Strategie-Infocall';
+    el.append(svg, h, b);
+  });
+
+  document.querySelectorAll('[data-sizes]').forEach((el) => {
+    [320, 200, 120].forEach((w) => { const svg = clone('m-' + el.dataset.sizes); svg.style.width = w + 'px'; el.append(svg); });
+  });
+
+  document.querySelectorAll('[data-fav]').forEach((el) => {
+    const id = 'f-' + el.dataset.fav;
+    [64, 32, 16].forEach((s) => { const svg = clone(id); svg.setAttribute('width', s); svg.setAttribute('height', s); el.append(svg); });
+    const tab = document.createElement('div');
+    tab.className = 'tab';
+    tab.append(clone(id), 'Katharina Niesche');
+    el.append(tab);
+  });
+</script>
+</body>
+</html>

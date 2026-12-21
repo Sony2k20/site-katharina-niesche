@@ -88,7 +88,14 @@ i, em { font-style: normal; }
 /* ---------- Kopfzeile ---------- */
 .header { position: sticky; top: 0; z-index: 40; background: var(--aubergine); border-bottom: 1px solid rgba(244, 227, 161, .14); }
 .header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: var(--head); }
-.logo { font: var(--hw) 24px/1 var(--serif); color: var(--creme); text-decoration: none; letter-spacing: .5px; white-space: nowrap; }
+/* Wortmarke 8i als SVG: Katharina kursiv, NIESCHE, Linie und BUSINESS MENTORIN (seit 21.12.2026).
+   Farben (Fassung 3, 21.12.2026): Katharina und Linie in Butter, NIESCHE und Unterzeile in Sand wie das Menü. */
+.wordmark { display: block; height: auto; overflow: visible; fill: currentColor; }
+.wordmark-vorname { fill: var(--butter); }
+.wordmark-line { stroke: var(--butter); }
+.logo { display: block; flex: none; color: var(--sand); text-decoration: none; }
+.logo .wordmark { width: 212px; }
+@media (max-width: 760px) { .logo .wordmark { width: 196px; } }
 .nav { display: flex; gap: 32px; align-items: center; }
 .nav a { font: 400 14px/1 var(--sans); letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; color: var(--sand); padding: 12px 0; border-bottom: 1px solid transparent; transition: border-color .4s, color .4s; }
 .nav a:hover { color: var(--butter); border-color: currentColor; }
@@ -342,7 +349,8 @@ i, em { font-style: normal; }
 /* ---------- Footer ---------- */
 .footer { padding-block: 72px 40px; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
-.footer-name { font: var(--hw) clamp(40px, 4.6vw, 60px)/1 var(--serif); color: var(--butter); }
+.footer-mark { color: var(--sand); }
+.footer-mark .wordmark { width: clamp(260px, 32vw, 420px); }
 .footer-cols { display: grid; gap: 32px; padding-top: 48px; font-size: 14px; }
 .footer-cols div { display: flex; flex-direction: column; align-items: flex-start; }
 .footer-cols .tag { margin-bottom: 6px; }

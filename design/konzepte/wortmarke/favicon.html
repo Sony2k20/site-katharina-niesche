@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon · Monogramm C · Katharina Niesche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@300;400;600&display=swap">
+<style>
+  :root { --aub: #2D1330; --bur: #5E1328; --butter: #F4E3A1; --sand: #F7EBC4; --creme: #FBF4E6; --egg: #F1E8D8; --muted: #D2BFCA; --line: rgba(244, 227, 161, .22); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--aub); color: var(--sand); font: 300 16px/1.7 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px) 96px; display: grid; gap: 56px; }
+  h1, h2 { margin: 0; font: 400 1em/1.05 'Gloock', serif; color: var(--creme); text-wrap: balance; }
+  h1 { font-size: clamp(38px, 5vw, 64px); } h2 { font-size: clamp(28px, 3vw, 40px); }
+  h1 i, h2 i { font-style: normal; color: var(--butter); }
+  .kicker { margin: 0 0 16px; font: 600 12px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--butter); }
+  .kicker a { color: inherit; }
+  p { margin: 0; max-width: 70ch; text-wrap: pretty; }
+  .muted { color: var(--muted); }
+  .cap { font: 600 11px/1.4 'Poppins', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+  section { display: grid; gap: 24px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .row { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+  .col { display: grid; gap: 14px; min-width: 0; }
+  .tabs { border-radius: 12px 12px 0 0; padding: 10px 10px 0; display: flex; gap: 4px; }
+  .tabs.light { background: #DEE1E6; } .tabs.dark { background: #202124; }
+  .t { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 9px 9px 0 0; font: 400 12px/1 system-ui, sans-serif; white-space: nowrap; }
+  .light .t { color: #3c4043; } .light .t.on { background: #fff; color: #202124; }
+  .dark .t { color: #9aa0a6; } .dark .t.on { background: #35363a; color: #e8eaed; }
+  .t canvas { width: 16px; height: 16px; flex: none; }
+  .url { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font: 400 13px/1 system-ui, sans-serif; border-radius: 0 0 12px 12px; }
+  .light + .url { background: #fff; color: #202124; } .dark + .url { background: #35363a; color: #e8eaed; }
+  .url canvas { width: 16px; height: 16px; }
+  .sizes { display: flex; align-items: end; gap: 18px; flex-wrap: wrap; }
+  .sizes figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .sizes figcaption { font: 600 10px/1 'Poppins'; letter-spacing: 2px; color: var(--muted); }
+  .home { width: 90px; height: 90px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px -12px rgba(0,0,0,.7); }
+  .home canvas { width: 90px; height: 90px; display: block; }
+  .big canvas { width: 100%; max-width: 320px; aspect-ratio: 1; display: block; border-radius: 18%; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div>
+    <p class="kicker">Wortmarke · Favicon · <a href="index.html">zurück zu Runde 6</a></p>
+    <h1>Dein Monogramm im Browser-Tab. <i>Burgundy und Creme.</i></h1>
+  </div>
+  <p class="lead">Burgundy als Fläche, das Monogramm in Creme. Weiß gibt es in deinem Design nicht, Creme ist das Weiß deiner Marke, genau wie beim Logo auf dunklem Grund. Links das Monogramm genau wie C, rechts optisch angepasst: Klein bekommt die feine Linie mehr Kraft, damit sie im Tab nicht verschwindet.</p>
+
+  <section>
+    <div class="row">
+      <div class="col" data-v="orig">
+        <h2>1 · <i>Genau wie C</i> · gewählt</h2>
+        <p class="muted">Gleiche Linie in jeder Größe.</p>
+      </div>
+      <div class="col" data-v="opt">
+        <h2>2 · <i>Optisch angepasst</i></h2>
+        <p class="muted">Bis 48 Pixel ist die Linie etwa dreimal so kräftig, die Buchstaben etwas größer im Feld. Ab 180 Pixel, also auf dem Handy-Homescreen, wieder die feine Linie wie in C.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const C = { bur: '#5E1328', creme: '#FBF4E6' };
+  const DX = 436;                     // N gegen K verschoben, wie im Monogramm C
+  // Feine Linie aus C (Buchstaben-Koordinaten, Schriftgröße 1000, Großbuchstaben y 0 bis 750)
+  const curve = (ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(140, 990); ctx.bezierCurveTo(330, 860, 480, 560, 600, 380); ctx.bezierCurveTo(720, 200, 880, -60, 1060, -190);
+    ctx.moveTo(140, 990); ctx.bezierCurveTo(100, 1016, 56, 1020, 36, 992);
+    ctx.moveTo(1060, -190); ctx.bezierCurveTo(1100, -216, 1144, -220, 1164, -192);
+  };
+  // Optionen: lw Linienstärke, r Radius der Tropfen, fill Anteil der Kachel, round Ecken (Anteil)
+  function draw(cv, px, o) {
+    cv.width = px; cv.height = px;
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, px, px);
+    ctx.fillStyle = C.bur;
+    ctx.beginPath(); ctx.roundRect(0, 0, px, px, px * o.round); ctx.fill();
+    // Rahmen des Monogramms mit Linie: x 15 bis 1194, y -221 bis 1012
+    const bw = 1179, bh = 1233, cx = 604.5, cy = 395.5;
+    const k = (px * o.fill) / Math.max(bw, bh);
+    ctx.save();
+    ctx.translate(px / 2, px / 2); ctx.scale(k, k); ctx.translate(-cx, -cy);
+    ctx.fillStyle = C.creme; ctx.strokeStyle = C.creme;
+    ctx.font = '400 1000px Gloock';
+    ctx.fillText('K', 0, 750);
+    ctx.save();
+    ctx.beginPath();                  // nur rechts der linken Kante der N-Diagonale zeichnen
+    ctx.moveTo(DX + 61 - .786 * 30, -30); ctx.lineTo(DX + 2000, -30); ctx.lineTo(DX + 2000, 800); ctx.lineTo(DX + 61 + .786 * 800, 800);
+    ctx.closePath(); ctx.clip();
+    ctx.fillText('N', DX, 750);
+    ctx.restore();
+    ctx.lineWidth = o.lw; ctx.lineCap = 'round'; curve(ctx); ctx.stroke();
+    for (const [x, y] of [[40, 984], [1160, -196]]) { ctx.beginPath(); ctx.arc(x, y, o.r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    return cv;
+  }
+  const V = {
+    orig: (px) => ({ lw: 15, r: 25, fill: .74, round: px >= 180 ? 0 : .2 }),
+    opt: (px) => px <= 48 ? { lw: 46, r: 52, fill: .86, round: .2 } : { lw: 18, r: 28, fill: .78, round: px >= 180 ? 0 : .2 },
+  };
+  const icon = (v, px) => draw(document.createElement('canvas'), px * (px <= 48 ? 2 : 1), V[v](px));  // klein doppelt aufgelöst für scharfe Bildschirme
+
+  document.fonts.load('400 100px Gloock').then(() => {
+    document.querySelectorAll('[data-v]').forEach((col) => {
+      const v = col.dataset.v;
+      for (const mode of ['light', 'dark']) {
+        const tabs = document.createElement('div'); tabs.className = 'tabs ' + mode;
+        const on = document.createElement('div'); on.className = 't on'; on.append(icon(v, 16), 'Katharina Niesche · Business Mentorin');
+        const off = document.createElement('div'); off.className = 't'; off.append('Posteingang');
+        tabs.append(on, off);
+        const url = document.createElement('div'); url.className = 'url'; url.append(icon(v, 16), 'katharinaniesche.de');
+        col.append(tabs, url);
+      }
+      const sizes = document.createElement('div'); sizes.className = 'sizes';
+      for (const px of [16, 32, 48]) {
+        const f = document.createElement('figure'); const c = icon(v, px); c.style.width = c.style.height = px + 'px';
+        const cap = document.createElement('figcaption'); cap.textContent = px + ' PX'; f.append(c, cap); sizes.append(f);
+      }
+      const hf = document.createElement('figure'); const h = document.createElement('div'); h.className = 'home'; h.append(icon(v, 180));
+      const hc = document.createElement('figcaption'); hc.textContent = 'HANDY'; hf.append(h, hc); sizes.append(hf);
+      col.append(sizes);
+      const big = document.createElement('div'); big.className = 'big'; big.append(icon(v, 512)); col.append(big);
+    });
+    // Für den Export: PNG-Daten der Fassung 1 (gewählt am 21.12.2026: feine Linie wie C)
+    window.exportIcons = () => Object.fromEntries([16, 32, 48, 180, 512].map((px) => [px, draw(document.createElement('canvas'), px, V.orig(px)).toDataURL('image/png')]));
+  });
+</script>
+</body>
+</html>
