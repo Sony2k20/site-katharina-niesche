@@ -1,0 +1,20 @@
+---
+import { links } from '../../data/links';
+---
+
+<section class="section fit s s-but" id="anmelden">
+  <div class="wrap closing gd-closing reveal">
+    <h2>Dein Profil, <i>mit den Augen deiner Wunschkunden.</i></h2>
+    <p class="promise promise-lines"><span>Kostenlos und in etwa einer Stunde gemacht.</span><span>Nicht noch ein Kurs und kein Video-Marathon.</span></p>
+    <div class="gd-get"><p class="tag">Das bekommst du</p><ul class="gd-points"><li>9 Stationen, an denen du dein Profil mit den Augen deiner Wunschkunden checkst</li><li>Felder, in denen du direkt an deinem Profil arbeitest</li><li>Zum Ausfüllen am Laptop oder ausgedruckt</li></ul></div>
+    <div class="gd-signup" data-signup>
+      
+      <form class="gd-form" action="#" method="post">
+        <div class="gd-field"><label for="unten-vorname">Vorname*</label><input id="unten-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
+        <div class="gd-field"><label for="unten-mail">E-Mail-Adresse*</label><input id="unten-mail" name="email" type="email" autocomplete="email" required></div>
+        <label class="gd-consent"><input type="checkbox" name="einwilligung" required><span class="gd-box" aria-hidden="true"></span>Ich möchte den Guide und deinen Newsletter mit Impulsen, Podcastfolgen und Terminen per Mail bekommen. Abmelden kann ich mich jederzeit. Mehr dazu in der <a href={links.datenschutz}>Datenschutzerklärung</a>.*</label>
+        <button class="btn" type="submit">Guide per Mail holen</button>
+      </form>
+    </div>
+  </div>
+</section>

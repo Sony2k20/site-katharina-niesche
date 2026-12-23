@@ -1,0 +1,23 @@
+---
+import { links } from '../../data/links';
+---
+
+<section class="section s s-bur" id="liste">
+  <div class="wrap vs-list-grid">
+    <div class="stack stack-26 reveal">
+      <p class="kicker"><span>02</span><span class="line"></span><span>Immer als Erste</span></p>
+      <h2 class="h2">Du willst nichts verpassen? <i>Dann trag dich ein.</i></h2>
+      <p class="lead">Du schaust ja nicht ständig auf dieser Seite vorbei. Deshalb bekommst du eine Mail, sobald ein neues Webinar, ein Workshop oder ein Retreat steht. Und zwar bevor ich es irgendwo anders ankündige.</p>
+      <ul class="gd-points"><li>Neue Termine erfährst du als Erste.</li><li>Post nur, wenn es wirklich etwas Neues gibt.</li><li>Abmelden geht mit einem Klick.</li></ul>
+    </div>
+    <div class="reveal"><div class="gd-signup" data-signup>
+      <p class="gd-form-title">Ich will dabei sein</p>
+      <form class="gd-form" action="#" method="post">
+        <div class="gd-field"><label for="liste-vorname">Vorname*</label><input id="liste-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
+        <div class="gd-field"><label for="liste-mail">E-Mail-Adresse*</label><input id="liste-mail" name="email" type="email" autocomplete="email" required></div>
+        <label class="gd-consent"><input type="checkbox" name="einwilligung" required><span class="gd-box" aria-hidden="true"></span>Ich möchte per Mail erfahren, wenn es neue Webinare, Workshops oder Retreats gibt. Abmelden kann ich mich jederzeit. Mehr dazu in der <a href={links.datenschutz}>Datenschutzerklärung</a>.*</label>
+        <button class="btn" type="submit">Als Erste informiert werden</button>
+      </form>
+    </div></div>
+  </div>
+</section>

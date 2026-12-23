@@ -1,5 +1,7 @@
 ---
 import '@fontsource/gloock/400.css';
+// Nur für „Katharina“ in der Wortmarke
+import '@fontsource/noto-serif-display/latin-300-italic.css';
 import '@fontsource/poppins/300.css';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/600.css';
@@ -10,10 +12,16 @@ import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
+  /** Nicht in Suchmaschinen (404 und Anmeldeseiten) */
+  noindex?: boolean;
+  /** Klasse am <main>, wenn die ganze Seite ein eigenes Layout hat */
+  mainClass?: string;
+  /** Ohne Kopfzeile und Footer (Linktree) */
+  ohneRahmen?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false, mainClass, ohneRahmen = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,16 +30,22 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <script>
       import '../scripts/website.js';
     </script>
   </head>
   <body>
-    <Header />
-    <main>
+    {!ohneRahmen && <Header />}
+    <main class={mainClass}>
       <slot />
     </main>
-    <Footer />
+    <slot name="danach" />
+    {!ohneRahmen && <Footer />}
   </body>
 </html>

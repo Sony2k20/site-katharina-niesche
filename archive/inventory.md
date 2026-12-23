@@ -29,7 +29,7 @@ Neu erfassen: `cd tools/capture && npm install && npm run capture` (einzelne Sei
 | Pfad | Inhalt | Wix-Funktion | Neubau in |
 |---|---|---|---|
 | `/` | Startseite | – (Podcast-Laufband, Video im Mentoring-Teaser) | Phase 2 |
-| `/1-1-business-aufbau` | Verkaufsseite 1:1-Mentoring | – (CTAs → Buchung) | Phase 3 |
+| `/1-1-business-aufbau` | Verkaufsseite 1:1-Mentoring | – (CTAs → Buchung) | Phase 3, aufgeteilt in `/neubau` und `/umbau`. Die alte Adresse leitet beim Launch auf `/#wege` weiter (entschieden 23.12.2026) |
 | `/ueber-mich` | Story (Bank, Unfall, Pause, Neustart, Werte, Ziele) | – | Phase 3 |
 | `/veranstaltungen` | WE ARE WORTHY Retreat + Bildergalerie | – (Buchung per Google-Drive-PDF) | Phase 3 |
 | `/linktree` | Link-Seite für Instagram-Bio | – | Phase 3 |

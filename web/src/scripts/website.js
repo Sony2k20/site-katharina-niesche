@@ -1,3 +1,5 @@
+import { links } from '../data/links';
+
 // Gemeinsames Verhalten aller Seiten · Katharina Niesche
 // Handy-Menü, sanftes Einblenden beim Scrollen (mit Staffelung), Pausenknopf für das Laufband.
 // Beschreibung: DESIGN.md im Hauptordner.
@@ -493,4 +495,445 @@ document.documentElement.classList.add('js');
     }));
     update(false);
   });
+})();
+
+// Bausteine der Über-mich-Seite. Jeder Teil läuft nur, wenn die Seite den Baustein hat. Beschreibung: DESIGN.md im Hauptordner.
+(() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+  // Roter Faden [data-faden]: die Linie füllt sich bis zur Lesehöhe, erreichte Kapitel bekommen einen leuchtenden Punkt
+  const tracks = [...document.querySelectorAll('[data-faden]')].map((track) => ({
+    line: track.querySelector('[data-line]'), track, chs: [...track.querySelectorAll('[data-ch]')],
+  }));
+  if (tracks.length) {
+    let queued = false;
+    const frame = () => {
+      queued = false;
+      const mark = window.innerHeight * 0.55;
+      tracks.forEach(({ line, track, chs }) => {
+        if (still.matches) { line.style.setProperty('--p', 1); chs.forEach((c) => c.classList.add('is-on')); return; }
+        const r = track.getBoundingClientRect();
+        line.style.setProperty('--p', clamp01((mark - r.top) / r.height).toFixed(4));
+        chs.forEach((c) => c.classList.toggle('is-on', c.querySelector('[data-dot]').getBoundingClientRect().top < mark));
+      });
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    still.addEventListener('change', request);
+    request();
+  }
+
+  // Getippte Frage [data-type]: der ganze Satz steht von Anfang an da (der Rest unsichtbar), damit nichts springt
+  document.querySelectorAll('[data-type]').forEach((el) => {
+    const text = el.textContent.trim();
+    if (still.matches) { el.classList.add('is-done'); return; }
+    const on = document.createElement('span');
+    const off = document.createElement('span');
+    on.className = 'um-on';
+    off.className = 'um-off';
+    off.textContent = text;
+    el.replaceChildren(on, off);
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      let i = 0;
+      setTimeout(function step() {
+        i += 1;
+        on.textContent = text.slice(0, i);
+        off.textContent = text.slice(i);
+        if (i < text.length) setTimeout(step, text[i - 1] === ' ' ? 120 : 70 + Math.random() * 50);
+        else el.classList.add('is-done');
+      }, 500);
+    }, { threshold: 1, rootMargin: '0px 0px -20% 0px' });
+    io.observe(el);
+  });
+
+  // Zahl zählt hoch [data-count], sobald sie ins Bild kommt
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const to = Number(el.dataset.count);
+    if (still.matches) return;
+    el.textContent = '0';
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const run = (t) => {
+        const k = clamp01((t - t0) / 1600);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }, { threshold: 0.6 });
+    io.observe(el);
+  });
+})();
+
+// Bausteine der Free-Guide-Seite. Jeder Teil läuft nur, wenn die Seite den Baustein hat. Beschreibung: DESIGN.md im Hauptordner.
+(() => {
+  // Anmeldung [data-signup]: Designvorlage. Nach dem Absenden geht es auf postfach.html, verschickt wird noch nichts.
+  // Die echte Anmeldung (Bestätigungsmail, Newsletter, Guide per Mail) kommt mit dem Newsletter-Tool in Phase 4.
+  // Name und Adresse landen nicht in der Adresse der Seite. Gemerkt wird nur, von welchem Formular du kamst.
+  document.querySelectorAll('[data-signup]').forEach((box) => {
+    const form = box.querySelector('form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const section = box.closest('section[id]');
+      try { sessionStorage.setItem('signup-back', location.pathname + (section ? `#${section.id}` : '')); } catch (_) {}
+      location.href = links.postfach;
+    });
+  });
+
+  // „Vertippt? Nochmal eintragen“ auf postfach.html [data-back]: zurück zu dem Formular, von dem du kamst.
+  document.querySelectorAll('[data-back]').forEach((a) => {
+    let back = null;
+    try { back = sessionStorage.getItem('signup-back'); } catch (_) {}
+    if (back && /^\/[\w-]+\/?(#[\w-]+)?$/.test(back)) a.href = back;
+  });
+
+  // Mini-Selbstcheck [data-gcheck]: mit jedem Haken wandert die Linie weiter, darunter steht die Tendenz.
+  // Die Haken bleiben nur auf der Seite und werden nirgends gespeichert oder verschickt.
+  document.querySelectorAll('[data-gcheck]').forEach((ck) => {
+    const items = [...ck.querySelectorAll('.ck-list button')];
+    const meter = ck.querySelector('.gd-meter');
+    const labels = [...ck.querySelectorAll('.gd-meter-labels span')];
+    const out = ck.querySelector('.gd-out');
+    const verdict = out.querySelector('.gd-verdict');
+    const text = out.querySelector('.gd-out-text');
+    const go = out.querySelector('[data-gcheck-go]');
+    const call = out.querySelector('[data-gcheck-call]');
+    const on = (b) => b.getAttribute('aria-pressed') === 'true';
+    let last = -1;
+    const update = (animate) => {
+      const n = items.filter(on).length;
+      meter.style.setProperty('--m', (n / items.length).toFixed(3));
+      meter.classList.toggle('is-full', n >= 4);
+      const level = n === 0 ? -1 : n <= 1 ? 0 : n <= 3 ? 1 : 2;
+      labels.forEach((l, i) => l.classList.toggle('is-on', i === level));
+      if (level === last) return;
+      last = level;
+      const say = [
+        ['Dann bist du wahrscheinlich <i>schon weiter.</i>', 'Wenn es trotzdem nicht bucht, liegt es oft tiefer als an deinem Profil. Lass uns im Strategie-Infocall schauen, woran es hakt.'],
+        ['Der Guide gibt dir den Blick von außen, <i>der dir gerade fehlt.</i>', 'Du gehst dein Profil einmal mit den Augen deiner Wunschkunden durch und weißt danach, wo du ansetzt.'],
+        ['Der Guide ist <i>genau für dich.</i>', 'Hol ihn dir und schau dir dein Profil an, wie deine Wunschkunden es sehen.'],
+      ];
+      if (level < 0) { verdict.innerHTML = 'Setz deine Haken. <i>Die Linie zeigt dir die Tendenz.</i>'; text.textContent = 'Deine Haken bleiben in deinem Browser.'; }
+      else { verdict.innerHTML = say[level][0]; text.textContent = say[level][1]; }
+      go.hidden = level < 1;
+      call.hidden = level !== 0;
+      if (animate) { out.classList.remove('is-new'); void out.offsetWidth; out.classList.add('is-new'); }
+    };
+    items.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(!on(b))); update(true); }));
+    update(false);
+  });
+})();
+
+// ================================================================ Free Guide: das gezeichnete Handy (Abschnitt 02), freigegeben am 09.12.2026
+// Der Abschnitt bleibt beim Scrollen stehen (Laptop und Smartphone), Moment für Moment:
+// 1 Profilbild, 2 Bio, 3 Reel, 4 Kommentare, 5 zurück aufs Profil, die DMs kommen rein.
+// Bei reduzierter Bewegung steht er nicht, dann wählt man die Momente in einer Liste.
+// Dazu Abschnitt 04: fünf Fragen, nach jeder Antwort ein kurzer Impuls.
+(() => {
+  const mq = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const head = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 84;
+  const jobs = [];
+
+  // ---------- Abschnitt 02 ----------
+  document.querySelectorAll('[data-hd]').forEach((sec) => {
+    const pin = sec.querySelector('.hd-pin');
+    const fors = [...sec.querySelectorAll('[data-for]')];
+    const gos = [...sec.querySelectorAll('[data-hd-go]')];
+    const phone = sec.querySelector('.hd-art .hd-phone');
+    let step = 0;
+
+    const set = (n) => {
+      if (n === step) return;
+      step = n;
+      sec.dataset.step = String(n);
+      fors.forEach((el) => {
+        const f = Number(el.dataset.for);
+        el.classList.toggle('is-now', f === n);
+        el.classList.toggle('is-past', f < n);
+      });
+      gos.forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.hdGo) === n)));
+    };
+
+    // Rahmen zeichnet sich einmal auf, sobald der Abschnitt ins Bild kommt
+    const seen = () => {
+      if (sec.classList.contains('is-in') || sec.getBoundingClientRect().top > window.innerHeight * 0.7) return;
+      sec.classList.add('is-in');
+      if (!phone) return;
+      phone.querySelectorAll('.hd-frame [pathLength]').forEach((ln) => {
+        if (still.matches) { ln.style.strokeDashoffset = '0'; return; }
+        const d = parseFloat(ln.style.getPropertyValue('--d')) || 0;
+        ln.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1600, delay: 100 + d * 220, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'forwards' });
+      });
+    };
+    set(1);
+
+    const per = () => window.innerHeight * 0.62;
+    const measure = () => {
+      const on = mq.matches;
+      sec.classList.toggle('is-pinned', on);
+      sec.style.height = on ? `${pin.offsetHeight + 4 * per() + window.innerHeight * 0.4}px` : '';
+    };
+    const tick = () => {
+      seen();
+      if (!sec.classList.contains('is-pinned')) return;
+      const t = (head() - sec.getBoundingClientRect().top) / per();
+      set(Math.max(1, Math.min(5, 1 + Math.floor(t))));
+    };
+    gos.forEach((b) => b.addEventListener('click', () => {
+      const n = Number(b.dataset.hdGo);
+      if (sec.classList.contains('is-pinned')) {
+        window.scrollTo({ top: window.scrollY + sec.getBoundingClientRect().top - head() + (n - 1) * per() + 4, behavior: 'smooth' });
+        return;
+      }
+      set(n);
+    }));
+    jobs.push({ measure, tick });
+  });
+
+  const all = () => { jobs.forEach((j) => j.measure()); jobs.forEach((j) => j.tick()); };
+  let raf = 0;
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; jobs.forEach((j) => j.tick()); }); }, { passive: true });
+  window.addEventListener('resize', all);
+  [mq, still].forEach((m) => m.addEventListener('change', all));
+  window.addEventListener('load', all);
+  if (document.fonts) document.fonts.ready.then(all);
+  all();
+
+  // ---------- Abschnitt 04: fünf Fragen, nach jeder Antwort ein Impuls ----------
+  // Je Frage: [Antwort „Ja, genau“, Antwort „Eher nicht“], jeweils [kurz und warm, Impuls]
+  const FB = [
+    [['Stark, dass du dranbleibst.', 'So viel Effort ist schon die halbe Miete. Wenn trotzdem wenig zurückkommt, liegt es selten an der Menge. Oft fehlt nur ein Puzzlestück, das deine Wunschkunden sofort sehen und du nicht.'],
+      ['Wie schön, bei dir kommt schon was zurück.', 'Dann lohnt sich der Blick, warum genau. Wer versteht, was funktioniert, kann es öfter machen.']],
+    [['Inspiration holen ist gut.', 'Pass nur auf, dass du nicht ins Kopieren rutschst. Du siehst bei anderen nur das fertige Ergebnis. Groß geworden sind sie, weil sie ihren eigenen Weg gefunden haben.'],
+      ['Richtig gut, du bleibst bei dir.', 'Genau das macht dich wiedererkennbar. Deine Wunschkunden folgen dir, weil du anders bist, nicht weil du aussiehst wie alle.']],
+    [['Ehrliche Antwort.', 'Von innen sieht man das kaum. Du kennst deine ganze Geschichte, deine Wunschkunden sehen nur ein paar Kacheln und eine Bio. Genau diesen Blick holst du dir mit dem Guide.'],
+      ['Du weißt, wer du bist.', 'Bleibt nur die Frage, ob deine Wunschkunden das genauso sehen. Mit dem Guide prüfst du es Station für Station.']],
+    [['Total verständlich.', 'Mit dem Guide legst du direkt los, kostenlos und in deinem Tempo.'],
+      ['Du willst lieber mit Begleitung starten?', 'Dann lass uns im Strategie-Infocall schauen, wo du gerade stehst und was dein nächster Schritt ist.']],
+    [['Dann bist du hier richtig.', 'Der Guide nimmt dich mit auf den Weg deiner Wunschkunden, vom ersten Blick bis zum Link in deiner Bio.'],
+      ['Auch okay.', 'Manchmal ist gerade nicht der Moment. Der Guide läuft dir nicht weg.']],
+  ];
+  const SAY = [
+    ['Dann bist du wahrscheinlich <i>schon weiter.</i>', 'Wenn es trotzdem nicht bucht, liegt es oft tiefer als an deinem Profil. Lass uns im Strategie-Infocall schauen, woran es hakt.'],
+    ['Der Guide gibt dir den Blick von außen, <i>der dir gerade fehlt.</i>', 'Du gehst dein Profil einmal mit den Augen deiner Wunschkunden durch und weißt danach, wo du ansetzt.'],
+    ['Der Guide ist <i>genau für dich.</i>', 'Hol ihn dir und schau dir dein Profil an, wie deine Wunschkunden es sehen.'],
+  ];
+  const show = (out, verdict, text, { go = false, call = false } = {}) => {
+    out.querySelector('.gd-verdict').innerHTML = verdict;
+    out.querySelector('.gd-out-text').textContent = text;
+    out.querySelector('[data-go]').hidden = !go;
+    out.querySelector('[data-call]').hidden = !call;
+    out.classList.remove('is-new'); void out.offsetWidth; out.classList.add('is-new');
+  };
+  const level = (n, max) => (n / max <= 0.25 ? 0 : n / max <= 0.65 ? 1 : 2);
+
+  document.querySelectorAll('[data-gq]').forEach((box) => {
+    const qs = [...box.querySelectorAll('.gq-q')];
+    const bars = [...box.querySelectorAll('.gq-bars span')];
+    const stage = box.querySelector('.gq-stage');
+    const ans = box.querySelector('.gq-ans');
+    const fb = box.querySelector('.gq-fb');
+    const next = box.querySelector('.gq-next');
+    const res = box.querySelector('.gq-result');
+    const count = box.querySelector('.gq-count');
+    let i = 0;
+    let yes = 0;
+    const draw = () => {
+      qs.forEach((q, k) => q.classList.toggle('is-on', k === i));
+      bars.forEach((b, k) => { b.classList.toggle('is-past', k < i); b.classList.toggle('is-now', k === i); });
+      count.textContent = `Frage ${i + 1} von ${qs.length}`;
+      ans.hidden = false;
+      fb.hidden = true;
+    };
+    const finish = () => {
+      bars.forEach((x) => { x.classList.add('is-past'); x.classList.remove('is-now'); });
+      stage.hidden = true;
+      res.hidden = false;
+      // Frage 4 „Eher nicht“ heißt: lieber mit Begleitung, dann zeigen wir den Infocall mit an
+      const lv = level(yes, qs.length);
+      show(res.querySelector('.gd-out'), SAY[lv][0], SAY[lv][1], { go: lv >= 1, call: lv === 0 || box.dataset.withHelp === '1' });
+      res.querySelector('.gd-verdict').focus?.();
+    };
+    ans.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const a = Number(b.dataset.a);
+      yes += a;
+      if (i === 3) box.dataset.withHelp = a ? '0' : '1';
+      const [h, t] = FB[i][a ? 0 : 1];
+      fb.querySelector('.gq-fb-h').textContent = h;
+      fb.querySelector('.gq-fb-t').textContent = t;
+      next.textContent = i + 1 < qs.length ? 'Nächste Frage' : 'Zu deinem Ergebnis';
+      ans.hidden = true;
+      fb.hidden = false;
+      bars[i].classList.add('is-past');
+      next.focus();
+    }));
+    next.addEventListener('click', () => {
+      i += 1;
+      if (i < qs.length) { draw(); ans.querySelector('button').focus(); return; }
+      finish();
+    });
+    box.querySelector('.gq-again').addEventListener('click', () => {
+      i = 0; yes = 0; box.dataset.withHelp = '0'; stage.hidden = false; res.hidden = true; draw();
+      ans.querySelector('button').focus();
+    });
+    draw();
+  });
+})();
+
+// Free Guide · Hero [data-show]: Notebook, Tablet und Papier zeichnen sich (CSS über .is-play), dann gehen die Bildschirme an.
+// Hier nur die Zeitpunkte: data-on-at schaltet .is-on (Papier, Haken), data-point lässt den Zeiger ins Feld klicken,
+// data-type tippt Lenas erste Zeile ein (data-at Start, data-cps Millisekunden pro Buchstabe). Alles in ms ab Start.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-show]').forEach((show) => {
+    const fields = [...show.querySelectorAll('[data-type]')];
+    const timed = [...show.querySelectorAll('[data-on-at]')];
+    if (still) {
+      fields.forEach((f) => { f.textContent = f.dataset.type; });
+      timed.forEach((el) => el.classList.add('is-on'));
+      return;
+    }
+    const later = (ms, fn) => setTimeout(fn, ms);
+    const ptr = show.querySelector('.gd-sh-pointer');
+    const place = (x, y) => { ptr.style.setProperty('--px', `${x}px`); ptr.style.setProperty('--py', `${y}px`); };
+    const home = () => { const s = ptr.parentElement; place(s.clientWidth * .78, s.clientHeight * .82); };
+    if (ptr) home();
+    const play = () => {
+      show.classList.add('is-play');
+      timed.forEach((el) => later(+el.dataset.onAt, () => el.classList.add('is-on')));
+      fields.forEach((f) => {
+        if (ptr && f.dataset.point) {
+          const t = +f.dataset.point;
+          later(t - 900, () => ptr.classList.add('is-show'));
+          later(t - 750, () => {
+            const s = ptr.parentElement.getBoundingClientRect(), r = f.getBoundingClientRect();
+            const k = ptr.parentElement.clientWidth / s.width || 1;
+            place((r.left - s.left + r.width * .05) * k, (r.top - s.top + r.height * .45) * k);
+          });
+          later(t - 60, () => { ptr.classList.add('is-click'); f.classList.add('is-focus'); });
+          later(t + 90, () => ptr.classList.remove('is-click'));
+          later(t + 700, () => ptr.classList.remove('is-show'));
+        }
+        const text = f.dataset.type, at = +f.dataset.at, cps = +(f.dataset.cps || 30);
+        later(at, () => f.classList.add('is-typing'));
+        for (let n = 1; n <= text.length; n++) later(at + n * cps, () => { f.textContent = text.slice(0, n); });
+        later(at + text.length * cps + 200, () => f.classList.remove('is-typing', 'is-focus'));
+      });
+    };
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); later(350, play); }
+    }, { threshold: .35 });
+    io.observe(show);
+  });
+})();
+
+/* ===== Veranstaltungen: Ticket [.tx] (freigegeben am 16.12.2026) =====
+   Zeichnet jede Ticket-Hälfte als eigene SVG-Form: runde Ecken außen, Kerben und halbe Stanzlöcher
+   an der Perforation. Beide Hälften teilen dieselben Punkte, darum passen sie zusammen und bleiben
+   auch abgerissen vollständige Formen. Am Handy liegt der Abschnitt unter dem Ticket. */
+(() => {
+  const tickets = document.querySelectorAll('.tx');
+  if (!tickets.length) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 18;      // runde Ecke außen
+  const N = 16;      // Kerbe an der Perforation
+  const STEP = 15;   // Abstand der Stanzlöcher
+  const HOLE = 3.5;  // Radius der Stanzlöcher
+
+  // Kante entlang der Perforation. vertical: Naht senkrecht (x fest), sonst waagerecht (y fest).
+  function seamEdge(vertical, fixed, len, ascending) {
+    const P = (t) => (vertical ? `${fixed} ${t}` : `${t} ${fixed}`);
+    const span = len - 2 * N;
+    const n = Math.max(1, Math.floor(span / STEP));
+    const pad = (span - (n - 1) * STEP) / 2;
+    let pts = Array.from({ length: n }, (_, j) => N + pad + j * STEP);
+    if (!ascending) pts = pts.reverse();
+    return pts.map((t) => {
+      const a = ascending ? t - HOLE : t + HOLE;
+      const b = ascending ? t + HOLE : t - HOLE;
+      return `L ${P(a)} A ${HOLE} ${HOLE} 0 0 0 ${P(b)}`;
+    }).join(' ');
+  }
+
+  // Form im Uhrzeigersinn. seam: Seite mit Perforation ('right' | 'left' | 'top' | 'bottom').
+  function shape(w, h, seam) {
+    const notch = {
+      tl: seam === 'left' || seam === 'top', tr: seam === 'right' || seam === 'top',
+      br: seam === 'right' || seam === 'bottom', bl: seam === 'left' || seam === 'bottom',
+    };
+    const c = (k) => (notch[k] ? N : R);
+    const arc = (k, x, y) => `A ${c(k)} ${c(k)} 0 0 ${notch[k] ? 0 : 1} ${x} ${y}`;
+    const side = (name, x, y, vertical, fixed, len, asc) =>
+      (seam === name ? seamEdge(vertical, fixed, len, asc) + ' ' : '') + `L ${x} ${y}`;
+    return [
+      `M ${c('tl')} 0`,
+      side('top', w - c('tr'), 0, false, 0, w, true),
+      arc('tr', w, c('tr')),
+      side('right', w, h - c('br'), true, w, h, true),
+      arc('br', w - c('br'), h),
+      side('bottom', c('bl'), h, false, h, w, false),
+      arc('bl', 0, h - c('bl')),
+      side('left', 0, c('tl'), true, 0, h, false),
+      arc('tl', c('tl'), 0),
+      'Z',
+    ].join(' ');
+  }
+
+  function pathFor(piece) {
+    let svg = piece.querySelector(':scope > .tx-svg');
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'tx-svg');
+      svg.setAttribute('aria-hidden', 'true');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', 'tx-shape');
+      svg.append(p);
+      piece.prepend(svg);
+    }
+    return svg;
+  }
+
+  function draw(tx) {
+    const main = tx.querySelector('.tx-main');
+    const stub = tx.querySelector('.tx-stub');
+    const stacked = stub.offsetTop >= main.offsetTop + main.offsetHeight - 2;
+    tx.classList.toggle('is-stacked', stacked);
+    for (const [piece, seam] of [[main, stacked ? 'bottom' : 'right'], [stub, stacked ? 'top' : 'left']]) {
+      const w = piece.offsetWidth, h = piece.offsetHeight;
+      const svg = pathFor(piece);
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.firstChild.setAttribute('d', shape(w, h, seam));
+    }
+  }
+
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => draw(e.target)));
+  tickets.forEach((tx) => { draw(tx); ro.observe(tx); });
+  if (document.fonts) document.fonts.ready.then(() => tickets.forEach(draw));
+})();
+
+// Rechtliches (Impressum, Datenschutz): Inhaltsverzeichnis neben dem Text.
+// Es läuft mit, bis das Textende unten am Bildschirm ankommt (siehe .rt-toc-col in website.css),
+// und hebt den Abschnitt hervor, der gerade gelesen wird (aria-current).
+(() => {
+  const toc = document.querySelector('.rt-toc');
+  if (!toc) return;
+  const col = toc.parentElement;
+  const setHeight = () => col.style.setProperty('--toc-h', `${toc.offsetHeight}px`);
+  setHeight();
+  new ResizeObserver(setHeight).observe(toc);
+
+  const links = [...toc.querySelectorAll('a')];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const mark = (id) => links.forEach((a) => a.setAttribute('aria-current', String(a === byId.get(id))));
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) mark(e.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
 })();

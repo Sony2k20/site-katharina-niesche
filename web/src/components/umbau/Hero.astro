@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import lilaJacke from '../../images/lila-jacke.jpg';
+---
+
+<section class="h1-stage s s-bur" id="start">
+  <Image src={lilaJacke} alt="Katharina Niesche in lila Jacke, lacht und öffnet beide Hände" style="object-position:62% 30%" fetchpriority="high" loading="eager" />
+  <div class="wrap"><div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Business is Calling · Umbau · 1:1 Mentoring</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Dein Business</span></span><span class="ln"><span>hast du schon.</span></span><span class="ln"><span><i>Zeit, gebucht</i></span></span><span class="ln"><span><i>zu werden.</i></span></span></h1>
+      <p class="lead">In 4 Monaten machen wir aus deinem bestehenden Business eine Personal Brand, die gebucht wird. Wir nehmen, was du schon aufgebaut hast, machen Angebot, Positionierung und Sichtbarkeit stimmig und bringen dich und deine Personality stärker ein.</p>
+      <div class="actions"><a class="btn" href={links.infocall}>Strategie-Infocall buchen</a><a class="link link-quiet" href={links.neubau}>Du startest gerade erst? Zum Neubau</a></div>
+  </div></div>
+</section>

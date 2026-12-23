@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import tafel from '../../images/tafel.jpg';
+import kerzenHolz from '../../images/kerzen-holz.jpg';
+import rose from '../../images/rose.jpg';
+import katharinaSessel from '../../images/katharina-sessel.jpg';
+import anstossen from '../../images/anstossen.jpg';
+---
+
+<section class="section s s-aub" id="vibe">
+  <div class="wrap">
+    <div class="split split-6-5 reveal">
+      <div class="stack stack-26"><p class="kicker"><span>03</span><span class="line"></span><span>Der Vibe</span></p>
+      <h2 class="h2">Kerzenlicht und lange Tafeln. <i>Und Gespräche, die hängen bleiben.</i></h2></div>
+      <p class="lead">So fühlt sich ein Retreat für mich an. Ab März findest du hier Fotos und Stimmen von meinen eigenen Veranstaltungen. Den Anfang macht das WE ARE WORTHY Retreat.</p>
+    </div>
+    <div class="vs-mosaic" data-stagger><div class="pic tall"><Image src={tafel} alt="Lange Tafel mit Kerzen und gelben Rosen, eine Hand gießt Wasser in ein Glas" loading="lazy" style="object-position:50% 50%" /></div><div class="pic"><Image src={kerzenHolz} alt="Brennende Kerzen auf einem Holzboden" loading="lazy" style="object-position:50% 60%" /></div><div class="pic tall"><Image src={rose} alt="Eine gelbe Rose in einer Glasvase auf einem gedeckten Tisch" loading="lazy" style="object-position:50% 40%" /></div><div class="pic tall"><Image src={katharinaSessel} alt="Katharina Niesche im Hängesessel mit einer Tasse in beiden Händen" loading="lazy" style="object-position:50% 40%" /></div><div class="pic"><Image src={anstossen} alt="Mehrere Hände stoßen mit Gläsern über einem Tisch mit Kerzen an" loading="lazy" style="object-position:50% 55%" /></div></div>
+  </div>
+</section>

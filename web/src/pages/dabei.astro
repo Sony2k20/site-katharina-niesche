@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { links } from '../data/links';
+import workshopLachen from '../images/workshop-lachen.jpg';
+---
+
+<Base
+  title="Du bist dabei · Katharina Niesche"
+  noindex
+>
+<section class="hero s s-aub" id="start">
+  <div class="hero-photo"><Image src={workshopLachen} alt="Katharina Niesche sitzt lachend mit einer Tasse in einem Workshop-Raum" style="object-position:50% 30%" fetchpriority="high" loading="eager" /></div>
+  <div class="wrap">
+    <div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Bestätigt</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Du bist</span></span><span class="ln"><span>dabei.</span></span><span class="ln"><span><i>Als Erste.</i></span></span></h1>
+      <p class="lead">Neue Events erfährst du ab jetzt als Erste. Sobald ein neues Webinar, ein Workshop oder ein Retreat steht, bekommst du eine Mail. Und zwar bevor ich es irgendwo anders ankündige. Post gibt es nur, wenn es wirklich etwas Neues gibt.</p>
+      <div class="actions"><a class="btn" href={links.veranstaltungen}>Aktuelle Termine ansehen</a><a class="link link-quiet" href={links.instagram}>Mir auf Instagram folgen</a></div>
+    </div>
+  </div>
+</section>
+</Base>

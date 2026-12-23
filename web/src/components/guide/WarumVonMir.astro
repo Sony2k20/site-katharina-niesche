@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import portraitNachdenklich from '../../images/portrait-nachdenklich.jpg';
+---
+
+<section class="section fit s s-bur ich-story ich-short gd-why" id="ich">
+  <div class="wrap about">
+    <div class="stack stack-28 reveal">
+      <p class="kicker"><span>06</span><span class="line"></span><span>Warum von mir</span></p>
+      <p class="big">Am Anfang sah mein Instagram nach Katastrophe aus. <i class="accent">Und genau das war wichtig.</i></p>
+      <div class="copy">
+        <p>Ich habe <b>so viel ausprobiert</b>. Jeder Schritt hat mich ein Stück <b>näher an meinen Vibe</b> gebracht.</p>
+        <p>Irgendwann habe ich angefangen, anders zu scrollen. Nicht mehr, um mich berieseln zu lassen, sondern um <b>mich selbst zu beobachten</b>. Wo bleibe ich hängen? Wer spricht mich an, und warum? Ich habe mir die Profile von <b>vielen Coaches und Content Creatorn</b> angeschaut und gemerkt, worauf ich achte, <b>bevor ich jemandem folge oder sogar etwas kaufe</b>.</p>
+        <p>Instagram ist ein <b>Heavy Game</b> und ändert sich ständig. Zum Jahreswechsel hat Instagram-Chef Adam Mosseri gesagt, dass KI Perfektion inzwischen beliebig nachbauen kann. Umso mehr zählt, dass du <b>echt, offen und beständig</b> bist. Am Ende entscheidet ein Mensch, ob er dir folgt. Genau das steckt in diesem Guide.</p>
+      </div>
+      <div class="gd-later"><p>Wenn du nach dem Selbstcheck merkst, dass mehr dahintersteckt als deine Bio, <i>lass uns reden.</i></p><div class="actions"><a class="btn" href={links.infocall}>Strategie-Infocall buchen</a></div></div>
+    </div>
+    <div class="pic reveal"><Image src={portraitNachdenklich} alt="Katharina Niesche sitzt nachdenklich lächelnd im Garten, das Kinn auf die Hand gestützt" loading="lazy" style="object-position:30% 30%" /></div>
+  </div>
+</section>

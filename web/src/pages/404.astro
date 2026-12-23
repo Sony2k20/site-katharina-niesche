@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../data/links';
+---
+
+<Base
+  title="Seite nicht gefunden · Katharina Niesche"
+  noindex
+  mainClass="nf"
+>
+<section class="s s-aub nf-head" id="start">
+  <div class="wrap">
+    <div class="stack" data-enter>
+      <p class="kicker"><span class="line"></span><span>Fehler 404</span></p>
+      <h1 class="h2">Hier geht es nicht weiter. <i>Dafür hier.</i></h1>
+      <p class="lead">Die Seite, die du suchst, gibt es nicht oder nicht mehr. Vielleicht ist der Link alt oder in der Adresse steckt ein Tippfehler. Such dir einfach aus, wo du weiterlesen willst.</p>
+    </div>
+  </div>
+</section>
+<section class="s s-egg nf-ways">
+  <div class="wrap">
+    <ol class="um-kennen" data-stagger><li><p class="tag">1:1 Mentoring</p><strong>Business is Calling</strong><p>Neubau, wenn du ganz neu startest. Umbau, wenn dein Angebot steht und du es für zahlende Kunden schärfen willst.</p><a class="link" href={`${links.start}#wege`}>Deinen Weg finden</a></li><li><p class="tag">Free Guide · kostenlos</p><strong>Warum ich dir folge und buche</strong><p>Damit du erkennst, was du ändern musst, damit potenzielle Kunden bei dir bleiben und dir folgen.</p><a class="link" href={links.guide}>Guide holen</a></li><li><p class="tag">Über mich</p><strong>Hey, ich bin Katharina</strong><p>Von der Bank über den Motorradunfall bis zum eigenen Coaching-Business.</p><a class="link" href={links.ueberMich}>Meine Story lesen</a></li></ol>
+  </div>
+</section>
+</Base>

@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import worthyPlakat from '../../images/worthy-plakat.jpg';
+---
+
+<section class="section s s-but tx-compact" id="termine">
+  <div class="wrap">
+    <div class="stack stack-26 section-head-lg reveal"><p class="kicker"><span>01</span><span class="line"></span><span>Deine Tickets</span></p>
+      <h2 class="h2">Das steht an. <i>Welches Ticket nimmst du?</i></h2></div>
+    <div class="txs">
+    <article class="tx" data-watch>
+      <div class="tx-main">
+        <div class="tx-pic"><div class="pic"><Image src={worthyPlakat} alt="Plakat des WE ARE WORTHY Retreats mit Katharina Niesche und Saskia Hessbeck auf Burgundy" loading="lazy" style="object-position:50% 0%" /></div></div>
+        <div class="tx-body">
+          <div class="vs-tagrow"><span class="tag">Retreat · 4 Tage · vor Ort</span></div>
+          <h3 class="vs-title">WE ARE WORTHY Retreat</h3>
+          <p class="vs-line">4 Tage, die dich daran erinnern, dass dein Wert niemals von deiner Leistung abhängt.</p>
+          <p>Vier Tage auf einem kleinen Hof in der Oberlausitz. Kein Business-Bootcamp und kein Wellnessurlaub, sondern Zeit, in der dein Kopf endlich leiser wird. Mit Meditation, Journaling, Kakaozeremonie, Vision Board Workshop und deinem eigenen Fotoshooting.</p>
+          <dl class="vs-facts"><div><dt>Wann</dt><dd>7. bis 10. März 2027</dd></div><div><dt>Wo</dt><dd>Hof EselGlück in der Oberlausitz</dd></div><div><dt>Für wen</dt><dd>Max. 6 Frauen</dd></div><div><dt>Mit</dt><dd>Saskia Hessbeck und Katharina Niesche</dd></div></dl>
+          <div class="actions actions-links vs-t-links"><a class="link" href={links.retreatPdf} rel="noopener">Alle Infos als PDF</a><a class="link link-quiet" href={links.retreatFolge} rel="noopener">Podcast-Folge mit Saskia</a></div>
+        </div>
+      </div>
+      <div class="tx-stub"><span class="tag">Dein Platz</span>
+        <span class="vs-t-date">7.–10. März</span>
+        <span class="vs-t-price">999 €<small>all inclusive, inkl. MwSt.</small></span>
+        <a class="btn" href={links.retreatBuchung} rel="noopener">I'M WORTHY</a>
+        <p class="note">Zur Buchungsseite</p></div>
+    </article>
+    </div>
+  </div>
+</section>

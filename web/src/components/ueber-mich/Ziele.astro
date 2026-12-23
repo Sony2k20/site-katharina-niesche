@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import ziel100 from '../../images/ziel-100.jpg';
+import zielBuehne from '../../images/ziel-buehne.jpg';
+import zielRetreat from '../../images/ziel-retreat.jpg';
+---
+
+<section class="section full s s-bur" id="ziele">
+  <div class="wrap">
+    <div class="stack section-head-lg reveal"><p class="kicker"><span>09</span><span class="line"></span><span>Meine größenwahnsinnigen Ziele</span></p><h2 class="h2">Die nächsten 5&nbsp;Jahre. Ich denke groß. <i>Was ist mit dir?</i></h2><p class="tag muted">Meine Visionen, mit KI visualisiert</p></div>
+    <ol class="um-ziele" data-stagger><li><div class="pic"><Image src={ziel100} alt="Mit KI erstelltes Bild: Katharina vor einer Wand mit hundert Porträts von Frauen" loading="lazy" /></div><b data-count="100">100</b><p>ambitionierte Frauen begleiten, die mit ihrem Coaching-Business eine starke Personal Brand aufbauen und finanziell unabhängig werden.</p></li><li><div class="pic"><Image src={zielBuehne} alt="Mit KI erstelltes Bild: Katharina auf einer großen Bühne vor vollem Saal" loading="lazy" /></div><b>Bühne</b><p>Motivierten Frauen von der Bühne aus Mut machen, endlich loszulegen und ihr Business zu starten.</p></li><li><div class="pic"><Image src={zielRetreat} alt="Mit KI erstelltes Bild: Katharina mit einer Gruppe Frauen auf einer Terrasse am Meer bei Sonnenuntergang" loading="lazy" /></div><b>Retreat</b><p>Ein Business Retreat an einem luxuriösen Ort, mit Frauen, die ihr Business voranbringen und den Spaß dabei behalten.</p></li></ol>
+  </div>
+</section>

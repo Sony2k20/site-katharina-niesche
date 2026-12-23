@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import wueste from '../../images/wueste.jpg';
+---
+
+<section class="h1-stage s s-bur" id="start">
+  <Image src={wueste} alt="Katharina Niesche im langen Kleid in einer roten Felslandschaft, einen Arm in die Luft gestreckt" style="object-position:60% 40%" fetchpriority="high" loading="eager" />
+  <div class="wrap"><div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Business is Calling · Neubau · 1:1 Mentoring</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Die Ausbildung hast du.</span></span><span class="ln"><span><i>Zeit, dein eigenes</i></span></span><span class="ln"><span><i>Coaching-Business</i></span></span><span class="ln"><span><i>zu bauen.</i></span></span></h1>
+      <p class="lead">In 6 Monaten intensiver Zusammenarbeit bauen wir aus deiner Persönlichkeit, deiner Haltung und deiner Geschichte eine Personal Brand, die Kunden nicht vergleichen. Sondern buchen.</p>
+      <div class="actions"><a class="btn" href={links.infocall}>Strategie-Infocall buchen</a><a class="link link-quiet" href={links.umbau}>Du hast schon ein Angebot? Zum Umbau</a></div>
+  </div></div>
+</section>

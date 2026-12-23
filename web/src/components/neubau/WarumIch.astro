@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import portraitNachdenklich from '../../images/portrait-nachdenklich.jpg';
+---
+
+<section class="section fit s s-egg ich-story ich-short" id="ich">
+  <div class="wrap about">
+    <div class="stack stack-28 reveal">
+      <p class="kicker"><span>05</span><span class="line"></span><span>Warum ich</span></p>
+      <p class="big">Ich stand genau da, <i class="accent">wo du heute stehst.</i></p>
+      <div class="copy">
+        <p>Jahrelang war ich im <b>Vertrieb einer Bank</b>. Nach einem <b>schweren Motorradunfall</b> 2021 hat mich <b>Coaching zurück zu meiner Freude</b> und meinem Antrieb gebracht. Da war klar: Genau das will ich auch für andere sein.</p>
+        <p>Neben dem Job habe ich ein <b>Studium zum Personal- und Business Coach</b> gemacht und <b>mein erstes Business</b> aufgebaut, mit gefühlt <b>jedem Fehler, den man machen kann</b>. Auf die Frage, was ich mache, kam jedes Mal eine andere Antwort. Und im Gespräch hatte ich auf Einwände keine Antwort.</p>
+        <p>Also habe ich ausprobiert, bin gescheitert, wieder aufgestanden und habe herausgefunden, warum wir bei der einen buchen und die andere vergleichen: <b>Persönlichkeit, Haltung und die eigene Geschichte</b>, verbunden mit einem <b>starken Angebot</b>. Mit diesem Wissen habe ich mir neben meiner Führungsrolle in der Bank <b>mein zweites Business</b> aufgebaut.</p>
+      </div>
+      <p class="quote">Heute weiß ich glasklar, für wen ich da bin. Im Neubau steckt alles, was ich gelernt habe, damit du nicht dieselben Fehler machen musst wie ich.</p>
+      <a class="link" href={links.ueberMich}>Meine ganze Story</a>
+    </div>
+    <div class="pic reveal"><Image src={portraitNachdenklich} alt="Katharina Niesche sitzt nachdenklich lächelnd mit einer Tasse im Garten" loading="lazy" style="object-position:30% 30%" /></div>
+  </div>
+</section>

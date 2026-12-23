@@ -7,7 +7,7 @@
 | 0 – Grundlagen (Git, Archivordner, Kurzcheck Wix-Dashboard) | ✅ erledigt 29.10.2026 |
 | 1 – Content-Archiv aller Seiten (`archive/`, Inventur in `archive/inventory.md`) | ✅ erledigt 29.10.2026 |
 | 2 – Redesign Startseite + Designsystem (Astro) | Startseite fertig (02.12.2026): `design/website/index.html`, Designsystem in `DESIGN.md` mit gemeinsamen Dateien in `design/website/assets/`. Neubau-Seite fertig (04.12.2026): `design/website/neubau.html`. Umbau-Seite fertig (04.12.2026): `design/website/umbau.html`. Über-mich-Seite fertig (05.12.2026): `design/website/ueber-mich.html`. Danach Startseite nach Umbau-Konzept (Weiche „Wo stehst du gerade?“). Aktueller Stand der Startseite in Astro umgesetzt (04.12.2026): `web/` |
-| 3 – Inhaltsseiten | läuft: Guide (09.12.2026) und Veranstaltungen (16.12.2026) im Design fertig. Linktree fertig (16.12.2026): `design/website/linktree.html`. Impressum und Datenschutz fertig (19.12.2026): `design/website/impressum.html`, `design/website/datenschutz.html`. 404 fertig (19.12.2026): `design/website/404.html`. Seiten rund um die Anmeldung fertig (19.12.2026): `postfach.html`, `bestaetigt.html`, `dabei.html`, `abgemeldet.html`. In Astro gibt es bisher nur die Startseite. |
+| 3 – Inhaltsseiten | läuft: Guide (09.12.2026) und Veranstaltungen (16.12.2026) im Design fertig. Linktree fertig (16.12.2026): `design/website/linktree.html`. Impressum und Datenschutz fertig (19.12.2026): `design/website/impressum.html`, `design/website/datenschutz.html`. 404 fertig (19.12.2026): `design/website/404.html`. Seiten rund um die Anmeldung fertig (19.12.2026): `postfach.html`, `bestaetigt.html`, `dabei.html`, `abgemeldet.html`. Alle 14 fertigen Seiten sind in Astro umgesetzt (23.12.2026): `web/`. |
 | 4 – Eigenes Backend, Guide, Infocall-Buchung | offen, E-Mail-Ablauf als Vorschlag beschrieben (16.12.2026) |
 | 5 – Launch | offen |
 | Nach dem Launch | Verkaufsseiten mit Bezahlung, Print, Content, Podcast (gesammelt 16.12.2026) |
@@ -23,8 +23,8 @@ Die Website wurde im Wix-Editor gebaut. Ziel: Die komplette Website entsteht kü
 ### Design und Astro laufen parallel
 
 - Katharina arbeitet in `design/`, die Astro-Umsetzung passiert in `web/`. Design und Texte entstehen immer zuerst in `design/`.
-- `web/` hat eigene Kopien von Styles, Skripten und Fotos. Fertige Stände werden bewusst übernommen. Die Startseite entspricht `design/website/` aus Commit 6205105.
-- Das Markup der Komponenten ist dasselbe wie im Design, damit sich Änderungen leicht vergleichen und nachziehen lassen. In `web/src/scripts/selbstcheck.js` sind nur die Linkziele angepasst.
+- `web/` hat eigene Kopien von Styles, Skripten und Fotos. Fertige Stände werden bewusst übernommen. Alle Seiten entsprechen `design/website/` aus Commit aefefce (übernommen am 23.12.2026).
+- Das Markup der Komponenten ist dasselbe wie im Design, damit sich Änderungen leicht vergleichen und nachziehen lassen. In `web/src/scripts/selbstcheck.js` und `web/src/scripts/website.js` sind nur die Linkziele angepasst. Jede größere Seite hat einen eigenen Ordner in `web/src/components/`, was auf mehreren Seiten gleich ist (Villa, Waage, Telefon, Laufband der Angebotsseiten, Guide-Bild), liegt in `web/src/components/bausteine/`. Kurze Seiten stehen ganz in `web/src/pages/`.
 - Alle Linkziele stehen in `web/src/data/links.ts`. Seiten, die es noch nicht gibt, sind dort `OFFEN` und führen absichtlich nirgendwohin.
 - Vorschau: `npm install` und `npm run dev` in `web/`, dann `http://localhost:4321`.
 - Testseite: `https://katharinaniesche.csnguyen.de` (Homeserver). Ein Push auf `main` mit Änderungen in `web/` rollt sie automatisch aus.
@@ -137,9 +137,10 @@ Technik und Details werden geklärt, wenn es so weit ist. Nötige Funktionen:
 - Bestehende Kontakte aus Wix mit Einwilligungsnachweis (Zeitpunkt, Quelle) exportieren, sonst dürfen sie nicht weiter angeschrieben werden.
 - Infocall: Bestätigungsmail, Erinnerung am Vortag, eventuell kurzer Fragebogen vorab.
 - AGB für 1:1 und Veranstaltungen, Widerrufsbelehrung (viele Kundinnen kaufen als Privatperson). Rechnungen und Steuer mit der Steuerberatung klären, vor dem 1. Juni 2027.
-- Alle fertigen Seiten aus `design/website/` nach Astro übernehmen.
+- Alle fertigen Seiten aus `design/website/` nach Astro übernehmen. ✅ erledigt 23.12.2026
 
 ### Phase 5 – Launch
+- `/1-1-business-aufbau` → `/#wege` (entschieden 23.12.2026), weil aus der einen Verkaufsseite `/neubau` und `/umbau` geworden sind.
 - Gestrichene Seiten: Weiterleitungen laut `archive/inventory.md` (Event-Seiten → `/veranstaltungen`, Profil → `/ueber-mich`, Blog, Programme, Spenden, Preispläne → `/`).
 - SEO: Titles/Descriptions aus dem Archiv übernehmen, Sitemap, OG-Bilder.
 - Eigenen Server mit Standort in Deutschland mieten und einrichten.

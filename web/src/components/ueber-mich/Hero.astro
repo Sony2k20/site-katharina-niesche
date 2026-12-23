@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../../data/links';
+import portraitGarten from '../../images/portrait-garten.jpg';
+---
+
+<section class="section s s-aub um-hero" id="start">
+  <div class="wrap um-hero-grid">
+    <div class="hero-text" data-enter><p class="kicker"><span class="line"></span><span>Hey, ich bin Katharina</span></p><h1 class="h-hero"><span class="ln"><span>Deine Geschichte</span></span><span class="ln"><span>ist der Grund,</span></span><span class="ln"><span><i>warum deine</i></span></span><span class="ln"><span><i>Kunden buchen.</i></span></span></h1><p class="lead">Ich sage das so selbstbewusst, weil ich selbst spüren durfte, was sich in Menschen bewegt, wenn ich meine Geschichte teile. Meine Erfahrungen, meine Niederlagen und meine Erfolge.</p><div class="actions"><a class="btn" href="#story">Meine Story lesen</a><a class="link link-quiet" href={links.infocall}>Strategie-Infocall buchen</a></div></div>
+    <div class="um-frame"><div class="pic"><Image src={portraitGarten} alt="Katharina Niesche steht lächelnd in einem Garten" style="object-position:50% 22%" fetchpriority="high" loading="eager" /></div></div>
+  </div>
+  <div class="um-thread" aria-hidden="true"></div>
+</section>

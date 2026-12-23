@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { links } from '../data/links';
+import arbeitLaptop from '../images/arbeit-laptop.jpg';
+---
+
+<Base
+  title="Schau in dein Postfach · Katharina Niesche"
+  noindex
+>
+<section class="hero s s-aub" id="start">
+  <div class="hero-photo"><Image src={arbeitLaptop} alt="Laptop und ein Glas Eiskaffee auf einem hellen Tisch" style="object-position:50% 50%" fetchpriority="high" loading="eager" /></div>
+  <div class="wrap">
+    <div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Fast geschafft</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Schau in dein</span></span><span class="ln"><span>Postfach.</span></span><span class="ln"><span><i>Da wartet was.</i></span></span></h1>
+      <p class="lead">Ich habe dir gerade eine Mail geschickt, Absender ist Katharina Niesche. Meist ist sie in ein, zwei Minuten da. Klick darin einmal auf den Button. Damit bestätigst du, dass die Adresse dir gehört.</p>
+      <div class="actions"><a class="link link-quiet" href={`${links.guide}#start`} data-back>Vertippt? Nochmal eintragen</a></div>
+      <p class="gd-note">Keine Mail da? Schau auch im Spam oder im Ordner Werbung nach.</p>
+    </div>
+  </div>
+</section>
+</Base>

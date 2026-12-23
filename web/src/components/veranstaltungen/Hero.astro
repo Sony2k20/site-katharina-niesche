@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import tafel from '../../images/tafel.jpg';
+---
+
+<section class="hero s s-aub" id="start">
+  <div class="hero-photo"><Image src={tafel} alt="Lange Tafel mit Kerzen und gelben Rosen, eine Hand gießt Wasser in ein Glas" style="object-position:50% 45%" fetchpriority="high" loading="eager" /></div>
+  <div class="wrap">
+    <div class="hero-text" data-enter>
+      <p class="kicker"><span class="line"></span><span>Veranstaltungen</span></p>
+      <h1 class="h-hero"><span class="ln"><span>Webinare, Workshops</span></span><span class="ln"><span>und Retreats.</span></span><span class="ln"><span><i>Mit Frauen wie dir.</i></span></span></h1>
+      <p class="lead">Mal online und kompakt, mal mehrere Tage raus aus dem Alltag. Immer mit Frauen, die genauso viel Bock auf ihr Business haben wie du. Hier siehst du, was als Nächstes ansteht.</p>
+      <div class="actions"><a class="btn" href="#termine">Termine ansehen</a><a class="link link-quiet" href="#liste">Als Erste informiert werden</a></div>
+    </div>
+  </div>
+</section>
