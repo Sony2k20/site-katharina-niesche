@@ -65,6 +65,8 @@ i, em { font-style: normal; }
 .h-hero { font-size: clamp(46px, 6.2vw, 96px); line-height: .98; letter-spacing: -1px; }
 .h-hero .ln { display: block; overflow: hidden; padding-bottom: .06em; }
 .h-hero .ln > span { display: block; }
+/* Am Desktop bleibt jede Zeile der H1 eine Zeile, auch wenn sie breiter ist als der Text darunter */
+@media (min-width: 900px) { .h-hero { width: max-content; } .h-hero .ln { white-space: nowrap; } }
 .h2 { font-size: clamp(36px, 4.8vw, 66px); line-height: 1.04; }
 .lead { font-size: 18px; line-height: 1.75; }
 .big { font: var(--hw) clamp(34px, 4vw, 56px)/1.1 var(--serif); color: var(--fg); }
@@ -76,6 +78,8 @@ i, em { font-style: normal; }
 .btn:hover { background: var(--btn-hover, var(--creme)); }
 .btn:hover::after { transform: translateX(4px); }
 .btn:active { transform: translateY(1px); }
+/* Handy: Buttons im Hero und in der Infocall-Zeile etwas enger, damit der Text auf einer Zeile bleibt */
+@media (max-width: 480px) { .hero .btn, .call2 .btn { padding-inline: 20px; gap: 8px; letter-spacing: 1.4px; } }
 .link { position: relative; display: inline-flex; align-self: flex-start; gap: 8px; padding: 12px 0 6px; text-decoration: none; font: 600 12px/1.2 var(--sans); letter-spacing: 2.2px; text-transform: uppercase; color: var(--accent); }
 .link::after { content: "→"; transition: transform .45s var(--ease); }
 .link::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform-origin: left; transition: transform .5s var(--ease); }
@@ -176,7 +180,7 @@ i, em { font-style: normal; }
 
 /* Nummerierte Punkte mit Titel und Text, zwei Spalten */
 .mirror { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 clamp(32px, 4vw, 64px); }
-.mirror li { display: grid; grid-template-columns: 56px 1fr; gap: 8px 20px; padding: 28px 0; border-top: 1px solid var(--line); }
+.mirror li { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto 1fr; gap: 8px 20px; padding: 28px 0; border-top: 1px solid var(--line); }
 .mirror li > span { grid-row: span 2; font: var(--hw) 40px/1 var(--serif); color: var(--accent); }
 .mirror strong { font: var(--hw) clamp(22px, 2vw, 26px)/1.2 var(--serif); color: var(--fg); }
 @media (min-width: 900px) { .mirror { grid-template-columns: 1fr 1fr; } }
@@ -530,7 +534,7 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 
 /* ---------- Abschluss: Button mit Zeile darunter ---------- */
 .closing-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.closing-cta .tag { color: var(--muted); }
+.closing-cta .tag { color: var(--muted); text-wrap: balance; }
 @media (max-width: 600px) { .closing-cta .btn { padding: 16px 22px; line-height: 1.5; text-align: center; } }
 
 /* ---------- Aussagen „… in 6 Monaten“, immer in Poppins ---------- */
@@ -986,6 +990,7 @@ a.pain-turn-arrow:hover, a.pain-turn-arrow:focus-visible { color: var(--fg); }
 .gd-get { width: 100%; max-width: 520px; text-align: left; }
 .gd-get .tag { margin-bottom: 10px; color: var(--muted); }
 .gd-hero .lead b { font-weight: 600; color: var(--accent); }
+.gd-psy { row-gap: clamp(20px, 3svh, 28px); }
 .gd-psy li { padding: clamp(16px, 3svh, 28px) 0 0; gap: 10px; }
 .section-head:has(+ .gd-psy) { margin-bottom: clamp(20px, 4svh, 40px); }
 .gd-why .about .stack.stack-28 { gap: clamp(16px, 2.6svh, 28px); }

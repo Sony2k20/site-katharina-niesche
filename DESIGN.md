@@ -105,7 +105,7 @@ Gloock hat keine echte Kursive. Ein Teil der Überschrift wird mit `<i>` hervorg
 
 | Rolle | Klasse | Schrift | Größe | Zeilenabstand | Buchstabenabstand | Sonstiges |
 |---|---|---|---|---|---|---|
-| H1 im Hero | `.h-hero` | Gloock 400 | `clamp(46px, 6.2vw, 96px)` | .98 | -1px | Zeilen einzeln in `<span class="ln"><span>…</span></span>` |
+| H1 im Hero | `.h-hero` | Gloock 400 | `clamp(46px, 6.2vw, 96px)` | .98 | -1px | Zeilen einzeln in `<span class="ln"><span>…</span></span>`, ab 900px bricht keine davon um |
 | H2 Abschnitt | `.h2` | Gloock 400 | `clamp(36px, 4.8vw, 66px)` | 1.04 | normal | im Wege-Abschnitt `clamp(34px, 3.8vw, 54px)` |
 | H2 Abschluss | `.closing h2` | Gloock 400 | `clamp(40px, 6vw, 80px)` | 1.02 | normal | max. 16 Zeichen breit, zentriert |
 | Großer Satz | `.big` | Gloock 400 | `clamp(34px, 4vw, 56px)` | 1.1 | normal | statt H2, wenn der Satz eine Aussage ist (Über mich) |
@@ -533,6 +533,7 @@ Regeln dafür:
 - Unter 760px steht das Hero-Foto oben (60% der Bildschirmhöhe), der Text schiebt sich darüber, der Farbverlauf kommt von unten. Der Guide-Hero `.gd-hero` hat kein Foto, sein Text schiebt sich deshalb nicht nach oben und rutscht nicht unter die Kopfzeile (korrigiert am 19.12.2026).
 - Unter 1000px stehen die Wege-Karten untereinander und zeigen alle Inhalte. Im Selbstcheck steht die Rückmeldung direkt unter den Antworten und vor dem Weiter-Button.
 - Auf den Angebotsseiten gibt es unter 900px keine stehenden Bühnen. Karteikasten, Villa-Übergang und Darüberschieben werden zu normalen Abschnitten untereinander, das Telefon steht über dem Abschluss-Text. Bei reduzierter Bewegung bleiben Karteikasten und Darüberschieben ebenfalls normale Abschnitte, der Villa-Übergang springt ohne Tippen direkt um.
+- Bis 480px haben Buttons im Hero und in der Infocall-Zeile `.call2` 20px Innenabstand und 1.4px Buchstabenabstand, damit der Text auf einer Zeile bleibt (seit 23.12.2026).
 - `.results` hat eine Spalte unter 700px, zwei bis 1100px, darüber drei. Der Footer hat unter 700px eine Spalte.
 - Seitenrand und Abstände wachsen fließend mit (`clamp`), Schriftgrößen ebenso. Es gibt keine eigenen Handy-Schriftgrößen.
 - Tippflächen sind mindestens 44px hoch. Nichts darf seitlich überstehen.
