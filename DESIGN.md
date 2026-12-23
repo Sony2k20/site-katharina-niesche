@@ -257,6 +257,8 @@ Großbuchstaben in Akzentfarbe mit Pfeil und feiner Linie darunter. Bei Hover zi
 <a class="link link-quiet" href="#">Strategie-Infocall buchen</a>
 ```
 
+Links auf andere Websites öffnen immer in einem neuen Tab (`target="_blank" rel="noopener"`), das gilt für alle Links, auch Buttons, Icons und Footer. Eigene Seiten öffnen im selben Tab (seit 23.12.2026).
+
 ### Bildflächen
 
 - Fotos haben nie Rahmen, Rundungen oder Bildunterschriften.
