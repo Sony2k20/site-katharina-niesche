@@ -10,7 +10,7 @@ const aktuell = (ziel: string) => (Astro.url.pathname.replace(/\/$/, '') === zie
   <div class="wrap">
     <div class="footer-top"><span class="footer-mark"><Wortmarke /></span></div>
     <div class="footer-cols">
-      <div><p class="tag">Seiten</p><a href={links.ueberMich}>Über mich</a><a href={links.neubau}>1:1 Mentoring</a><a href={links.guide}>Kostenfreier Guide</a><a href={links.veranstaltungen}>Veranstaltungen</a><a href={links.podcast}>Mein Podcast</a></div>
+      <div><p class="tag">Seiten</p><a href={links.ueberMich}>Über mich</a><a href={links.neubau}>1:1 Mentoring</a><a href={links.guide}>Kostenfreier Guide</a><a href={links.veranstaltungen}>Veranstaltungen</a></div>
       <div><p class="tag">Social Media</p><a href={links.instagram} target="_blank" rel="noopener">Instagram</a><a href={links.spotify} target="_blank" rel="noopener">Spotify</a><a href={links.youtube} target="_blank" rel="noopener">YouTube</a></div>
       <div><p class="tag">Rechtliches</p><a href={links.datenschutz} aria-current={aktuell(links.datenschutz)}>Datenschutzerklärung</a><a href={links.impressum} aria-current={aktuell(links.impressum)}>Impressum</a><span class="muted footer-copy">© 2026 Katharina Niesche</span></div>
     </div>

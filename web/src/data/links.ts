@@ -13,7 +13,6 @@ export const links = {
   umbau: '/umbau/',
   ueberMich: '/ueber-mich/',
   veranstaltungen: '/veranstaltungen/',
-  podcast: OFFEN,
   datenschutz: '/datenschutz/',
   impressum: '/impressum/',
   postfach: '/postfach/',

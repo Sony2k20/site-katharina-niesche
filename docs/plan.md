@@ -158,6 +158,7 @@ Eigene Projekte, die auf der fertigen Website aufbauen. Alles im Branding aus `D
 - **Flyer** (beidseitig, zum Auslegen) und **Visitenkarte**, ganz neu, mit QR-Code zum Guide.
 - **Logo** über die Wortmarke hinaus, falls gewünscht.
 - **Content und Instagram:** Profil analysieren, Bio, Farben, Strategie, Canva-Vorlagen.
+- **Podcast-Seite:** eigene Seite für den Podcast, ohne Priorität. Bis dahin ist „Mein Podcast“ im Footer ausgeblendet (23.12.2026) und kommt mit der Seite zurück.
 - **Business-Podcast:** Name, Cover, Intro und Outro, Trailer, Beschreibung, erste Folgen. Ziel: spätestens 1. Juni 2027. Danach den Podcast-Abschnitt der Website umstellen.
 - **Arbeitsmaterial:** Folienvorlage für Webinare und Workshops, E-Mail-Signatur, Vorlagen für Rechnung und Angebot, Willkommenspaket für neue 1:1-Kundinnen, ein fester Ablauf zum Sammeln von Kundenstimmen.
 
