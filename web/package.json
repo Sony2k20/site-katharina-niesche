@@ -10,9 +10,9 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource/gloock": "^5.3.1",
-    "@fontsource/noto-serif-display": "^5.3.1",
-    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/gloock": "^6.0.0",
+    "@fontsource/noto-serif-display": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {
